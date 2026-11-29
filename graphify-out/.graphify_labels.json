@@ -683,18 +683,9 @@
   "681": "secondary-foreground",
   "682": "ToolboxPanel.test.tsx",
   "683": "Transition Types",
-  "684": "wailsBridge.ts",
-  "685": "foreground",
-  "686": "muted-foreground",
-  "687": "primary",
   "688": "primary-hover",
   "689": "ToolboxError",
   "690": "muted",
   "691": "primary-foreground",
-  "692": "secondary-foreground",
-  "693": "healthReport",
-  "694": "LogContainerInfo",
-  "695": "$type",
-  "696": "restartPatch",
-  "697": "Stack"
+  "692": "secondary-foreground"
 }
