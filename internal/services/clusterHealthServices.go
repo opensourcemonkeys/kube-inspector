@@ -2,11 +2,14 @@ package services_k8sclient
 
 import (
 	"sort"
+	"time"
 
 	"kube-ins/internal/models"
 
 	appsv1 "k8s.io/api/apps/v1"
+	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 // Overview health checklist: one pure classifier per check (lists in, one
@@ -131,4 +134,124 @@ func replicasOf(r *int32) int32 {
 		return 1
 	}
 	return *r
+}
+
+// classifyPods: the Pods list's own diagnosis (podWarnings), rated by the
+// Resource Graph's table (podWarningLevel), one problem per pod — its worst
+// warning. A pod that ran to completion is not judged, and a failed pod that
+// belongs to a Job is left to the jobs check, so one failure is not reported
+// twice.
+func classifyPods(pods []corev1.Pod, now time.Time) models.ClusterCheck {
+	var problems []models.ClusterProblem
+	total := 0
+	for _, p := range pods {
+		if p.Status.Phase == corev1.PodSucceeded {
+			continue
+		}
+		if p.Status.Phase == corev1.PodFailed {
+			if owner := metav1.GetControllerOf(&p); owner != nil && owner.Kind == "Job" {
+				continue
+			}
+		}
+		total++
+		warnings := podWarnings(p, now)
+		if len(warnings) == 0 {
+			continue
+		}
+		worst, level := warnings[0], ""
+		for _, w := range warnings {
+			if l := podLevel(w.Code); rank(l) > rank(level) {
+				worst, level = w, l
+			}
+		}
+		problems = append(problems, models.ClusterProblem{
+			Severity: level, Code: "pod." + worst.Code, Kind: "Pod", Namespace: p.Namespace, Name: p.Name,
+			Container: worst.Container, Reason: worst.Reason, Message: worst.Message,
+		})
+	}
+	return finishCheck("pods", total, total-len(problems), problems)
+}
+
+// podLevel is podWarningLevel with the graph's default for a code it does not
+// list.
+func podLevel(code string) string {
+	if l := podWarningLevel[code]; l != "" {
+		return l
+	}
+	return levelWarn
+}
+
+// jobFailureWindow: how long a failed standalone Job is still news. A CronJob
+// has no such window — its latest finished run says whether it works now, and
+// a weekly job that failed 30 hours ago is still broken.
+const jobFailureWindow = 24 * time.Hour
+
+// jobFinish is when and how a Job ended; ok is false while it still runs.
+func jobFinish(j batchv1.Job) (cond batchv1.JobCondition, failed, ok bool) {
+	for _, c := range j.Status.Conditions {
+		if c.Status != corev1.ConditionTrue {
+			continue
+		}
+		switch c.Type {
+		case batchv1.JobFailed:
+			return c, true, true
+		case batchv1.JobComplete:
+			return c, false, true
+		}
+	}
+	return batchv1.JobCondition{}, false, false
+}
+
+// classifyJobs: failed Jobs worth looking at. A CronJob's Jobs are judged by
+// its latest finished run alone and reported under the CronJob's name (the
+// object a person would fix); a later success clears an earlier failure.
+func classifyJobs(jobs []batchv1.Job, now time.Time) models.ClusterCheck {
+	type run struct {
+		job  batchv1.Job
+		cond batchv1.JobCondition
+		fail bool
+	}
+	latest := map[string]run{} // namespace/cronjob -> latest finished run
+	var problems []models.ClusterProblem
+	total := 0
+	failure := func(kind, ns, name string, c batchv1.JobCondition) models.ClusterProblem {
+		return models.ClusterProblem{
+			Severity: models.CheckErr, Code: "job.failed", Kind: kind, Namespace: ns, Name: name,
+			Reason: c.Reason, Message: c.Message, At: c.LastTransitionTime.UTC().Format(time.RFC3339),
+		}
+	}
+	for _, j := range jobs {
+		cond, failed, finished := jobFinish(j)
+		if !finished {
+			continue
+		}
+		if owner := metav1.GetControllerOf(&j); owner != nil && owner.Kind == "CronJob" {
+			key := j.Namespace + "/" + owner.Name
+			if prev, seen := latest[key]; !seen || cond.LastTransitionTime.After(prev.cond.LastTransitionTime.Time) {
+				latest[key] = run{job: j, cond: cond, fail: failed}
+			}
+			continue
+		}
+		if now.Sub(cond.LastTransitionTime.Time) > jobFailureWindow {
+			continue
+		}
+		total++
+		if failed {
+			problems = append(problems, failure("Job", j.Namespace, j.Name, cond))
+		}
+	}
+	for _, r := range latest {
+		total++
+		if r.fail {
+			problems = append(problems, failure("CronJob", r.job.Namespace, metav1.GetControllerOf(&r.job).Name, r.cond))
+		}
+	}
+	// Newest failure first; map order must not leak into the screen.
+	sort.SliceStable(problems, func(i, j int) bool {
+		if problems[i].At != problems[j].At {
+			return problems[i].At > problems[j].At
+		}
+		return problems[i].Namespace+"/"+problems[i].Name < problems[j].Namespace+"/"+problems[j].Name
+	})
+	return finishCheck("jobs", total, total-len(problems), problems)
 }

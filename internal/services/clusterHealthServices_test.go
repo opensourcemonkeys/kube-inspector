@@ -2,10 +2,12 @@ package services_k8sclient
 
 import (
 	"testing"
+	"time"
 
 	"kube-ins/internal/models"
 
 	appsv1 "k8s.io/api/apps/v1"
+	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
@@ -175,5 +177,118 @@ func TestClassifyWorkloadsIgnoresScaledToZero(t *testing.T) {
 	)
 	if c.Total != 0 || c.State != models.CheckOK || len(c.Problems) != 0 {
 		t.Fatalf("scaled to zero = %+v", c)
+	}
+}
+
+var healthNow = time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
+
+func testPod(name string, phase corev1.PodPhase, cs ...corev1.ContainerStatus) corev1.Pod {
+	p := corev1.Pod{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "web"}}
+	p.Status.Phase = phase
+	p.Status.ContainerStatuses = cs
+	return p
+}
+
+func runningContainer(name string, ready bool, startedAgo time.Duration) corev1.ContainerStatus {
+	return corev1.ContainerStatus{Name: name, Ready: ready, State: corev1.ContainerState{
+		Running: &corev1.ContainerStateRunning{StartedAt: metav1.NewTime(healthNow.Add(-startedAgo))},
+	}}
+}
+
+func TestClassifyPodsUsesGraphSeverity(t *testing.T) {
+	crash := testPod("crash", corev1.PodRunning, corev1.ContainerStatus{Name: "app", State: corev1.ContainerState{
+		Waiting: &corev1.ContainerStateWaiting{Reason: "CrashLoopBackOff", Message: "back-off 5m0s"},
+	}})
+	c := classifyPods([]corev1.Pod{
+		testPod("fine", corev1.PodRunning, runningContainer("app", true, time.Hour)),
+		testPod("slow", corev1.PodRunning, runningContainer("app", false, 5*time.Minute)),
+		crash,
+		testPod("done", corev1.PodSucceeded),
+	}, healthNow)
+
+	if c.ID != "pods" || c.Total != 3 || c.Healthy != 1 || c.State != models.CheckErr {
+		t.Fatalf("check = %+v", c)
+	}
+	first := c.Problems[0]
+	if first.Code != "pod.waiting" || first.Severity != models.CheckErr || first.Container != "app" ||
+		first.Reason != "CrashLoopBackOff" || first.Kind != "Pod" || first.Name != "crash" || first.Namespace != "web" {
+		t.Fatalf("problems[0] = %+v", first)
+	}
+	if second := c.Problems[1]; second.Code != "pod.notReady" || second.Severity != models.CheckWarn || second.Name != "slow" {
+		t.Fatalf("problems[1] = %+v", second)
+	}
+}
+
+func TestClassifyPodsLeavesFailedJobPodsToJobs(t *testing.T) {
+	p := testPod("nightly-1-abcde", corev1.PodFailed, corev1.ContainerStatus{Name: "job", State: corev1.ContainerState{
+		Terminated: &corev1.ContainerStateTerminated{ExitCode: 1, Reason: "Error"},
+	}})
+	p.OwnerReferences = []metav1.OwnerReference{{Kind: "Job", Name: "nightly-1", Controller: boolp(true)}}
+	if c := classifyPods([]corev1.Pod{p}, healthNow); c.Total != 0 || len(c.Problems) != 0 {
+		t.Fatalf("failed job pod = %+v", c)
+	}
+}
+
+// testJob builds a Job in "batch"; cron names its owning CronJob ("" for a
+// standalone Job), done is "Complete", "Failed" or "" (still running).
+func testJob(name, cron, done string, finishedAgo time.Duration) batchv1.Job {
+	j := batchv1.Job{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "batch"}}
+	if cron != "" {
+		j.OwnerReferences = []metav1.OwnerReference{{Kind: "CronJob", Name: cron, Controller: boolp(true)}}
+	}
+	if done != "" {
+		j.Status.Conditions = []batchv1.JobCondition{{
+			Type: batchv1.JobConditionType(done), Status: corev1.ConditionTrue,
+			Reason: "BackoffLimitExceeded", Message: "Job has reached the specified backoff limit",
+			LastTransitionTime: metav1.NewTime(healthNow.Add(-finishedAgo)),
+		}}
+	}
+	return j
+}
+
+func problemNamed(c models.ClusterCheck, name string) *models.ClusterProblem {
+	for i := range c.Problems {
+		if c.Problems[i].Name == name {
+			return &c.Problems[i]
+		}
+	}
+	return nil
+}
+
+func TestClassifyJobsCronJobLatestRunDecides(t *testing.T) {
+	c := classifyJobs([]batchv1.Job{
+		testJob("nightly-1", "nightly", "Failed", 3*time.Hour),
+		testJob("nightly-2", "nightly", "Complete", time.Hour),
+		testJob("weekly-1", "weekly", "Failed", 30*time.Hour),
+		testJob("retry-1", "retry", "Failed", 2*time.Hour),
+		testJob("retry-2", "retry", "", 0),
+	}, healthNow)
+
+	if c.ID != "jobs" || c.Total != 3 || c.Healthy != 1 || c.State != models.CheckErr {
+		t.Fatalf("check = %+v", c)
+	}
+	if problemNamed(c, "nightly") != nil {
+		t.Fatalf("a later success clears the CronJob: %+v", c.Problems)
+	}
+	weekly := problemNamed(c, "weekly")
+	if weekly == nil || weekly.Kind != "CronJob" || weekly.Code != "job.failed" || weekly.Severity != models.CheckErr ||
+		weekly.Namespace != "batch" || weekly.Reason != "BackoffLimitExceeded" || weekly.At != healthNow.Add(-30*time.Hour).Format(time.RFC3339) {
+		t.Fatalf("weekly = %+v (the 24h window does not apply to CronJobs)", weekly)
+	}
+	if problemNamed(c, "retry") == nil {
+		t.Fatalf("a running Job does not clear the last finished failure: %+v", c.Problems)
+	}
+}
+
+func TestClassifyJobsStandaloneWindow(t *testing.T) {
+	c := classifyJobs([]batchv1.Job{
+		testJob("migrate", "", "Failed", 2*time.Hour),
+		testJob("old-migrate", "", "Failed", 25*time.Hour),
+	}, healthNow)
+	if c.Total != 1 || len(c.Problems) != 1 {
+		t.Fatalf("check = %+v", c)
+	}
+	if p := c.Problems[0]; p.Kind != "Job" || p.Name != "migrate" || p.Code != "job.failed" {
+		t.Fatalf("problem = %+v", p)
 	}
 }
