@@ -36,10 +36,22 @@ type DataConsumer struct {
 	Pods         int      `json:"pods"`
 }
 
+// SecretDraft is a Secret the create form sends. Values are base64, as in
+// DataEntry, so a binary file survives JSON; an empty Type means Opaque.
+type SecretDraft struct {
+	Namespace   string            `json:"namespace"`
+	Name        string            `json:"name"`
+	Type        string            `json:"type"`
+	Entries     []DataEntry       `json:"entries"`
+	Labels      map[string]string `json:"labels"`
+	Annotations map[string]string `json:"annotations"`
+}
+
 // DataSaveResult is the outcome of saving (or dry-running) a DataObject. Code
 // is "" on success, otherwise one the editor words itself: "conflict" (changed
-// since it was loaded), "immutable", "invalid" (a key the API would refuse) or
-// "rejected" (the API server's own refusal, in Message).
+// since it was loaded), "immutable", "invalid" (a key the API would refuse),
+// "exists" (creating a name that is taken) or "rejected" (the API server's
+// own refusal, in Message).
 type DataSaveResult struct {
 	Code            string `json:"code"`
 	Message         string `json:"message"`

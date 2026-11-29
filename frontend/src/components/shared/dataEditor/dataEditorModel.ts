@@ -59,6 +59,15 @@ export function bytesToText(bytes: Uint8Array): string | null {
     }
 }
 
+/** A file's bytes as text when they are UTF-8, otherwise kept as base64. */
+export function fileToValue(bytes: Uint8Array): { value: string; binary: boolean } {
+    const text = bytesToText(bytes);
+    return text === null ? { value: bytesToBase64(bytes), binary: true } : { value: text, binary: false };
+}
+
+/** A file name as a key the API server accepts: anything outside [-._a-zA-Z0-9] becomes `_`. */
+export const fileKey = (fileName: string) => fileName.replace(/[^-._a-zA-Z0-9]/g, '_');
+
 /** Builds the editor's entries from what GetDataObject returned. */
 export function entriesFromObject(entries: models.DataEntry[]): Entry[] {
     return entries.map((e) => {

@@ -15,7 +15,8 @@
     "clusterHistory": "Cluster History",
     "objectHistory": "History {{name}}",
     "ai": "AI Assistant",
-    "migration": "Cluster Migration"
+    "migration": "Cluster Migration",
+    "newSecret": "New Secret"
   },
   "portForward": {
     "startedSummary": "Port forward started",
@@ -1499,7 +1500,6 @@
       "confirm": "Restart selected",
       "skip": "Not now",
       "manual": "restart by hand",
-      "running": "Restarting…",
       "started": "Rollout started",
       "failed": "Restart failed"
     },
@@ -1657,6 +1657,99 @@
       "restartBody": "Workloads on {{source}} return to their earlier replica counts. {{target}} keeps running too, so both will write to anything they share.",
       "restartButton": "Start source",
       "new": "New migration"
+    }
+  },
+  "secretCreate": {
+    "title": "New Secret",
+    "type": {
+      "opaque": "Opaque",
+      "tls": "TLS",
+      "docker": "Registry",
+      "basic": "Basic auth",
+      "ssh": "SSH auth",
+      "custom": "Custom"
+    },
+    "customType": "Custom type",
+    "name": {
+      "empty": "A name is required.",
+      "invalid": "Lowercase letters, digits, “-” and “.”, starting and ending with a letter or digit.",
+      "length": "At most 253 characters."
+    },
+    "pickNamespace": "Pick a Namespace",
+    "namespacesFailed": "Could not list Namespaces: {{message}}",
+    "required": "Required.",
+    "fromFile": "From file",
+    "notPem": "That file is not text; a PEM file is expected.",
+    "tls": {
+      "cert": "Certificate",
+      "key": "Private key"
+    },
+    "basic": {
+      "required": "Enter a username, a password, or both."
+    },
+    "ssh": {
+      "key": "Private key"
+    },
+    "docker": {
+      "title": "Registries",
+      "required": "Add at least one registry with an address."
+    },
+    "extraKeys": "Extra keys",
+    "rowsHint": {
+      "opaque": "Type a value, or add files: each file becomes a key named after it.",
+      "custom": "Type a value, or add files: each file becomes a key named after it.",
+      "tls": "Other keys stored alongside, such as ca.crt.",
+      "docker": "Other keys stored alongside.",
+      "basic": "Other keys stored alongside.",
+      "ssh": "Other keys stored alongside, such as known_hosts."
+    },
+    "noKeys": "No keys yet. Add one, or drop files here.",
+    "addFiles": "Add files",
+    "drop": "Drop files to add them",
+    "placed": "Keys added: {{added}} new, {{replaced}} replaced",
+    "env": {
+      "open": "Import .env",
+      "title": "Import a .env file",
+      "label": "KEY=VALUE lines",
+      "fromFile": "Load from file",
+      "notText": "That file is not text.",
+      "found_one": "{{count}} key found",
+      "found_other": "{{count}} keys found",
+      "badLines": "Not KEY=VALUE, skipped: line {{lines}}",
+      "replaceNote": "A key that already exists gets the new value.",
+      "add_one": "Add {{count}} key",
+      "add_other": "Add {{count}} keys"
+    },
+    "advanced": "Labels and annotations",
+    "meta": {
+      "labels": "Labels",
+      "annotations": "Annotations",
+      "addLabel": "Add label",
+      "addAnnotation": "Add annotation",
+      "key": "Key",
+      "value": "Value",
+      "remove": "Remove",
+      "invalid": "Every row needs a key, and no key may repeat."
+    },
+    "fixFirst": "Fill in the marked fields first.",
+    "created": "{{name}} created",
+    "review": {
+      "open": "Review and create",
+      "hint": "Dry-run the Secret on the API server, then create it (Ctrl+S)",
+      "title": "Create {{name}}",
+      "create": "Create",
+      "creating": "Creating…",
+      "keys_one": "{{count}} key",
+      "keys_other": "{{count}} keys",
+      "code": {
+        "exists": "A Secret with this name already exists",
+        "invalid": "A name, key or label is not valid",
+        "rejected": "The API server refused the Secret"
+      }
+    },
+    "col": {
+      "definition": "Definition",
+      "data": "Data"
     }
   }
 }

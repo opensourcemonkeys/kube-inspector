@@ -3105,6 +3105,81 @@ button.ov-top__row:hover { background: var(--bezel-high); }
 .de-restart__ref { font-family: var(--font-family-mono); font-size: 12.5px; }
 .de-restart__usage { font-family: var(--font-family-mono); font-size: 11.5px; color: var(--ink-3); }
 
+/* New Secret form (components/secret/create): Definition | Data over a
+   scrolling body, the review key pinned in a footer bar. The whole body is a
+   drop target for files. Two columns from a 980px *panel* width (a container
+   query, like pod-detail: a Dockview split narrows the panel, not the window),
+   one below. The content takes the panel's whole width: Definition grows to
+   400px at most and Data takes the rest, so a full-screen panel has no empty
+   margins; the footer's key lines up with Data's right edge. */
+.sc { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--screen); }
+.sc-body { position: relative; flex: 1; min-height: 0; overflow: auto; container-type: inline-size; container-name: secret-create; }
+.sc-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "def" "data" "meta";
+  gap: 20px; padding: 16px 20px 24px;
+}
+.sc-col { min-width: 0; }
+.sc-col--def { grid-area: def; }
+.sc-col--data { grid-area: data; }
+.sc-col--meta { grid-area: meta; }
+/* Opaque/custom: the key list is the whole Data column, so its own rule would double the heading's. */
+.sc-col--data > h4 + div[hidden] + .sc-section { padding-top: 0; border-top: 0; }
+/* An even grid of type keys rather than a row that wraps raggedly: six across in the single column, 3×2 in the Definition column.
+   It must come before the @container block, which overrides it at the same
+   specificity. */
+.sc-types .segmented { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); width: 100%; box-sizing: border-box; }
+.sc-types .segmented__opt { padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@container secret-create (min-width: 980px) {
+  .sc-layout {
+    grid-template-columns: clamp(300px, 26%, 400px) minmax(0, 1fr); grid-template-rows: auto 1fr;
+    grid-template-areas: "def data" "meta data"; column-gap: 24px;
+  }
+  .sc-col--data { padding-left: 24px; border-left: 1px solid var(--line); }
+  .sc-col--meta { align-self: start; }
+  /* auto-fit would turn 3×2 into 4+2 once the column reaches 400px. */
+  .sc-types .segmented { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.sc-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.sc-pair .p-dropdown { width: 100%; }
+.sc-field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sc-masked { display: flex; align-items: flex-start; gap: 4px; }
+.sc-masked .p-inputtextarea { flex: 1; min-width: 0; max-height: 200px; overflow: auto; font-size: 12px; line-height: 1.45; resize: vertical; }
+/* Drawn as dots while hidden; a textarea, so a pasted PEM keeps its line breaks. */
+.sc-masked .p-inputtextarea.is-masked { -webkit-text-security: disc; }
+.sc-layout .de-tls { padding: 0; border-bottom: 0; }
+.sc-layout .de-docker { padding: 0; overflow: visible; }
+.sc-section { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sc-section__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sc-section__title { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.sc-section__actions { display: flex; flex-wrap: wrap; gap: 2px; margin-left: auto; }
+.sc-section .dlg-note { margin: 0; }
+.sc-rows { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sc-rows__empty { margin: 0; padding: 14px; border: 1px dashed var(--line-strong); border-radius: var(--radius-pop); font-size: 12px; color: var(--ink-3); text-align: center; }
+/* The key name stops at 320px; on a wide screen the value takes the rest. */
+.sc-row { display: grid; grid-template-columns: minmax(140px, min(35%, 320px)) minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.sc-row__key { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sc-row__key .p-inputtext { width: 100%; height: var(--ctl-h); font-size: 12.5px; }
+.sc-row__key .dlg-error { font-size: 11.5px; }
+.sc-row__value { min-width: 0; }
+.sc-row__file { margin: 0; display: flex; align-items: center; height: var(--ctl-h); padding: 0 9px; border: 1px solid var(--line-strong); border-radius: var(--radius-ctl); background: var(--well); font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sc-row__actions { display: flex; gap: 2px; }
+.sc-meta-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.sc-meta-row .p-inputtext { width: 100%; height: var(--ctl-h); font-size: 12.5px; }
+.sc-advanced { padding-top: 12px; border-top: 1px solid var(--line); }
+.sc-advanced > summary { cursor: pointer; padding: 2px 0; font-size: 12.5px; font-weight: 600; color: var(--ink); user-select: none; }
+.sc-advanced[open] > summary { margin-bottom: 12px; }
+.sc-drop { position: absolute; inset: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: color-mix(in srgb, var(--screen) 85%, transparent); border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); border-radius: var(--radius-pop); color: var(--accent); font-size: 13px; font-weight: 600; pointer-events: none; }
+.sc-body.is-dragging { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+/* Same 20px side padding as .sc-layout, so the key sits under Data's right edge. */
+.sc-footer { padding: 8px 20px; border-top: 1px solid var(--line); background: var(--bezel); }
+.sc-footer__inner { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.sc-footer .dlg-note { margin: 0; }
+.sc-env-dialog { width: min(640px, calc(100vw - 32px)); }
+.sc-review-keys { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line-strong); border-radius: var(--radius-ctl); max-height: 240px; overflow: auto; }
+.sc-review-keys li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 10px; font-size: 12.5px; }
+.sc-review-keys li + li { border-top: 1px solid var(--line-strong); }
+.sc-review-keys__size { color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
 /* Empty: what is (not) there, and the way out when filters caused it. */
 .rlv-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 16px; color: var(--ink-2); font-size: 13px; text-align: center; }
 /* Loading placeholder (PanelSkeleton.tsx): static bars, no shimmer. */

@@ -271,7 +271,8 @@
   },
   "secret": {
     "title": "Secret 一覧",
-    "empty": "Secret が見つかりません"
+    "empty": "Secret が見つかりません",
+    "create": "新しい Secret"
   },
   "service": {
     "title": "Service 一覧",

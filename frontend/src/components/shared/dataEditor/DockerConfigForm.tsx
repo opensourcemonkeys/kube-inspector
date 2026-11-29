@@ -10,12 +10,13 @@ import { buildDockerConfig, nextEntryId, type Registry } from './dataEditorModel
 const NO_AUTOFILL = 'off';
 const REGISTRY_EXAMPLE = 'ghcr.io';
 
-function SecretInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+/** A one-line credential field, hidden until asked for. Single-line only: a pasted PEM would lose its line breaks. */
+export function SecretInput({ value, onChange, invalid, id }: { value: string; onChange: (v: string) => void; invalid?: boolean; id?: string }) {
     const t = useT();
     const [shown, setShown] = useState(false);
     return (
         <span className="de-secret-input">
-            <InputText type={shown ? 'text' : 'password'} value={value} onChange={(e) => onChange(e.target.value)} autoComplete={NO_AUTOFILL} />
+            <InputText id={id} type={shown ? 'text' : 'password'} value={value} onChange={(e) => onChange(e.target.value)} autoComplete={NO_AUTOFILL} invalid={invalid} />
             <RowAction icon={shown ? <VscEyeClosed size={15} /> : <VscEye size={15} />}
                 label={t(shown ? 'panels:dataEditor.hide' : 'panels:dataEditor.show')} onClick={() => setShown((v) => !v)} />
         </span>

@@ -524,6 +524,12 @@ func (a *App) SaveDataObject(clusterName, kind, namespace, name, resourceVersion
 	return bussiness.SaveDataObject(clusterName, kind, namespace, name, resourceVersion, entries, dryRun)
 }
 
+// CreateSecret creates the Secret the create form describes; with dryRun the
+// API server only checks it. Outcomes are DataSaveResult codes, like SaveDataObject.
+func (a *App) CreateSecret(clusterName string, draft models.SecretDraft, dryRun bool) (models.DataSaveResult, error) {
+	return bussiness.CreateSecret(clusterName, draft, dryRun)
+}
+
 func (a *App) GetDataConsumers(clusterName, kind, namespace, name string) ([]models.DataConsumer, error) {
 	return bussiness.GetDataConsumers(clusterName, kind, namespace, name)
 }

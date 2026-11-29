@@ -111,6 +111,11 @@ export interface SecretEditorDef {
     referencePanel: string;
 }
 
+export interface SecretCreateDef {
+    clusterName: string;
+    referencePanel: string;
+}
+
 export interface RoleEditorDef {
     clusterName: string;
     name: string;
@@ -172,6 +177,7 @@ interface TabContextValue {
     openPolicyViewer: (def: PolicyViewerDef) => void;
     openConfigMapEditor: (def: ConfigMapEditorDef) => void;
     openSecretEditor: (def: SecretEditorDef) => void;
+    openSecretCreate: (def: SecretCreateDef) => void;
     openRoleEditor: (def: RoleEditorDef) => void;
     openRoleBindingEditor: (def: RoleBindingEditorDef) => void;
     openObjectYaml: (def: ObjectYamlDef) => void;
@@ -508,6 +514,32 @@ export function TabProvider({ children }: { children: React.ReactNode }) {
         api.addPanel(addOptions);
     }, [t]);
 
+    // One new-Secret form per cluster: opening it again focuses the one in progress.
+    const openSecretCreate = useCallback((def: SecretCreateDef) => {
+        const api = apiRef.current;
+        if (!api) return;
+
+        const panelId = `secret-create:${def.clusterName}`;
+        const existing = api.getPanel(panelId);
+        if (existing) {
+            existing.focus();
+            return;
+        }
+
+        const titleParams = { titleKey: 'panels:title.newSecret', titleVars: { suffix: def.clusterName } };
+        const addOptions: any = {
+            id: panelId,
+            component: 'secretCreate',
+            title: renderPanelTitle(t, titleParams),
+            params: { clusterName: def.clusterName, referencePanel: def.referencePanel, ...titleParams },
+        };
+
+        const pos = positionAfter(api, def.referencePanel);
+        if (pos) addOptions.position = pos;
+
+        api.addPanel(addOptions);
+    }, [t]);
+
     const openSecretEditor = useCallback((def: SecretEditorDef) => {
         const api = apiRef.current;
         if (!api) return;
@@ -836,6 +868,9 @@ export function TabProvider({ children }: { children: React.ReactNode }) {
             case 'secretEditor':
                 openSecretEditor({ clusterName: cn, name: p.name, namespace: p.namespace, referencePanel: '' });
                 break;
+            case 'secretCreate':
+                openSecretCreate({ clusterName: cn, referencePanel: '' });
+                break;
             case 'roleEditor':
                 openRoleEditor({ clusterName: cn, name: p.name, namespace: p.namespace, referencePanel: '' });
                 break;
@@ -891,10 +926,10 @@ export function TabProvider({ children }: { children: React.ReactNode }) {
                 openDiagnostics();
                 break;
         }
-    }, [openReceivedSession, openTab, openYamlPanel, openLogPanel, openPolicyViewer, openConfigMapEditor, openSecretEditor, openRoleEditor, openRoleBindingEditor, openObjectYaml, openDescribePanel, openClusterResourceView, openToolbox, openAiAssistant, openClusterHistory, openMigration, openObjectHistory, openApplyYaml, openDiagnostics, openPortForwards]);
+    }, [openReceivedSession, openTab, openYamlPanel, openLogPanel, openPolicyViewer, openConfigMapEditor, openSecretEditor, openSecretCreate, openRoleEditor, openRoleBindingEditor, openObjectYaml, openDescribePanel, openClusterResourceView, openToolbox, openAiAssistant, openClusterHistory, openMigration, openObjectHistory, openApplyYaml, openDiagnostics, openPortForwards]);
 
     return (
-        <TabContext.Provider value={{ registerApi, getApi, openTab, openYamlPanel, openLogPanel, openExecPanel, openNodeShellPanel, openPolicyViewer, openConfigMapEditor, openSecretEditor, openRoleEditor, openRoleBindingEditor, openObjectYaml, openDescribePanel, openTerminal, openApplyYaml, openClusterResourceView, openToolbox, openAiAssistant, openClusterHistory, openMigration, openObjectHistory, openDiagnostics, openPortForwards, openReceivedPanel }}>
+        <TabContext.Provider value={{ registerApi, getApi, openTab, openYamlPanel, openLogPanel, openExecPanel, openNodeShellPanel, openPolicyViewer, openConfigMapEditor, openSecretEditor, openSecretCreate, openRoleEditor, openRoleBindingEditor, openObjectYaml, openDescribePanel, openTerminal, openApplyYaml, openClusterResourceView, openToolbox, openAiAssistant, openClusterHistory, openMigration, openObjectHistory, openDiagnostics, openPortForwards, openReceivedPanel }}>
             {children}
         </TabContext.Provider>
     );

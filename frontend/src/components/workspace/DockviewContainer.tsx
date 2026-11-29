@@ -49,6 +49,7 @@ const rawComponents = {
     objectHistory: lazy(() => import('../toolbox/history/ObjectHistoryPanel')),
     configMapEditor: lazy(() => import('../configmap/ConfigMapEditorPanel')),
     secretEditor: lazy(() => import('../secret/SecretEditorPanel')),
+    secretCreate: lazy(() => import('../secret/create/SecretCreatePanel')),
     podExec: lazy(() => import('../pod/PodExecPanel')),
     nodeShell: lazy(() => import('../node/NodeShellPanel')),
     roleEditor: lazy(() => import('../role/RoleEditorPanel')),

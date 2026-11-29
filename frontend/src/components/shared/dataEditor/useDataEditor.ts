@@ -4,7 +4,7 @@ import type { models } from '../../../../wailsjs/go/models';
 import { errText } from '../../../lib/errText';
 import { markDirty } from '../../../lib/unsavedChanges';
 import {
-    bytesToBase64, bytesToText, diffEntries, entriesFromObject, nextEntryId, rebaseDraft,
+    diffEntries, entriesFromObject, fileKey, fileToValue, nextEntryId, rebaseDraft,
     type DataKind, type Entry,
 } from './dataEditorModel';
 
@@ -86,15 +86,9 @@ export function useDataEditor(clusterName: string, kind: DataKind, namespace: st
         return e.id;
     };
 
-    /** A file's bytes as text when they are UTF-8, otherwise kept as base64. */
-    const fileValue = (bytes: Uint8Array) => {
-        const text = bytesToText(bytes);
-        return text === null ? { value: bytesToBase64(bytes), binary: true } : { value: text, binary: false };
-    };
-
     const addFile = (fileName: string, bytes: Uint8Array) => {
-        const { value, binary } = fileValue(bytes);
-        const key = fileName.replace(/[^-._a-zA-Z0-9]/g, '_');
+        const { value, binary } = fileToValue(bytes);
+        const key = fileKey(fileName);
         const existing = draft.find((e) => e.key === key && !e.deleted);
         if (existing) {
             replaceWithFile(existing.id, bytes);
@@ -105,7 +99,7 @@ export function useDataEditor(clusterName: string, kind: DataKind, namespace: st
     };
 
     const replaceWithFile = (id: number, bytes: Uint8Array) => {
-        update(id, fileValue(bytes));
+        update(id, fileToValue(bytes));
         bump(id);
     };
 

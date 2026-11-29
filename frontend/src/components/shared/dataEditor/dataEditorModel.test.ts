@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
     base64ToBytes, buildDockerConfig, byteSize, diffEntries, entriesForSave, entriesFromObject,
-    keyProblem, languageFor, parseDockerConfig, parseProblem, rebaseDraft, textToBase64, type Entry,
+    fileKey, fileToValue, keyProblem, languageFor, parseDockerConfig, parseProblem, rebaseDraft, textToBase64, type Entry,
 } from './dataEditorModel';
 
 const load = (pairs: Record<string, string>, binary: Record<string, string> = {}) =>
@@ -114,5 +114,16 @@ describe('docker config', () => {
         expect(parseDockerConfig('{"auths":{},"credsStore":"x"}')).toBeNull();
         expect(parseDockerConfig('not json')).toBeNull();
         expect(parseDockerConfig('')).toEqual([]);
+    });
+});
+
+describe('files', () => {
+    it('keeps a UTF-8 file as text and anything else as base64', () => {
+        expect(fileToValue(new TextEncoder().encode('a=1\n'))).toEqual({ value: 'a=1\n', binary: false });
+        expect(fileToValue(new Uint8Array([0xff, 0x00]))).toEqual({ value: btoa(String.fromCharCode(0xff, 0x00)), binary: true });
+    });
+    it('turns a file name into a valid key', () => {
+        expect(fileKey('my cert (1).pem')).toBe('my_cert__1_.pem');
+        expect(fileKey('app.properties')).toBe('app.properties');
     });
 });

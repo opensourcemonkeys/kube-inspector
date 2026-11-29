@@ -43,19 +43,27 @@ export function formatBytes(n: number): string {
     return `${(n / 1024 / 1024).toFixed(1)} MiB`;
 }
 
-/** Reads a picked file's bytes; resolves null when the picker was dismissed. */
-export function pickFile(): Promise<{ name: string; bytes: Uint8Array } | null> {
+export interface PickedFile { name: string; bytes: Uint8Array }
+
+/** Reads files' bytes (a drop or a picker's FileList). */
+export const readFiles = (files: Iterable<File>): Promise<PickedFile[]> =>
+    Promise.all([...files].map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })));
+
+/** Reads the picked files' bytes; resolves [] when the picker was dismissed. */
+export function pickFiles(multiple = true): Promise<PickedFile[]> {
     return new Promise((resolve) => {
         const input = document.createElement('input');
         input.type = 'file';
-        input.onchange = async () => {
-            const file = input.files?.[0];
-            if (!file) return resolve(null);
-            resolve({ name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) });
-        };
-        input.oncancel = () => resolve(null);
+        input.multiple = multiple;
+        input.onchange = () => { void readFiles(input.files ?? []).then(resolve); };
+        input.oncancel = () => resolve([]);
         input.click();
     });
+}
+
+/** Reads a picked file's bytes; resolves null when the picker was dismissed. */
+export async function pickFile(): Promise<PickedFile | null> {
+    return (await pickFiles(false))[0] ?? null;
 }
 
 /**

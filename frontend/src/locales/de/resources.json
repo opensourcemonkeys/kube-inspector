@@ -271,7 +271,8 @@
   },
   "secret": {
     "title": "Secret-Liste",
-    "empty": "Keine Secrets gefunden"
+    "empty": "Keine Secrets gefunden",
+    "create": "Neues Secret"
   },
   "service": {
     "title": "Service-Liste",

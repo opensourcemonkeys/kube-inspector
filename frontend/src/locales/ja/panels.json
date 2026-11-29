@@ -15,7 +15,8 @@
     "clusterHistory": "クラスター履歴",
     "objectHistory": "履歴 {{name}}",
     "ai": "AI アシスタント",
-    "migration": "クラスター移行"
+    "migration": "クラスター移行",
+    "newSecret": "新しい Secret"
   },
   "portForward": {
     "startedSummary": "ポートフォワードを開始しました",
@@ -1470,7 +1471,6 @@
       "confirm": "選択したものを再起動",
       "skip": "今はしない",
       "manual": "手動で再起動してください",
-      "running": "再起動中…",
       "started": "ロールアウト開始",
       "failed": "再起動に失敗しました"
     },
@@ -1627,6 +1627,96 @@
       "restartBody": "{{source}} のワークロードは以前のレプリカ数に戻ります。{{target}} も動作し続けるため、共有しているものには両方が書き込みます。",
       "restartButton": "移行元を起動",
       "new": "新しい移行"
+    }
+  },
+  "secretCreate": {
+    "title": "新しい Secret",
+    "type": {
+      "opaque": "Opaque",
+      "tls": "TLS",
+      "docker": "レジストリ",
+      "basic": "Basic 認証",
+      "ssh": "SSH 認証",
+      "custom": "カスタム"
+    },
+    "customType": "カスタムタイプ",
+    "name": {
+      "empty": "名前は必須です。",
+      "invalid": "小文字、数字、「-」、「.」のみ。先頭と末尾は英数字にしてください。",
+      "length": "253 文字以内。"
+    },
+    "pickNamespace": "Namespace を選択",
+    "namespacesFailed": "Namespace を一覧できませんでした: {{message}}",
+    "required": "必須です。",
+    "fromFile": "ファイルから",
+    "notPem": "このファイルはテキストではありません。PEM ファイルが必要です。",
+    "tls": {
+      "cert": "証明書",
+      "key": "秘密鍵"
+    },
+    "basic": {
+      "required": "ユーザー名かパスワード、または両方を入力してください。"
+    },
+    "ssh": {
+      "key": "秘密鍵"
+    },
+    "docker": {
+      "title": "レジストリ",
+      "required": "アドレス付きのレジストリを 1 つ以上追加してください。"
+    },
+    "extraKeys": "追加のキー",
+    "rowsHint": {
+      "opaque": "値を入力するか、ファイルを追加します。各ファイルはその名前のキーになります。",
+      "custom": "値を入力するか、ファイルを追加します。各ファイルはその名前のキーになります。",
+      "tls": "一緒に保存するその他のキー（例: ca.crt）。",
+      "docker": "一緒に保存するその他のキー。",
+      "basic": "一緒に保存するその他のキー。",
+      "ssh": "一緒に保存するその他のキー（例: known_hosts）。"
+    },
+    "noKeys": "まだキーがありません。追加するか、ここにファイルをドロップしてください。",
+    "addFiles": "ファイルを追加",
+    "drop": "ドロップして追加",
+    "placed": "キーを追加しました: 新規 {{added}}、置き換え {{replaced}}",
+    "env": {
+      "open": ".env をインポート",
+      "title": ".env ファイルをインポート",
+      "label": "KEY=VALUE 形式の行",
+      "fromFile": "ファイルから読み込む",
+      "notText": "このファイルはテキストではありません。",
+      "found_other": "{{count}} 個のキーが見つかりました",
+      "badLines": "KEY=VALUE ではないためスキップ: {{lines}} 行目",
+      "replaceNote": "既にあるキーには新しい値が入ります。",
+      "add_other": "{{count}} 個のキーを追加"
+    },
+    "advanced": "ラベルとアノテーション",
+    "meta": {
+      "labels": "ラベル",
+      "annotations": "アノテーション",
+      "addLabel": "ラベルを追加",
+      "addAnnotation": "アノテーションを追加",
+      "key": "キー",
+      "value": "値",
+      "remove": "削除",
+      "invalid": "各行にキーが必要で、キーの重複はできません。"
+    },
+    "fixFirst": "先にマークされた項目を入力してください。",
+    "created": "{{name}} を作成しました",
+    "review": {
+      "open": "確認して作成",
+      "hint": "API サーバーで Secret をドライランしてから作成します (Ctrl+S)",
+      "title": "{{name}} を作成",
+      "create": "作成",
+      "creating": "作成中…",
+      "keys_other": "{{count}} 個のキー",
+      "code": {
+        "exists": "同じ名前の Secret が既にあります",
+        "invalid": "名前、キー、またはラベルが無効です",
+        "rejected": "API サーバーが Secret を拒否しました"
+      }
+    },
+    "col": {
+      "definition": "定義",
+      "data": "データ"
     }
   }
 }

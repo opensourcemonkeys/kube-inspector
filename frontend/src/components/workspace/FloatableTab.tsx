@@ -59,6 +59,7 @@ function getComponentType(panelId: string): string {
     if (panelId.startsWith('policy:')) return 'policyViewer';
     if (panelId.startsWith('configmap-editor:')) return 'configMapEditor';
     if (panelId.startsWith('secret-editor:')) return 'secretEditor';
+    if (panelId.startsWith('secret-create:')) return 'secretCreate';
     if (panelId.startsWith('role-editor:')) return 'roleEditor';
     if (panelId.startsWith('rolebinding-editor:')) return 'roleBindingEditor';
     if (panelId.startsWith('object-yaml:')) return 'objectYaml';

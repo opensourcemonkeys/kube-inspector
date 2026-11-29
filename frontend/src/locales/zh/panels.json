@@ -15,7 +15,8 @@
     "clusterHistory": "集群历史",
     "objectHistory": "历史 {{name}}",
     "ai": "AI 助手",
-    "migration": "集群迁移"
+    "migration": "集群迁移",
+    "newSecret": "新建 Secret"
   },
   "portForward": {
     "startedSummary": "端口转发已启动",
@@ -1470,7 +1471,6 @@
       "confirm": "重启所选",
       "skip": "暂不",
       "manual": "请手动重启",
-      "running": "正在重启…",
       "started": "已开始滚动更新",
       "failed": "重启失败"
     },
@@ -1627,6 +1627,96 @@
       "restartBody": "{{source}} 上的工作负载将恢复之前的副本数。{{target}} 也会继续运行,因此两者都会写入它们共享的任何内容。",
       "restartButton": "启动源",
       "new": "新建迁移"
+    }
+  },
+  "secretCreate": {
+    "title": "新建 Secret",
+    "type": {
+      "opaque": "Opaque",
+      "tls": "TLS",
+      "docker": "镜像仓库",
+      "basic": "基本认证",
+      "ssh": "SSH 认证",
+      "custom": "自定义"
+    },
+    "customType": "自定义类型",
+    "name": {
+      "empty": "名称为必填项。",
+      "invalid": "仅限小写字母、数字、“-”和“.”，且以字母或数字开头和结尾。",
+      "length": "最多 253 个字符。"
+    },
+    "pickNamespace": "选择 Namespace",
+    "namespacesFailed": "无法列出 Namespace：{{message}}",
+    "required": "必填。",
+    "fromFile": "从文件",
+    "notPem": "该文件不是文本；需要 PEM 文件。",
+    "tls": {
+      "cert": "证书",
+      "key": "私钥"
+    },
+    "basic": {
+      "required": "请输入用户名或密码，或两者都填。"
+    },
+    "ssh": {
+      "key": "私钥"
+    },
+    "docker": {
+      "title": "镜像仓库",
+      "required": "至少添加一个带地址的镜像仓库。"
+    },
+    "extraKeys": "额外的键",
+    "rowsHint": {
+      "opaque": "输入值或添加文件：每个文件都会成为以其文件名命名的键。",
+      "custom": "输入值或添加文件：每个文件都会成为以其文件名命名的键。",
+      "tls": "一并存储的其他键，例如 ca.crt。",
+      "docker": "一并存储的其他键。",
+      "basic": "一并存储的其他键。",
+      "ssh": "一并存储的其他键，例如 known_hosts。"
+    },
+    "noKeys": "还没有键。添加一个，或将文件拖放到此处。",
+    "addFiles": "添加文件",
+    "drop": "拖放文件以添加",
+    "placed": "已添加键：新增 {{added}} 个，替换 {{replaced}} 个",
+    "env": {
+      "open": "导入 .env",
+      "title": "导入 .env 文件",
+      "label": "KEY=VALUE 行",
+      "fromFile": "从文件加载",
+      "notText": "该文件不是文本。",
+      "found_other": "找到 {{count}} 个键",
+      "badLines": "不是 KEY=VALUE，已跳过：第 {{lines}} 行",
+      "replaceNote": "已存在的键会被赋予新值。",
+      "add_other": "添加 {{count}} 个键"
+    },
+    "advanced": "标签和注解",
+    "meta": {
+      "labels": "标签",
+      "annotations": "注解",
+      "addLabel": "添加标签",
+      "addAnnotation": "添加注解",
+      "key": "键",
+      "value": "值",
+      "remove": "移除",
+      "invalid": "每行都需要一个键，且键不能重复。"
+    },
+    "fixFirst": "请先填写标记的字段。",
+    "created": "已创建 {{name}}",
+    "review": {
+      "open": "检查并创建",
+      "hint": "先在 API 服务器上试运行该 Secret，然后创建 (Ctrl+S)",
+      "title": "创建 {{name}}",
+      "create": "创建",
+      "creating": "正在创建…",
+      "keys_other": "{{count}} 个键",
+      "code": {
+        "exists": "已存在同名的 Secret",
+        "invalid": "名称、键或标签无效",
+        "rejected": "API 服务器拒绝了该 Secret"
+      }
+    },
+    "col": {
+      "definition": "定义",
+      "data": "数据"
     }
   }
 }

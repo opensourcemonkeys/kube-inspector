@@ -28,8 +28,26 @@ func SaveDataObject(clusterName, kind, namespace, name, resourceVersion string, 
 		return models.DataSaveResult{}, fmt.Errorf("connect to cluster %q: %w", clusterName, err)
 	}
 	rv, err := services.SaveDataObject(kind, namespace, name, resourceVersion, entries, dryRun, client)
+	res := saveResult(err)
+	res.ResourceVersion = rv
+	return res, nil
+}
+
+// CreateSecret creates (or, with dryRun, only checks) the Secret the create
+// form describes. Like SaveDataObject, every outcome is a DataSaveResult.
+func CreateSecret(clusterName string, draft models.SecretDraft, dryRun bool) (models.DataSaveResult, error) {
+	client, err := repository.NewK8sClientForCluster(clusterName)
+	if err != nil {
+		return models.DataSaveResult{}, fmt.Errorf("connect to cluster %q: %w", clusterName, err)
+	}
+	return saveResult(services.CreateSecret(draft, dryRun, client)), nil
+}
+
+// saveResult words a save's error as the code the frontend words itself:
+// "" on success, "rejected" (with the API server's text) for anything else.
+func saveResult(err error) models.DataSaveResult {
 	if err == nil {
-		return models.DataSaveResult{ResourceVersion: rv}, nil
+		return models.DataSaveResult{}
 	}
 	res := models.DataSaveResult{Code: "rejected", Message: err.Error()}
 	switch {
@@ -39,8 +57,10 @@ func SaveDataObject(clusterName, kind, namespace, name, resourceVersion string, 
 		res.Code = "immutable"
 	case errors.Is(err, services.ErrDataInvalid):
 		res.Code = "invalid"
+	case errors.Is(err, services.ErrDataExists):
+		res.Code = "exists"
 	}
-	return res, nil
+	return res
 }
 
 // GetDataConsumers lists the workloads using a ConfigMap or Secret.

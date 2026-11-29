@@ -173,6 +173,7 @@ export default function DataEditor({ kind, clusterName, namespace, name, api }: 
                 state={state}
                 consumers={consumers}
                 onSaved={onSaved}
+                notify={notify}
             />
         </div>
     );

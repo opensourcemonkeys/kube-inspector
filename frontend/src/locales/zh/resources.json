@@ -271,7 +271,8 @@
   },
   "secret": {
     "title": "Secret 列表",
-    "empty": "未找到 Secret"
+    "empty": "未找到 Secret",
+    "create": "新建 Secret"
   },
   "service": {
     "title": "Service 列表",

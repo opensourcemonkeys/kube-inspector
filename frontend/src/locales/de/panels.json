@@ -15,7 +15,8 @@
     "clusterHistory": "Cluster-Verlauf",
     "objectHistory": "Verlauf {{name}}",
     "ai": "KI-Assistent",
-    "migration": "Cluster-Migration"
+    "migration": "Cluster-Migration",
+    "newSecret": "Neues Secret"
   },
   "portForward": {
     "startedSummary": "Port-Weiterleitung gestartet",
@@ -1499,7 +1500,6 @@
       "confirm": "Ausgewählte neu starten",
       "skip": "Nicht jetzt",
       "manual": "manuell neu starten",
-      "running": "Neustart läuft…",
       "started": "Rollout gestartet",
       "failed": "Neustart fehlgeschlagen"
     },
@@ -1657,6 +1657,99 @@
       "restartBody": "Workloads auf {{source}} kehren zu ihren früheren Replikazahlen zurück. {{target}} läuft ebenfalls weiter, beide schreiben also auf alles, was sie gemeinsam nutzen.",
       "restartButton": "Quelle starten",
       "new": "Neue Migration"
+    }
+  },
+  "secretCreate": {
+    "title": "Neues Secret",
+    "type": {
+      "opaque": "Opaque",
+      "tls": "TLS",
+      "docker": "Registry",
+      "basic": "Basic Auth",
+      "ssh": "SSH-Auth",
+      "custom": "Eigener Typ"
+    },
+    "customType": "Eigener Typ",
+    "name": {
+      "empty": "Ein Name ist erforderlich.",
+      "invalid": "Kleinbuchstaben, Ziffern, „-“ und „.“, beginnend und endend mit Buchstabe oder Ziffer.",
+      "length": "Höchstens 253 Zeichen."
+    },
+    "pickNamespace": "Namespace wählen",
+    "namespacesFailed": "Namespaces konnten nicht geladen werden: {{message}}",
+    "required": "Erforderlich.",
+    "fromFile": "Aus Datei",
+    "notPem": "Diese Datei ist kein Text; erwartet wird eine PEM-Datei.",
+    "tls": {
+      "cert": "Zertifikat",
+      "key": "Privater Schlüssel"
+    },
+    "basic": {
+      "required": "Benutzername, Passwort oder beides eingeben."
+    },
+    "ssh": {
+      "key": "Privater Schlüssel"
+    },
+    "docker": {
+      "title": "Registries",
+      "required": "Mindestens eine Registry mit Adresse hinzufügen."
+    },
+    "extraKeys": "Weitere Schlüssel",
+    "rowsHint": {
+      "opaque": "Wert eingeben oder Dateien hinzufügen: Jede Datei wird ein Schlüssel mit ihrem Namen.",
+      "custom": "Wert eingeben oder Dateien hinzufügen: Jede Datei wird ein Schlüssel mit ihrem Namen.",
+      "tls": "Weitere Schlüssel, die mitgespeichert werden, z. B. ca.crt.",
+      "docker": "Weitere Schlüssel, die mitgespeichert werden.",
+      "basic": "Weitere Schlüssel, die mitgespeichert werden.",
+      "ssh": "Weitere Schlüssel, die mitgespeichert werden, z. B. known_hosts."
+    },
+    "noKeys": "Noch keine Schlüssel. Einen hinzufügen oder Dateien hier ablegen.",
+    "addFiles": "Dateien hinzufügen",
+    "drop": "Dateien zum Hinzufügen ablegen",
+    "placed": "Schlüssel hinzugefügt: {{added}} neu, {{replaced}} ersetzt",
+    "env": {
+      "open": ".env importieren",
+      "title": ".env-Datei importieren",
+      "label": "KEY=VALUE-Zeilen",
+      "fromFile": "Aus Datei laden",
+      "notText": "Diese Datei ist kein Text.",
+      "found_one": "{{count}} Schlüssel gefunden",
+      "found_other": "{{count}} Schlüssel gefunden",
+      "badLines": "Kein KEY=VALUE, übersprungen: Zeile {{lines}}",
+      "replaceNote": "Ein vorhandener Schlüssel erhält den neuen Wert.",
+      "add_one": "{{count}} Schlüssel hinzufügen",
+      "add_other": "{{count}} Schlüssel hinzufügen"
+    },
+    "advanced": "Labels und Annotations",
+    "meta": {
+      "labels": "Labels",
+      "annotations": "Annotations",
+      "addLabel": "Label hinzufügen",
+      "addAnnotation": "Annotation hinzufügen",
+      "key": "Schlüssel",
+      "value": "Wert",
+      "remove": "Entfernen",
+      "invalid": "Jede Zeile braucht einen Schlüssel, und kein Schlüssel darf doppelt vorkommen."
+    },
+    "fixFirst": "Zuerst die markierten Felder ausfüllen.",
+    "created": "{{name}} erstellt",
+    "review": {
+      "open": "Prüfen und erstellen",
+      "hint": "Secret per Probelauf auf dem API-Server prüfen, dann erstellen (Strg+S)",
+      "title": "{{name}} erstellen",
+      "create": "Erstellen",
+      "creating": "Wird erstellt…",
+      "keys_one": "{{count}} Schlüssel",
+      "keys_other": "{{count}} Schlüssel",
+      "code": {
+        "exists": "Ein Secret mit diesem Namen existiert bereits",
+        "invalid": "Ein Name, Schlüssel oder Label ist ungültig",
+        "rejected": "Der API-Server hat das Secret abgelehnt"
+      }
+    },
+    "col": {
+      "definition": "Definition",
+      "data": "Daten"
     }
   }
 }

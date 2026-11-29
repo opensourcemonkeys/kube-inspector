@@ -15,7 +15,8 @@
     "clusterHistory": "Cluster Geçmişi",
     "objectHistory": "Geçmiş {{name}}",
     "ai": "AI Asistanı",
-    "migration": "Cluster Taşıma"
+    "migration": "Cluster Taşıma",
+    "newSecret": "Yeni Secret"
   },
   "portForward": {
     "startedSummary": "Port yönlendirme başlatıldı",
@@ -1499,7 +1500,6 @@
       "confirm": "Seçilenleri yeniden başlat",
       "skip": "Şimdi değil",
       "manual": "elle yeniden başlatın",
-      "running": "Yeniden başlatılıyor…",
       "started": "Rollout başladı",
       "failed": "Yeniden başlatılamadı"
     },
@@ -1657,6 +1657,99 @@
       "restartBody": "{{source}} üzerindeki workload'lar eski replica sayılarına döner. {{target}} de çalışmaya devam eder, yani ikisi de ortak kullandıkları her şeye yazar.",
       "restartButton": "Kaynağı başlat",
       "new": "Yeni taşıma"
+    }
+  },
+  "secretCreate": {
+    "title": "Yeni Secret",
+    "type": {
+      "opaque": "Opaque",
+      "tls": "TLS",
+      "docker": "Registry",
+      "basic": "Basic auth",
+      "ssh": "SSH auth",
+      "custom": "Özel"
+    },
+    "customType": "Özel tür",
+    "name": {
+      "empty": "Ad gerekli.",
+      "invalid": "Küçük harf, rakam, “-” ve “.”; harf ya da rakamla başlayıp bitmeli.",
+      "length": "En fazla 253 karakter."
+    },
+    "pickNamespace": "Namespace seç",
+    "namespacesFailed": "Namespace listesi alınamadı: {{message}}",
+    "required": "Gerekli.",
+    "fromFile": "Dosyadan",
+    "notPem": "Bu dosya metin değil; PEM dosyası bekleniyor.",
+    "tls": {
+      "cert": "Sertifika",
+      "key": "Özel anahtar"
+    },
+    "basic": {
+      "required": "Kullanıcı adı, şifre ya da ikisini birden gir."
+    },
+    "ssh": {
+      "key": "Özel anahtar"
+    },
+    "docker": {
+      "title": "Registry'ler",
+      "required": "Adresi olan en az bir registry ekle."
+    },
+    "extraKeys": "Ek anahtarlar",
+    "rowsHint": {
+      "opaque": "Değeri yaz ya da dosya ekle: her dosya, adını taşıyan bir anahtar olur.",
+      "custom": "Değeri yaz ya da dosya ekle: her dosya, adını taşıyan bir anahtar olur.",
+      "tls": "Yanında saklanacak diğer anahtarlar, ör. ca.crt.",
+      "docker": "Yanında saklanacak diğer anahtarlar.",
+      "basic": "Yanında saklanacak diğer anahtarlar.",
+      "ssh": "Yanında saklanacak diğer anahtarlar, ör. known_hosts."
+    },
+    "noKeys": "Henüz anahtar yok. Bir tane ekle ya da dosyaları buraya bırak.",
+    "addFiles": "Dosya ekle",
+    "drop": "Eklemek için dosyaları bırak",
+    "placed": "Anahtarlar eklendi: {{added}} yeni, {{replaced}} değişti",
+    "env": {
+      "open": ".env içe aktar",
+      "title": ".env dosyası içe aktar",
+      "label": "KEY=VALUE satırları",
+      "fromFile": "Dosyadan yükle",
+      "notText": "Bu dosya metin değil.",
+      "found_one": "{{count}} anahtar bulundu",
+      "found_other": "{{count}} anahtar bulundu",
+      "badLines": "KEY=VALUE değil, atlandı: satır {{lines}}",
+      "replaceNote": "Zaten var olan bir anahtarın değeri yenisiyle değişir.",
+      "add_one": "{{count}} anahtar ekle",
+      "add_other": "{{count}} anahtar ekle"
+    },
+    "advanced": "Label ve annotation'lar",
+    "meta": {
+      "labels": "Label'lar",
+      "annotations": "Annotation'lar",
+      "addLabel": "Label ekle",
+      "addAnnotation": "Annotation ekle",
+      "key": "Anahtar",
+      "value": "Değer",
+      "remove": "Kaldır",
+      "invalid": "Her satırın bir anahtarı olmalı ve anahtarlar tekrar etmemeli."
+    },
+    "fixFirst": "Önce işaretli alanları doldur.",
+    "created": "{{name}} oluşturuldu",
+    "review": {
+      "open": "İncele ve oluştur",
+      "hint": "Secret'ı API sunucusunda dry-run ile dene, sonra oluştur (Ctrl+S)",
+      "title": "{{name}} oluştur",
+      "create": "Oluştur",
+      "creating": "Oluşturuluyor…",
+      "keys_one": "{{count}} anahtar",
+      "keys_other": "{{count}} anahtar",
+      "code": {
+        "exists": "Bu adla bir Secret zaten var",
+        "invalid": "Bir ad, anahtar ya da label geçersiz",
+        "rejected": "API sunucusu Secret'ı reddetti"
+      }
+    },
+    "col": {
+      "definition": "Tanım",
+      "data": "Veri"
     }
   }
 }

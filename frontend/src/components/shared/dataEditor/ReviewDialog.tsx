@@ -22,8 +22,6 @@ type Phase =
     | { step: 'saving' }
     | { step: 'restart'; consumers: models.DataConsumer[] };
 
-type RestartState = Record<string, 'running' | 'ok' | string>;
-
 const consumerKey = (c: models.DataConsumer) => `${c.kind}/${c.name}`;
 
 /** The DataSaveResult codes the dialog words itself; anything else is the API server's refusal. */
@@ -37,7 +35,7 @@ const MARK: Record<Change['kind'], string> = { added: '+', modified: '●', remo
  * touches. After the save it offers to restart the workloads that only read
  * the object when their containers start.
  */
-export default function ReviewDialog({ visible, onHide, kind, clusterName, namespace, name, state, consumers, onSaved }: {
+export default function ReviewDialog({ visible, onHide, kind, clusterName, namespace, name, state, consumers, onSaved, notify }: {
     visible: boolean;
     onHide: () => void;
     kind: DataKind;
@@ -47,6 +45,7 @@ export default function ReviewDialog({ visible, onHide, kind, clusterName, names
     state: DataEditorState;
     consumers: Consumers;
     onSaved: () => void;
+    notify: (severity: 'success' | 'error', summary: string, detail?: string) => void;
 }) {
     const t = useT();
     const { changes, draft, meta } = state;
@@ -54,7 +53,6 @@ export default function ReviewDialog({ visible, onHide, kind, clusterName, names
     const [selected, setSelected] = useState<string | null>(null);
     const [showValues, setShowValues] = useState(false);
     const [restartPick, setRestartPick] = useState<Set<string>>(new Set());
-    const [restartState, setRestartState] = useState<RestartState>({});
     const isSecret = kind === 'Secret';
     const rv = meta?.resourceVersion ?? '';
     // Set once the save went through: the reload that follows moves rv, and
@@ -105,24 +103,27 @@ export default function ReviewDialog({ visible, onHide, kind, clusterName, names
                 return;
             }
             setRestartPick(new Set(needing.filter((c) => RESTARTABLE.has(c.kind)).map(consumerKey)));
-            setRestartState({});
             setPhase({ step: 'restart', consumers: needing });
         } catch (e) {
             setPhase({ step: 'failed', code: 'error', message: errText(e) });
         }
     };
 
+    // The dialog closes as soon as the restart is asked for; the outcome is
+    // reported through the editor's toast, so a failure is still seen.
     const restart = async (list: models.DataConsumer[]) => {
-        for (const c of list.filter((x) => restartPick.has(consumerKey(x)))) {
-            const k = consumerKey(c);
-            setRestartState((s) => ({ ...s, [k]: 'running' }));
-            try {
-                await RestartWorkload(clusterName, c.kind.toLowerCase(), c.name, namespace);
-                setRestartState((s) => ({ ...s, [k]: 'ok' }));
-            } catch (e) {
-                setRestartState((s) => ({ ...s, [k]: errText(e) }));
-            }
-        }
+        const picked = list.filter((x) => restartPick.has(consumerKey(x)));
+        onHide();
+        const results = await Promise.allSettled(
+            picked.map((c) => RestartWorkload(clusterName, c.kind.toLowerCase(), c.name, namespace)),
+        );
+        const started: string[] = [];
+        results.forEach((r, i) => {
+            const k = consumerKey(picked[i]);
+            if (r.status === 'fulfilled') started.push(k);
+            else notify('error', t('panels:dataEditor.restart.failed'), `${k}: ${errText(r.reason)}`);
+        });
+        if (started.length > 0) notify('success', t('panels:dataEditor.restart.started'), started.join(', '));
     };
 
     const applyMine = async () => {
@@ -154,15 +155,13 @@ export default function ReviewDialog({ visible, onHide, kind, clusterName, names
     };
 
     if (phase.step === 'restart') {
-        const done = phase.consumers.every((c) => !restartPick.has(consumerKey(c)) || restartState[consumerKey(c)] !== undefined);
-        const running = Object.values(restartState).includes('running');
         return (
             <Dialog header={t('panels:dataEditor.restart.title')} visible={visible} onHide={onHide} className="de-review-dialog de-review-dialog--small" modal
                 footer={
                     <div className="dlg-actions">
-                        <Button label={t(done && Object.keys(restartState).length ? 'action.close' : 'panels:dataEditor.restart.skip')} text onClick={onHide} disabled={running} />
+                        <Button label={t('panels:dataEditor.restart.skip')} text onClick={onHide} />
                         <Button label={t('panels:dataEditor.restart.confirm')} icon={<VscDebugRestart size={16} />} severity="danger"
-                            disabled={running || restartPick.size === 0 || (done && Object.keys(restartState).length > 0)}
+                            disabled={restartPick.size === 0}
                             onClick={() => restart(phase.consumers)} />
                     </div>
                 }>
@@ -173,10 +172,9 @@ export default function ReviewDialog({ visible, onHide, kind, clusterName, names
                         {phase.consumers.map((c) => {
                             const k = consumerKey(c);
                             const can = RESTARTABLE.has(c.kind);
-                            const st = restartState[k];
                             return (
                                 <li key={k} className="de-restart__row">
-                                    <Checkbox inputId={`de-restart-${k}`} checked={restartPick.has(k)} disabled={!can || st !== undefined}
+                                    <Checkbox inputId={`de-restart-${k}`} checked={restartPick.has(k)} disabled={!can}
                                         onChange={(e) => setRestartPick((p) => {
                                             const n = new Set(p);
                                             if (e.checked) n.add(k); else n.delete(k);
@@ -185,9 +183,6 @@ export default function ReviewDialog({ visible, onHide, kind, clusterName, names
                                     <label htmlFor={`de-restart-${k}`} className="de-restart__ref">{k}</label>
                                     <span className="de-restart__usage">{c.usages.join(', ')}</span>
                                     {!can && <span className="dlg-note">{t('panels:dataEditor.restart.manual')}</span>}
-                                    {st === 'running' && <StatusLamp tone="idle" label={t('panels:dataEditor.restart.running')} />}
-                                    {st === 'ok' && <StatusLamp tone="ok" label={t('panels:dataEditor.restart.started')} />}
-                                    {st !== undefined && st !== 'running' && st !== 'ok' && <StatusLamp tone="err" label={t('panels:dataEditor.restart.failed')} title={st} />}
                                 </li>
                             );
                         })}

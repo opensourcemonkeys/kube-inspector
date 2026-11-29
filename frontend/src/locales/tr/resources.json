@@ -271,7 +271,8 @@
   },
   "secret": {
     "title": "Secret Listesi",
-    "empty": "Secret bulunamadı"
+    "empty": "Secret bulunamadı",
+    "create": "Yeni Secret"
   },
   "service": {
     "title": "Service Listesi",

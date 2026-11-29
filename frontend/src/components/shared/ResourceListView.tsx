@@ -185,9 +185,10 @@ export interface ResourceListViewProps<T extends ResourceRow> {
     onRowDoubleClick?: (row: T) => void;
     /**
      * Extra toolbar content, rendered left of Delete Selected. Receives `reload`
-     * so a create action can refresh immediately instead of waiting out a poll.
+     * so a create action can refresh immediately instead of waiting out a poll,
+     * and the list's own toast to report it in.
      */
-    toolbarExtra?: (ctx: { reload: () => Promise<void> }) => React.ReactNode;
+    toolbarExtra?: (ctx: { reload: () => Promise<void>; toastRef: React.RefObject<Toast> }) => React.ReactNode;
     /** Returns the <Column> elements for this resource (excluding the selection column). */
     columns: (ctx: ColumnsContext<T>) => React.ReactNode;
     /**
@@ -559,7 +560,7 @@ export default function ResourceListView<T extends ResourceRow>(props: ResourceL
                     </span>
                 )}
                 <div className="rlv-toolbar__actions">
-                    {toolbarExtra?.({ reload })}
+                    {toolbarExtra?.({ reload, toastRef })}
                     {rowExpansion && (
                         <>
                             <Button

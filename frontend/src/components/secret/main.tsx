@@ -11,6 +11,7 @@ import ResourceListView from '../shared/ResourceListView';
 import { useT } from '../../i18n/useT';
 import CountCell from '../shared/CountCell';
 import RowAction from '../shared/RowAction';
+import NewSecretButton from './create/NewSecretButton';
 
 const defaultFilters: DataTableFilterMeta = {
     name:       { value: null, matchMode: FilterMatchMode.CONTAINS },
@@ -38,6 +39,7 @@ export default function SecretListComponent({ clusterName, api }: { clusterName:
             describeResource="secrets"
             defaultFilters={defaultFilters}
             emptyMessage={t('resources:secret.empty')}
+            toolbarExtra={({ reload, toastRef }) => <NewSecretButton clusterName={clusterName} referencePanel={referencePanel} reload={reload} toastRef={toastRef} />}
             onRowDoubleClick={(s) => openYamlPanel({ clusterName, resourceKind: 'secret', name: s.name, namespace: s.namespace, referencePanel })}
             columns={({ buildInOptions }) => (
                 <>

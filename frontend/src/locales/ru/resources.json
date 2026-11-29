@@ -271,7 +271,8 @@
   },
   "secret": {
     "title": "Список Secrets",
-    "empty": "Secrets не найдены"
+    "empty": "Secrets не найдены",
+    "create": "Новый Secret"
   },
   "service": {
     "title": "Список Services",
