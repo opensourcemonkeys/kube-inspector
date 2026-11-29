@@ -90,6 +90,28 @@ func TestSecurityCheck(t *testing.T) {
 	}
 }
 
+// An accepted risk expires on its own clock: neither the scan nor the
+// exceptions file changes, so a cache keyed only on those would keep hiding
+// the finding while the Trivy tab already counts it again.
+func TestSecurityCheckRecountsWhenAnExceptionExpires(t *testing.T) {
+	histHome(t)
+	now := time.Now()
+	saveFindingScan(t, "scan-exp", now, []models.TrivyVulnerability{
+		{VulnerabilityID: "CVE-A", PkgName: "openssl", Severity: "CRITICAL", FixedVersion: "3.1"},
+	})
+	if _, err := AddTrivyException("c1", models.TrivyException{Kind: "vuln", VulnerabilityID: "CVE-A", ImageRepo: "nginx",
+		Reason: "r", ExpiresAt: now.Add(2 * time.Second).UTC().Format(time.RFC3339)}); err != nil {
+		t.Fatal(err)
+	}
+	if c := securityCheck("c1", time.Now(), false); c.Critical != 0 || c.State != models.CheckOK {
+		t.Fatalf("while accepted = %+v", c)
+	}
+	time.Sleep(2500 * time.Millisecond)
+	if c := securityCheck("c1", time.Now(), false); c.Critical != 1 || c.State != models.CheckErr {
+		t.Fatalf("after the acceptance expired = %+v, want the CVE counted again", c)
+	}
+}
+
 func TestSecurityCheckStaleScan(t *testing.T) {
 	histHome(t)
 	now := time.Now()

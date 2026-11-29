@@ -19,12 +19,27 @@ beforeEach(() => {
 });
 
 describe('ClusterChecklist', () => {
-    it('collapses a passing check', () => {
+    it('opens the list from a passing check instead of pretending to expand', () => {
         render(<ClusterChecklist clusterName="c1" checks={[check({ id: 'nodes', total: 3, healthy: 3 })]} />);
         expect(screen.getByText('3/3 Ready')).toBeTruthy();
-        expect(head(/Nodes/).getAttribute('aria-expanded')).toBe('false');
+        expect(head(/Nodes/).hasAttribute('aria-expanded')).toBe(false);
         expect(screen.queryByRole('button', { name: 'Describe' })).toBeNull();
         expect(screen.getByText('All clear')).toBeTruthy();
+        fireEvent.click(head(/Nodes/));
+        expect(tabs.openTab).toHaveBeenCalledWith(expect.objectContaining({ view: 'nodes', clusterName: 'c1' }));
+    });
+
+    it('keeps the full text of what it had to cut', () => {
+        const error = 'list pods: Get "https://10.0.0.1:6443/api/v1/pods?resourceVersion=0": dial tcp 10.0.0.1:6443: connect: connection refused';
+        render(<ClusterChecklist clusterName="c1" checks={[
+            check({ id: 'pods', state: 'unknown', errorCode: 'failed', error }),
+            check({ id: 'workloads', state: 'warn', total: 1, problems: [problem({
+                code: 'workload.unavailable', kind: 'Deployment', namespace: 'a-very-long-namespace', name: 'a-very-long-deployment-name', count: 0, want: 1,
+            })] }),
+        ]} />);
+        expect(screen.getByText(`Check failed: ${error}`).getAttribute('title')).toBe(`Check failed: ${error}`);
+        expect(screen.getByText('a-very-long-namespace/a-very-long-deployment-name').getAttribute('title'))
+            .toBe('a-very-long-namespace/a-very-long-deployment-name');
     });
 
     it('opens a failing check and describes its problem', () => {

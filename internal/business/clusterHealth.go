@@ -66,6 +66,30 @@ type securityCacheEntry struct {
 	key            string
 	critical, high int
 	scannedAt      string
+	// validUntil is when the earliest accepted risk in force expires. The
+	// view stops applying it then, with no change to the scan or to the
+	// exceptions file, so the counts must be recomputed on their own clock.
+	validUntil time.Time
+}
+
+// nextExceptionExpiry is the earliest expiry after now among the cluster's
+// accepted risks, or the zero time when none will expire.
+func nextExceptionExpiry(cluster string, now time.Time) time.Time {
+	list, err := ListTrivyExceptions(cluster)
+	if err != nil {
+		return time.Time{}
+	}
+	var next time.Time
+	for _, e := range list {
+		at, err := time.Parse(time.RFC3339, e.ExpiresAt)
+		if err != nil || !at.After(now) {
+			continue
+		}
+		if next.IsZero() || at.Before(next) {
+			next = at
+		}
+	}
+	return next
 }
 
 var securityCache = struct {
@@ -92,7 +116,7 @@ func exceptionsStamp(cluster string) string {
 // high across vulnerabilities, misconfigurations and secrets), not the
 // sidecar's, which are fixed when the scan is written. Computing the view
 // reads the whole scan record, so the counts are cached by (scan, exceptions
-// version).
+// version) until the next accepted risk expires.
 func securityCheck(cluster string, now time.Time, force bool) models.ClusterCheck {
 	c := models.ClusterCheck{ID: "security", State: models.CheckIdle, Problems: []models.ClusterProblem{}}
 	scans, err := ListTrivyScans(cluster)
@@ -109,7 +133,8 @@ func securityCheck(cluster string, now time.Time, force bool) models.ClusterChec
 	securityCache.Lock()
 	e, ok := securityCache.m[cluster]
 	securityCache.Unlock()
-	if !ok || force || e.key != key {
+	expired := !e.validUntil.IsZero() && !now.Before(e.validUntil)
+	if !ok || force || e.key != key || expired {
 		view, err := GetTrivyScanView(cluster, id, "")
 		if err != nil {
 			c.State, c.ErrorCode, c.Error = models.CheckUnknown, "failed", err.Error()
@@ -117,10 +142,11 @@ func securityCheck(cluster string, now time.Time, force bool) models.ClusterChec
 		}
 		s := view.Summary
 		e = securityCacheEntry{
-			key:       key,
-			critical:  s.Vulns["CRITICAL"] + s.Misconfigs["CRITICAL"] + s.Secrets["CRITICAL"],
-			high:      s.Vulns["HIGH"] + s.Misconfigs["HIGH"] + s.Secrets["HIGH"],
-			scannedAt: view.FinishedAt,
+			key:        key,
+			critical:   s.Vulns["CRITICAL"] + s.Misconfigs["CRITICAL"] + s.Secrets["CRITICAL"],
+			high:       s.Vulns["HIGH"] + s.Misconfigs["HIGH"] + s.Secrets["HIGH"],
+			scannedAt:  view.FinishedAt,
+			validUntil: nextExceptionExpiry(cluster, now),
 		}
 		securityCache.Lock()
 		securityCache.m[cluster] = e

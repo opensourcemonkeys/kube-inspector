@@ -321,8 +321,20 @@ func classifyEvents(events []corev1.Event, now time.Time) models.ClusterCheck {
 // lead time to renew one by hand.
 const certExpiryWarn = 30 * 24 * time.Hour
 
+// certWarnWithin is how close to expiry a certificate may get before it is a
+// warning: certExpiryWarn, or a third of its lifetime when that is shorter.
+// cert-manager renews at two thirds of the lifetime by default, so a
+// short-lived, rotated certificate past that point is one whose renewal did
+// not happen — and one before it is simply young, not expiring.
+func certWarnWithin(notBefore, notAfter time.Time) time.Duration {
+	if third := notAfter.Sub(notBefore) / 3; third > 0 && third < certExpiryWarn {
+		return third
+	}
+	return certExpiryWarn
+}
+
 // classifyCerts: kubernetes.io/tls Secrets whose leaf certificate has expired,
-// expires within certExpiryWarn, or cannot be read. Only names and dates leave
+// expires within certWarnWithin, or cannot be read. Only names and dates leave
 // this function; the Secret's data never does.
 func classifyCerts(secrets []corev1.Secret, now time.Time) models.ClusterCheck {
 	type dated struct {
@@ -351,7 +363,7 @@ func classifyCerts(secrets []corev1.Secret, now time.Time) models.ClusterCheck {
 				nearest = &days
 			}
 		}
-		if left > certExpiryWarn {
+		if left > certWarnWithin(cert.NotBefore, cert.NotAfter) {
 			healthy++
 			continue
 		}

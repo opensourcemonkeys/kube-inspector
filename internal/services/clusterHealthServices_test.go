@@ -357,6 +357,11 @@ func TestClassifyEventsNoneIsOK(t *testing.T) {
 
 func testCertPEM(t *testing.T, notAfter time.Time) []byte {
 	t.Helper()
+	return testCertPEMLifetime(t, notAfter.Add(-365*24*time.Hour), notAfter)
+}
+
+func testCertPEMLifetime(t *testing.T, notBefore, notAfter time.Time) []byte {
+	t.Helper()
 	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	if err != nil {
 		t.Fatal(err)
@@ -365,7 +370,7 @@ func testCertPEM(t *testing.T, notAfter time.Time) []byte {
 		SerialNumber: big.NewInt(1),
 		Subject:      pkix.Name{CommonName: "app.example.com"},
 		DNSNames:     []string{"app.example.com"},
-		NotBefore:    notAfter.Add(-365 * 24 * time.Hour),
+		NotBefore:    notBefore,
 		NotAfter:     notAfter,
 	}
 	der, err := x509.CreateCertificate(rand.Reader, tmpl, tmpl, &key.PublicKey, key)
@@ -423,5 +428,23 @@ func TestClassifyCertsUnreadable(t *testing.T) {
 		if p.Code != "cert.unreadable" || p.Severity != models.CheckWarn {
 			t.Fatalf("problem = %+v", p)
 		}
+	}
+}
+
+// A short-lived certificate that is rotated automatically (cert-manager renews
+// at two thirds of the lifetime by default) is not "expiring" just because it
+// is under 30 days: it is only late once less than a third of its lifetime is
+// left, which is when its renewal should already have happened.
+func TestClassifyCertsShortLivedWarnsOnlyWhenRenewalIsLate(t *testing.T) {
+	day := 24 * time.Hour
+	c := classifyCerts([]corev1.Secret{
+		tlsSecret("rotating", testCertPEMLifetime(t, healthNow.Add(-2*day), healthNow.Add(5*day))),
+		tlsSecret("late", testCertPEMLifetime(t, healthNow.Add(-6*day), healthNow.Add(day))),
+	}, healthNow)
+	if c.Total != 2 || c.Healthy != 1 || len(c.Problems) != 1 {
+		t.Fatalf("check = %+v", c)
+	}
+	if p := c.Problems[0]; p.Name != "late" || p.Code != "cert.expiring" {
+		t.Fatalf("problem = %+v", p)
 	}
 }

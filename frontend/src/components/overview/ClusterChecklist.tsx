@@ -67,19 +67,22 @@ export default function ClusterChecklist({ clusterName, checks }: { clusterName:
                     const problems = c.problems ?? [];
                     const expandable = problems.length > 0;
                     const isOpen = expandable && (open[c.id] ?? (c.state === 'warn' || c.state === 'err'));
+                    // A check with problems opens into them; one without has
+                    // nothing to open, so its row goes to the check's list.
                     const onHead = () => {
-                        if (c.id === 'security') openView(CHECK_VIEW.security);
-                        else if (expandable) setOpen((o) => ({ ...o, [c.id]: !isOpen }));
+                        if (expandable) setOpen((o) => ({ ...o, [c.id]: !isOpen }));
+                        else openView(CHECK_VIEW[c.id]);
                     };
+                    const text = summary(t, c);
                     return (
                         <li key={c.id} className="ov-check">
                             <button type="button" className="ov-check__head" onClick={onHead}
-                                aria-expanded={c.id === 'security' ? undefined : isOpen}>
+                                aria-expanded={expandable ? isOpen : undefined}>
                                 <StatusLamp label={c.state} tone={checkTone(c.state)} markOnly />
                                 <span className="ov-check__label">{label}</span>
-                                <span className="ov-check__summary">{summary(t, c)}</span>
+                                <span className="ov-check__summary" title={text}>{text}</span>
                                 <span className="ov-check__chev" aria-hidden>
-                                    {c.id === 'security' ? <VscLinkExternal /> : expandable ? (isOpen ? <VscChevronDown /> : <VscChevronRight />) : null}
+                                    {!expandable ? <VscLinkExternal /> : isOpen ? <VscChevronDown /> : <VscChevronRight />}
                                 </span>
                             </button>
                             {isOpen && (
@@ -89,7 +92,7 @@ export default function ClusterChecklist({ clusterName, checks }: { clusterName:
                                         return (
                                             <li key={`${p.kind}/${p.namespace}/${p.name}/${i}`} className="ov-problem">
                                                 <StatusLamp label={p.severity} tone={checkTone(p.severity)} markOnly />
-                                                <span className="ov-problem__name cell-mono">{nameOf(p)}</span>
+                                                <span className="ov-problem__name cell-mono" title={nameOf(p)}>{nameOf(p)}</span>
                                                 <span className="ov-problem__text" title={p.message || undefined}>{problemText(t, p)}</span>
                                                 {target && (
                                                     <RowAction icon={<VscInfo />} label={t('action.describe')}
