@@ -5,6 +5,7 @@ import (
 
 	"kube-ins/internal/models"
 
+	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
@@ -96,5 +97,83 @@ func TestClassifyPVCs(t *testing.T) {
 	}
 	if c.Problems[1].Code != "pvcPending" || c.Problems[1].Severity != models.CheckWarn {
 		t.Fatalf("problems[1] = %+v", c.Problems[1])
+	}
+}
+
+func testDeployment(name string, want, available int32, conds ...appsv1.DeploymentCondition) appsv1.Deployment {
+	d := appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "web"}}
+	d.Spec.Replicas = int32p(want)
+	d.Status.AvailableReplicas = available
+	d.Status.Conditions = conds
+	return d
+}
+
+func testStatefulSet(name string, want, ready int32) appsv1.StatefulSet {
+	s := appsv1.StatefulSet{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "data"}}
+	s.Spec.Replicas = int32p(want)
+	s.Status.ReadyReplicas = ready
+	return s
+}
+
+func testDaemonSet(name string, desired, ready int32) appsv1.DaemonSet {
+	d := appsv1.DaemonSet{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "kube-system"}}
+	d.Status.DesiredNumberScheduled = desired
+	d.Status.NumberReady = ready
+	return d
+}
+
+func TestClassifyWorkloads(t *testing.T) {
+	stuck := appsv1.DeploymentCondition{Type: appsv1.DeploymentProgressing, Status: corev1.ConditionFalse, Reason: "ProgressDeadlineExceeded"}
+	c := classifyWorkloads(
+		[]appsv1.Deployment{
+			testDeployment("api", 3, 3),
+			testDeployment("frontend", 3, 2),
+			testDeployment("broken", 1, 0, stuck),
+		},
+		[]appsv1.StatefulSet{testStatefulSet("db", 2, 1)},
+		[]appsv1.DaemonSet{testDaemonSet("agent", 4, 4)},
+	)
+	if c.ID != "workloads" || c.Total != 5 || c.Healthy != 2 || c.State != models.CheckErr {
+		t.Fatalf("check = %+v", c)
+	}
+	first := c.Problems[0]
+	if first.Code != "workload.progressDeadline" || first.Severity != models.CheckErr || first.Name != "broken" || first.Count != 0 || first.Want != 1 {
+		t.Fatalf("problems[0] = %+v", first)
+	}
+	var frontend, db *models.ClusterProblem
+	for i := range c.Problems {
+		switch c.Problems[i].Name {
+		case "frontend":
+			frontend = &c.Problems[i]
+		case "db":
+			db = &c.Problems[i]
+		}
+	}
+	if frontend == nil || frontend.Code != "workload.unavailable" || frontend.Severity != models.CheckWarn ||
+		frontend.Kind != "Deployment" || frontend.Namespace != "web" || frontend.Count != 2 || frontend.Want != 3 {
+		t.Fatalf("frontend = %+v", frontend)
+	}
+	if db == nil || db.Kind != "StatefulSet" || db.Count != 1 || db.Want != 2 {
+		t.Fatalf("db = %+v", db)
+	}
+}
+
+func TestClassifyWorkloadsDefaultsReplicasToOne(t *testing.T) {
+	d := testDeployment("single", 0, 0)
+	d.Spec.Replicas = nil
+	c := classifyWorkloads([]appsv1.Deployment{d}, nil, nil)
+	if c.Total != 1 || len(c.Problems) != 1 || c.Problems[0].Want != 1 {
+		t.Fatalf("nil replicas means 1: %+v", c)
+	}
+}
+
+func TestClassifyWorkloadsIgnoresScaledToZero(t *testing.T) {
+	c := classifyWorkloads(
+		[]appsv1.Deployment{testDeployment("idle", 0, 0)},
+		[]appsv1.StatefulSet{testStatefulSet("idle-db", 0, 0)},
+		[]appsv1.DaemonSet{testDaemonSet("nowhere", 0, 0)},
+	)
+	if c.Total != 0 || c.State != models.CheckOK || len(c.Problems) != 0 {
+		t.Fatalf("scaled to zero = %+v", c)
 	}
 }

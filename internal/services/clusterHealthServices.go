@@ -5,6 +5,7 @@ import (
 
 	"kube-ins/internal/models"
 
+	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 )
 
@@ -79,4 +80,55 @@ func classifyPVCs(pvcs []corev1.PersistentVolumeClaim) models.ClusterCheck {
 		problems = append(problems, pr)
 	}
 	return finishCheck("pvcs", len(pvcs), bound, problems)
+}
+
+// classifyWorkloads: controllers with fewer ready replicas than they want. A
+// Deployment whose rollout passed its progress deadline is an error — it will
+// not get better by waiting; anything else short of its target is a warning,
+// because a rollout in progress looks exactly like that for a while. A
+// workload scaled to zero is neither counted nor judged.
+func classifyWorkloads(deps []appsv1.Deployment, sts []appsv1.StatefulSet, dss []appsv1.DaemonSet) models.ClusterCheck {
+	var problems []models.ClusterProblem
+	total, healthy := 0, 0
+	judge := func(kind, ns, name string, ready, want int32, stuck bool) {
+		if want <= 0 {
+			return
+		}
+		total++
+		pr := models.ClusterProblem{Kind: kind, Namespace: ns, Name: name, Count: int(ready), Want: int(want)}
+		switch {
+		case stuck:
+			pr.Severity, pr.Code = models.CheckErr, "workload.progressDeadline"
+		case ready < want:
+			pr.Severity, pr.Code = models.CheckWarn, "workload.unavailable"
+		default:
+			healthy++
+			return
+		}
+		problems = append(problems, pr)
+	}
+	for _, d := range deps {
+		stuck := false
+		for _, c := range d.Status.Conditions {
+			if c.Type == appsv1.DeploymentProgressing && c.Reason == "ProgressDeadlineExceeded" {
+				stuck = true
+			}
+		}
+		judge("Deployment", d.Namespace, d.Name, d.Status.AvailableReplicas, replicasOf(d.Spec.Replicas), stuck)
+	}
+	for _, s := range sts {
+		judge("StatefulSet", s.Namespace, s.Name, s.Status.ReadyReplicas, replicasOf(s.Spec.Replicas), false)
+	}
+	for _, d := range dss {
+		judge("DaemonSet", d.Namespace, d.Name, d.Status.NumberReady, d.Status.DesiredNumberScheduled, false)
+	}
+	return finishCheck("workloads", total, healthy, problems)
+}
+
+// replicasOf reads spec.replicas the way the API server defaults it.
+func replicasOf(r *int32) int32 {
+	if r == nil {
+		return 1
+	}
+	return *r
 }
