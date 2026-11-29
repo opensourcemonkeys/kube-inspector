@@ -456,6 +456,8 @@
     }
   },
   "monitoring": {
+    "cellLegend": "Jede Zelle = {{size}}",
+    "gaugeZones": "Beobachten ab {{warn}} %, handeln ab {{err}} %",
     "switchTooltip": "Zwischen Pods / Workloads wechseln",
     "noData": "Keine Daten.",
     "label": "Ressourcen-Überwachung",

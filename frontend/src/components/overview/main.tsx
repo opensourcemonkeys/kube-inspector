@@ -8,7 +8,7 @@ import {
 import { models } from '../../../wailsjs/go/models';
 import { useTabContext } from '../../contexts/TabContext';
 import { usePanelActive } from '../../lib/usePanelActive';
-import { fmtCpu, fmtMem, pct } from '../../lib/usage';
+import { fmtCpu, fmtMem, pct, cpuCells, memCells } from '../../lib/usage';
 import { errText } from '../../lib/errText';
 import ErrorBanner from '../shared/ErrorBanner';
 import Gauge from '../shared/Gauge';
@@ -119,9 +119,11 @@ export default function OverviewDashboard({ clusterName, api }: { clusterName: s
             ) : (
                 <div className="ov-gauges">
                     <Gauge label={t('panels:overview.clusterCpu')} value={cpuPct}
-                        detail={c ? `${fmtCpu(c.cpuMillis)} / ${fmtCpu(c.cpuCapMillis)}` : undefined} />
+                        detail={c ? `${fmtCpu(c.cpuMillis)} / ${fmtCpu(c.cpuCapMillis)}` : undefined}
+                        cells={c ? cpuCells(c.cpuCapMillis) : undefined} />
                     <Gauge label={t('panels:overview.clusterMemory')} value={memPct}
-                        detail={c ? `${fmtMem(c.memMi)} / ${fmtMem(c.memCapMi)}` : undefined} />
+                        detail={c ? `${fmtMem(c.memMi)} / ${fmtMem(c.memCapMi)}` : undefined}
+                        cells={c ? memCells(c.memCapMi) : undefined} />
                 </div>
             )}
 
@@ -137,8 +139,10 @@ export default function OverviewDashboard({ clusterName, api }: { clusterName: s
                             {n.unschedulable && <StatusLamp label={t('panels:overview.cordoned')} tone="warn" />}
                             {n.metrics_available ? (
                                 <div className="ov-node__gauges">
-                                    <Gauge compact label={t('resources:column.cpu')} value={pct(n.cpu_usage_millis, n.cpu_capacity_millis)} />
-                                    <Gauge compact label={t('panels:monitoring.memory')} value={pct(n.mem_usage_mi, n.mem_capacity_mi)} />
+                                    <Gauge compact label={t('resources:column.cpu')} value={pct(n.cpu_usage_millis, n.cpu_capacity_millis)}
+                                        cells={cpuCells(n.cpu_capacity_millis, 10)} />
+                                    <Gauge compact label={t('panels:monitoring.memory')} value={pct(n.mem_usage_mi, n.mem_capacity_mi)}
+                                        cells={memCells(n.mem_capacity_mi, 10)} />
                                 </div>
                             ) : (
                                 <span className="ov-node__nometrics">{t('panels:overview.metricsUnavailable')}</span>

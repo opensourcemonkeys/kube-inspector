@@ -450,6 +450,8 @@
     }
   },
   "monitoring": {
+    "cellLegend": "1セル = {{size}}",
+    "gaugeZones": "{{warn}}%から注意、{{err}}%から対処",
     "switchTooltip": "Pods / ワークロードを切り替え",
     "noData": "データがありません。",
     "label": "リソースモニタリング",

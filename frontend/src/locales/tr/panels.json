@@ -456,6 +456,8 @@
     }
   },
   "monitoring": {
+    "cellLegend": "Her hücre = {{size}}",
+    "gaugeZones": "İzle: %{{warn}} ve üzeri · Müdahale: %{{err}} ve üzeri",
     "switchTooltip": "Pod / İş Yükü değiştir",
     "noData": "Veri yok.",
     "label": "Kaynak İzleme",

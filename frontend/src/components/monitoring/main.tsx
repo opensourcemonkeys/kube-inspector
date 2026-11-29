@@ -9,7 +9,7 @@ import { VscPulse, VscClose, VscChevronRight } from 'react-icons/vsc';
 import { GetMetricsSnapshot } from '../../../wailsjs/go/controller_app/App';
 import { models } from '../../../wailsjs/go/models';
 import { useMetricsStore, ClusterPoint, EntityPoint } from '../../stores/metricsStore';
-import { fmtCpu, fmtMem, pct, CssBar } from '../../lib/usage';
+import { fmtCpu, fmtMem, pct, CssBar, cpuCells, memCells } from '../../lib/usage';
 import { themeAlpha, themeColor, useThemeVersion } from '../../lib/themeColors';
 import { errText } from '../../lib/errText';
 import ErrorBanner from '../shared/ErrorBanner';
@@ -251,11 +251,11 @@ export default function MonitoringDashboard({ clusterName, api }: { clusterName:
                     {/* Cluster summary */}
                     <div className="mon-grid">
                         <div className="mon-card">
-                            <Gauge label={t('panels:monitoring.clusterCpu')} value={cpuClusterPct} detail={`${fmtCpu(c.cpuMillis)} / ${fmtCpu(c.cpuCapMillis)}`} />
+                            <Gauge label={t('panels:monitoring.clusterCpu')} value={cpuClusterPct} detail={`${fmtCpu(c.cpuMillis)} / ${fmtCpu(c.cpuCapMillis)}`} cells={cpuCells(c.cpuCapMillis)} />
                             <div className="mon-trend"><LiveChart type="line" data={cpuTrend} options={lineOptions(100, xMin, xMax)} height={130} /></div>
                         </div>
                         <div className="mon-card">
-                            <Gauge label={t('panels:monitoring.clusterMemory')} value={memClusterPct} detail={`${fmtMem(c.memMi)} / ${fmtMem(c.memCapMi)}`} />
+                            <Gauge label={t('panels:monitoring.clusterMemory')} value={memClusterPct} detail={`${fmtMem(c.memMi)} / ${fmtMem(c.memCapMi)}`} cells={memCells(c.memCapMi)} />
                             <div className="mon-trend"><LiveChart type="line" data={memTrend} options={lineOptions(100, xMin, xMax)} height={130} /></div>
                         </div>
                     </div>
@@ -271,8 +271,10 @@ export default function MonitoringDashboard({ clusterName, api }: { clusterName:
                                     onClick={() => select({ cat: 'node', kind: 'node', name: n.name, namespace: '', id: `node/${n.name}`, label: n.name })}>
                                     <span className="ov-node__name" title={n.name}>{n.name}</span>
                                     <div className="ov-node__gauges">
-                                        <Gauge compact label={t('resources:column.cpu')} value={pct(n.cpuMillis, n.cpuCapMillis)} />
-                                        <Gauge compact label={t('panels:monitoring.memory')} value={pct(n.memMi, n.memCapMi)} />
+                                        <Gauge compact label={t('resources:column.cpu')} value={pct(n.cpuMillis, n.cpuCapMillis)}
+                                            cells={cpuCells(n.cpuCapMillis, 10)} />
+                                        <Gauge compact label={t('panels:monitoring.memory')} value={pct(n.memMi, n.memCapMi)}
+                                            cells={memCells(n.memCapMi, 10)} />
                                     </div>
                                 </button>
                             );

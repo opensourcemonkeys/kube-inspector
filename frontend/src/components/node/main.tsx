@@ -15,7 +15,7 @@ import { useTabContext } from '../../contexts/TabContext';
 import { errText } from '../../lib/errText';
 import ErrorBanner from '../shared/ErrorBanner';
 import { useT } from '../../i18n/useT';
-import { fmtCpu, fmtMem, pct } from '../../lib/usage';
+import { fmtCpu, fmtMem, pct, cpuCells, memCells } from '../../lib/usage';
 import Gauge from '../shared/Gauge';
 import RowAction from '../shared/RowAction';
 import { ListSkeleton } from '../shared/PanelSkeleton';
@@ -146,9 +146,11 @@ const NodeCard = React.memo(function NodeCard({ node, clusterName, onEditYaml, o
                 {node.metrics_available ? (
                     <div className="node-card__gauges">
                         <Gauge label={t('resources:column.cpu')} value={pct(node.cpu_usage_millis, node.cpu_capacity_millis)}
-                            detail={`${fmtCpu(node.cpu_usage_millis)} / ${fmtCpu(node.cpu_capacity_millis)}`} />
+                            detail={`${fmtCpu(node.cpu_usage_millis)} / ${fmtCpu(node.cpu_capacity_millis)}`}
+                            cells={cpuCells(node.cpu_capacity_millis)} />
                         <Gauge label={t('panels:monitoring.memory')} value={pct(node.mem_usage_mi, node.mem_capacity_mi)}
-                            detail={`${fmtMem(node.mem_usage_mi)} / ${fmtMem(node.mem_capacity_mi)}`} />
+                            detail={`${fmtMem(node.mem_usage_mi)} / ${fmtMem(node.mem_capacity_mi)}`}
+                            cells={memCells(node.mem_capacity_mi)} />
                     </div>
                 ) : (
                     <div className="node-card__gauges"><NoMetrics /></div>

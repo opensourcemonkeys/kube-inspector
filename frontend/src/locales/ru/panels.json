@@ -468,6 +468,8 @@
     }
   },
   "monitoring": {
+    "cellLegend": "Одна ячейка = {{size}}",
+    "gaugeZones": "Следить от {{warn}}%, действовать от {{err}}%",
     "switchTooltip": "Переключить Pods / нагрузки",
     "noData": "Нет данных.",
     "label": "Мониторинг ресурсов",

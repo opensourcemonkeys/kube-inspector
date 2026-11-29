@@ -450,6 +450,8 @@
     }
   },
   "monitoring": {
+    "cellLegend": "每格 = {{size}}",
+    "gaugeZones": "{{warn}}% 起关注，{{err}}% 起处理",
     "switchTooltip": "切换 Pods / 工作负载",
     "noData": "暂无数据。",
     "label": "资源监控",

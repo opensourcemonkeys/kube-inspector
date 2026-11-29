@@ -14,8 +14,8 @@
      --screen        content area (lists, dashboards)
      --screen-2      hover / raised row inside the screen
      --screen-dark   code, logs, terminal — stays dark in every theme
-     --well          a recessed track inside the screen (gauge scale,
-                     minimap, a quoted error) — darker than its screen
+     --well          a recessed track inside the screen (minimap, a
+                     quoted error) — darker than its screen
      --bezel         title bar, sidebar, tab strip, toolbars
      --bezel-raised  inputs, dialogs, popovers
      --bezel-high    tooltips, toasts, header bands
@@ -102,7 +102,7 @@
      --dur-in is 120ms, not a rounder 150, because that is where PrimeReact's
      overlay CSSTransition swaps its -enter-active class: a longer transition
      would be cut off at that point. --dur-move is for layout that travels
-     (the sidebar sliding open, a gauge needle, a usage bar). */
+     (the sidebar sliding open, a usage bar filling). */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-in: cubic-bezier(.4, 0, 1, 1);
   --dur-in: 120ms;  --dur-out: 90ms;  --dur-move: 200ms;
@@ -1599,7 +1599,6 @@ html.electron-shell .tb-sidebar-toggle { -webkit-app-region: no-drag; }
 .update-modal__body { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 .update-modal__desc { margin: 0; max-width: 60ch; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
 .update-modal__desc--err { color: var(--ink); padding-left: 12px; border-left: 2px solid var(--err); }
-.update-modal__bar.p-progressbar { height: 4px; }
 .update-modal__status { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .update-modal__pct { color: var(--ink); }
 .update-modal__hint { font-size: 12px; color: var(--ink-3); }
@@ -1636,10 +1635,11 @@ html.electron-shell .tb-sidebar-toggle { -webkit-app-region: no-drag; }
 .update-notes a { color: var(--info); }
 
 
-/* PrimeReact ProgressBar, re-skinned to the app palette (also used by the
-   Trivy scanner). Global .p-* override, per the styling convention. */
-.p-progressbar { background: var(--screen) !important; border: 1px solid var(--line-strong); border-radius: var(--radius-ctl) !important; height: 10px; box-shadow: var(--recess); }
-.p-progressbar .p-progressbar-value { background: var(--accent) !important; }
+/* PrimeReact ProgressBar (update download, Trivy scans, migration copies): a
+   thin rail, no slot or border, the rest of the rail a light step of the
+   accent. Global .p-* override, per the styling convention. */
+.p-progressbar { background: color-mix(in srgb, var(--accent) 18%, transparent) !important; border: 0; border-radius: 2px !important; height: 4px; box-shadow: none; }
+.p-progressbar .p-progressbar-value { background: var(--accent) !important; border-radius: 2px; }
 .p-progressbar .p-progressbar-label { font-size: 10px; line-height: 10px; color: var(--screen); font-weight: 600; }
 .p-progressbar.p-progressbar-indeterminate .p-progressbar-value::before,
 .p-progressbar.p-progressbar-indeterminate .p-progressbar-value::after { background: var(--accent) !important; }
@@ -2256,10 +2256,13 @@ body.dv-dragging, body.dv-dragging * { user-select: none !important; -webkit-use
 
 .mon-cell { display: flex; align-items: center; gap: 8px; }
 .mon-cell__val { min-width: 78px; font-variant-numeric: tabular-nums; }
-.mon-bar { flex: 1; height: 4px; min-width: 50px; background: var(--line); border-radius: var(--radius-ctl); overflow: hidden; }
-.mon-bar__fill { height: 100%; border-radius: var(--radius-ctl); transition: width var(--dur-move) var(--ease-out); background: var(--ok); }
-.mon-bar__fill--warn { background: var(--warn); }
-.mon-bar__fill--err  { background: var(--err); }
+/* Thin usage rail (lib/usage.tsx CssBar): the fill in the reading's tone, the
+   rest of the rail a light step of the same tone, so the state reads across
+   the whole bar. */
+.mon-bar { --tone: var(--ok); flex: 1; height: 4px; min-width: 50px; background: color-mix(in srgb, var(--tone) 18%, transparent); border-radius: 2px; overflow: hidden; }
+.mon-bar--warn { --tone: var(--warn); }
+.mon-bar--err  { --tone: var(--err); }
+.mon-bar__fill { height: 100%; border-radius: 2px; background: var(--tone); transition: width var(--dur-move) var(--ease-out); }
 
 /* Overview dashboard: one strip of readouts, then the gauges, then node rows. */
 .ov-readouts { display: flex; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -2287,34 +2290,35 @@ body.dv-dragging, body.dv-dragging * { user-select: none !important; -webkit-use
 .ov-node__gauges { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; min-width: 260px; margin-left: auto; }
 .ov-node__nometrics { margin-left: auto; color: var(--ink-3); font-size: 12px; }
 
-/* Usage gauge (components/shared/Gauge.tsx): an instrument scale. */
-.gauge { --tone: var(--ok); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+/* Usage gauge (components/shared/Gauge.tsx): the capacity as cells. One cell
+   per core or GiB step, a 2px gap between them; the fill runs through the
+   cells in the reading's tone. An empty cell past the warn or act threshold
+   is tinted faintly in that tone, so the zones show before a reading enters
+   them. --fill, --w and --e are set per cell (positions only). */
+.gauge {
+  --tone: var(--ok);
+  --zone-ok: color-mix(in srgb, var(--ink-3) 24%, transparent);
+  --zone-warn: color-mix(in srgb, var(--warn) 26%, transparent);
+  --zone-err: color-mix(in srgb, var(--err) 26%, transparent);
+  display: flex; flex-direction: column; gap: 7px; min-width: 0;
+}
 .gauge--warn { --tone: var(--warn); }
 .gauge--err  { --tone: var(--err); }
 .gauge__head { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
 .gauge__label { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
 .gauge__value { font-size: 22px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
 .gauge__detail { margin-left: auto; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* The track is a recessed slot with a tick every 10%; the fill is the reading,
-   the two marks are the thresholds, the needle is the value. */
-.gauge__scale {
-  position: relative; height: 10px; border-radius: var(--radius-ctl);
-  background:
-    linear-gradient(to right, color-mix(in srgb, var(--ink-3) 30%, transparent) 1px, transparent 1px) 0 0 / 10% 100% repeat-x,
-    var(--well);
-  border: 1px solid var(--line); box-shadow: var(--recess);
+.gauge__scale { display: flex; gap: 2px; height: 10px; min-width: 0; }
+.gauge__cell {
+  position: relative; flex-basis: 0; min-width: 2px; border-radius: 2px; overflow: hidden;
+  background: linear-gradient(90deg, var(--zone-ok) var(--w), var(--zone-warn) var(--w) var(--e), var(--zone-err) var(--e));
 }
-.gauge__fill { position: absolute; inset: 1px auto 1px 0; background: color-mix(in srgb, var(--tone) 55%, transparent); border-radius: 1px; transition: width var(--dur-move) var(--ease-out); }
-/* Thresholds stand proud of the track and are thicker than the ticks, so a
-   reading's distance to them is what the eye measures. */
-.gauge__mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; }
-.gauge__mark--warn { background: var(--warn); }
-.gauge__mark--err  { background: var(--err); }
-.gauge__needle { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; transition: left var(--dur-move) var(--ease-out); }
-.gauge__ticks { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.gauge__fill { position: absolute; inset: 0 auto 0 0; width: var(--fill); background: var(--tone); transition: width var(--dur-move) var(--ease-out); }
+.gauge__legend { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-3); }
+.gauge__legend-cell { flex: none; width: 6px; height: 10px; border-radius: 2px; background: var(--zone-ok); }
 .gauge--compact { flex-direction: row; align-items: center; gap: 8px; }
 .gauge--compact .gauge__label { width: 4.5rem; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; }
-.gauge--compact .gauge__scale { flex: 1; height: 8px; }
+.gauge--compact .gauge__scale { flex: 1; height: 6px; }
 .gauge--compact .gauge__value { width: 2.6rem; flex-shrink: 0; font-size: 12.5px; font-weight: 500; text-align: right; }
 
 /* No metrics-server: where the gauges would be, quietly. */
@@ -2376,7 +2380,6 @@ body.dv-dragging, body.dv-dragging * { user-select: none !important; -webkit-use
 /* ── Vulnerability scan ─────────────────────────────────────────────────── */
 .trivy-root { display: flex; flex-direction: column; gap: 14px; height: 100%; overflow: auto; padding: 14px 16px; background: var(--screen); }
 .trivy-muted { color: var(--ink-3); font-size: 12px; }
-.trivy-progress.p-progressbar { height: 4px; }
 .trivy-link { cursor: pointer; color: var(--info); word-break: break-all; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--info) 45%, transparent); text-underline-offset: 2px; }
 .trivy-link:hover { text-decoration-color: var(--info); }
 .trivy-link--inline { display: inline-flex; align-items: center; gap: 4px; word-break: normal; }
@@ -2619,8 +2622,8 @@ button.ai-chip { padding: 2px 8px; cursor: pointer; }
 .ai-model__meta { font-size: 10.5px; color: var(--ink-3); font-weight: 400; }
 .ai-model__desc { font-size: 11.5px; color: var(--ink-2); line-height: 1.45; margin-top: 3px; }
 .ai-model__progress { margin-top: 7px; }
-.ai-model__bar { height: 5px; background: var(--screen); border-radius: var(--radius-ctl); overflow: hidden; }
-.ai-model__barfill { height: 100%; background: var(--accent); transition: width var(--dur-move) var(--ease-out); }
+.ai-model__bar { height: 4px; background: color-mix(in srgb, var(--accent) 18%, transparent); border-radius: 2px; overflow: hidden; }
+.ai-model__barfill { height: 100%; border-radius: 2px; background: var(--accent); transition: width var(--dur-move) var(--ease-out); }
 .ai-model__pstatus { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--ink-3); margin-top: 4px; font-variant-numeric: tabular-nums; }
 .ai-model__pstatus--err { color: var(--err); }
 .ai-model__action { flex: none; }
@@ -2848,7 +2851,7 @@ summary.mig-section__title { cursor: pointer; }
 .mig-table td { color: var(--ink); padding: 5px 12px 5px 0; border-bottom: 1px solid var(--line); vertical-align: middle; overflow-wrap: anywhere; }
 .mig-table__end { text-align: right; }
 .mig-table__wide { width: 40%; }
-.mig-progress { height: 6px; margin-bottom: 3px; }
+.mig-progress { margin-bottom: 3px; }
 .mig-disk-note { display: block; color: var(--ink-2); }
 .mig-diff-dialog { width: min(1100px, calc(100vw - 32px)); }
 .mig-diff { height: min(560px, 60vh); }
