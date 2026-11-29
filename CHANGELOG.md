@@ -22,6 +22,7 @@ The Overview now says whether anything in the cluster needs attention, and where
 - `GetClusterCounts` returns `-1` for a kind the user may not list.
 - `App.CreateSecret(cluster, draft, dryRun)` carries values as base64, as the Secret editor does.
 - `components/shared/Toast.tsx` wraps PrimeReact's Toast to add the tone icon, and `no-restricted-imports` keeps `primereact/toast` out of the rest of the app.
+- OpenTelemetry modules 1.47.0, for GO-2026-6974 (an attribute length limit bypass in `go.opentelemetry.io/otel/sdk`, pulled in through Trivy).
 
 ---
 
