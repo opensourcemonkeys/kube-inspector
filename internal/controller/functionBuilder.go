@@ -191,6 +191,13 @@ func (a *App) GetClusterCounts(clusterName string) (models.ClusterCounts, error)
 	return bussiness.GetClusterCounts(clusterName)
 }
 
+// GetClusterHealth backs the Overview checklist: one call that lists and
+// judges what the screen shows, so "what counts as a problem" is decided in
+// Go, once. force ("Check now") bypasses the TLS and security caches.
+func (a *App) GetClusterHealth(clusterName string, force bool) (models.ClusterHealth, error) {
+	return bussiness.GetClusterHealth(clusterName, force)
+}
+
 func (a *App) GetMetricsSnapshot(clusterName string) (models.MetricsSnapshot, error) {
 	return bussiness.GetMetricsSnapshot(clusterName)
 }

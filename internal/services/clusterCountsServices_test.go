@@ -5,7 +5,11 @@ import (
 	"errors"
 	"testing"
 
+	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/client-go/kubernetes/fake"
+	k8stesting "k8s.io/client-go/testing"
 )
 
 // countAll is the only part of the counts path with a decision in it, and
@@ -76,5 +80,30 @@ func TestCountAllPropagatesListError(t *testing.T) {
 	}
 	if _, err := countAll(context.Background(), page); !errors.Is(err, want) {
 		t.Fatalf("err = %v, want %v", err, want)
+	}
+}
+
+// A user who may not list Nodes cluster-wide still gets the other tiles: the
+// refused one is -1 (shown as "—"), not a failed call that blanks the screen.
+func TestGetClusterCountsForbiddenTileIsMinusOne(t *testing.T) {
+	p1 := testPod("a", corev1.PodRunning)
+	p2 := testPod("b", corev1.PodRunning)
+	client := fake.NewClientset(&p1, &p2)
+	forbid(client, "nodes")
+
+	counts, err := GetClusterCounts(client)
+	if err != nil {
+		t.Fatalf("GetClusterCounts: %v", err)
+	}
+	if counts.Pods != 2 || counts.Nodes != -1 {
+		t.Fatalf("counts = %+v, want pods 2 and nodes -1", counts)
+	}
+
+	broken := fake.NewClientset()
+	broken.PrependReactor("list", "services", func(k8stesting.Action) (bool, runtime.Object, error) {
+		return true, nil, errors.New("connection refused")
+	})
+	if _, err := GetClusterCounts(broken); err == nil {
+		t.Fatal("a non-permission failure must still fail the call")
 	}
 }

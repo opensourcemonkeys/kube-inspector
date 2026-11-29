@@ -8,6 +8,7 @@ import (
 	"sync"
 	"time"
 
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/client-go/kubernetes"
 )
@@ -59,10 +60,12 @@ func countAll(ctx context.Context, page listPage) (int, error) {
 // GetClusterCounts returns one integer per Overview tile.
 //
 // The five probes run concurrently and each writes its own slot, so the result
-// does not depend on completion order. A single failure fails the whole call:
-// a tile row where one number is fresh and another is silently zero is worse
-// than an honest error banner.
-func GetClusterCounts(client *kubernetes.Clientset) (models.ClusterCounts, error) {
+// does not depend on completion order. A probe the API server refuses
+// (Forbidden) is -1, which the tile shows as "—": a user who may not list
+// Nodes cluster-wide is common and should still see the other tiles. Any
+// other failure fails the whole call — a tile row where one number is fresh
+// and another is silently zero is worse than an honest error banner.
+func GetClusterCounts(client kubernetes.Interface) (models.ClusterCounts, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), countsTimeout)
 	defer cancel()
 
@@ -120,6 +123,10 @@ func GetClusterCounts(client *kubernetes.Clientset) (models.ClusterCounts, error
 		safego.Go("services.clustercounts."+p.name, func() {
 			defer wg.Done()
 			n, err := countAll(ctx, p.page)
+			if apierrors.IsForbidden(err) {
+				totals[i] = -1
+				return
+			}
 			if err != nil {
 				errs[i] = fmt.Errorf("count %s: %w", p.name, err)
 				return
