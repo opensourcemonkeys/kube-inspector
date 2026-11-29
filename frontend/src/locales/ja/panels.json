@@ -991,8 +991,6 @@
     "clusterCpu": "クラスター CPU",
     "clusterMemory": "クラスターメモリ",
     "cordoned": "スケジュール不可",
-    "metricsUnavailable": "メトリクスなし",
-    "noNodes": "Node がありません。",
     "verdict": {
       "clear": "問題なし",
       "attention_other": "{{count}} 件のチェックで確認が必要",

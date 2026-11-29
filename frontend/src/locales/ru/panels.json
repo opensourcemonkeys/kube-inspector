@@ -1057,8 +1057,6 @@
     "clusterCpu": "CPU кластера",
     "clusterMemory": "Память кластера",
     "cordoned": "Закрыт для планирования",
-    "metricsUnavailable": "метрики недоступны",
-    "noNodes": "Nodes отсутствуют.",
     "verdict": {
       "clear": "Всё в порядке",
       "attention_one": "Требуют внимания проверок: {{count}}",

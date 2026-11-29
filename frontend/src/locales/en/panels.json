@@ -1013,8 +1013,6 @@
     "clusterCpu": "Cluster CPU",
     "clusterMemory": "Cluster Memory",
     "cordoned": "Cordoned",
-    "metricsUnavailable": "metrics unavailable",
-    "noNodes": "No nodes.",
     "verdict": {
       "clear": "All clear",
       "attention_one": "{{count}} check needs attention",

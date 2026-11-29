@@ -1013,8 +1013,6 @@
     "clusterCpu": "Küme CPU",
     "clusterMemory": "Küme Belleği",
     "cordoned": "Cordon'lu",
-    "metricsUnavailable": "metrik yok",
-    "noNodes": "Node yok.",
     "verdict": {
       "clear": "Her şey yolunda",
       "attention_one": "{{count}} kontrol dikkat istiyor",

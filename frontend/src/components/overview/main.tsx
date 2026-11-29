@@ -1,25 +1,31 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DockviewPanelApi } from 'dockview';
-import { VscDashboard } from 'react-icons/vsc';
+import { VscDashboard, VscRefresh } from 'react-icons/vsc';
 
 import {
-    GetMetricsSnapshot, GetNodes, GetClusterCounts,
+    GetClusterCounts, GetClusterHealth, GetMetricsSnapshot,
 } from '../../../wailsjs/go/controller_app/App';
 import { models } from '../../../wailsjs/go/models';
 import { useTabContext } from '../../contexts/TabContext';
 import { usePanelActive } from '../../lib/usePanelActive';
 import { fmtCpu, fmtMem, pct, cpuCells, memCells } from '../../lib/usage';
+import { humanAge } from '../../lib/time';
 import { errText } from '../../lib/errText';
 import ErrorBanner from '../shared/ErrorBanner';
 import Gauge from '../shared/Gauge';
 import NoMetrics from '../shared/NoMetrics';
-import StatusLamp from '../shared/StatusLamp';
+import RowAction from '../shared/RowAction';
 import { NAV_ITEMS, type ViewKey } from '../menu/menuItems';
 import { useT } from '../../i18n/useT';
+import ClusterChecklist from './ClusterChecklist';
 
-// A count tile does not need 5s granularity, and this tick is three cluster
-// round trips wide.
-const POLL_MS = 15000;
+// The checklist lists every pod, workload and job in the cluster each tick, so
+// it runs at half the old 15s pace; nothing on it changes faster than a person
+// can act on it.
+const POLL_MS = 30000;
+
+// How often "checked 12s ago" is redrawn between ticks.
+const AGE_REDRAW_MS = 5000;
 
 // The readouts across the top — each opens its list. Label and icon come from
 // the sidebar's own entries (menu/menuItems.tsx), so they are translated and can
@@ -40,45 +46,56 @@ export default function OverviewDashboard({ clusterName, api }: { clusterName: s
     const { openTab } = useTabContext();
     const active = usePanelActive(api);
 
-    const [snap, setSnap] = useState<models.MetricsSnapshot | null>(null);
-    const [nodes, setNodes] = useState<models.NodeInfo[] | null>(null);
+    const [health, setHealth] = useState<models.ClusterHealth | null>(null);
     const [counts, setCounts] = useState<Counts | null>(null);
+    const [snap, setSnap] = useState<models.MetricsSnapshot | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [refreshing, setRefreshing] = useState(false);
+    const [, redraw] = useState(0);
 
-    // Promise.all rejects on the first failing call, so one unreachable endpoint
-    // reports the whole tick as failed — which is the honest outcome here: the
-    // dashboard's numbers would be a mix of fresh and stale otherwise. Last good
-    // values stay on screen and the banner says so.
-    //
-    // The tile numbers come from GetClusterCounts, not from six listings this
-    // used to fetch in full and then call `.length` on. GetNodes stays because
-    // the node cards below render the objects themselves.
-    const tick = useCallback(async () => {
+    // A tick on a large or slow cluster can outlast the interval. Starting a
+    // second one would stack full cluster listings on top of each other, so a
+    // tick that finds one in flight is skipped.
+    const inFlight = useRef(false);
+
+    // Only the checklist decides whether the screen is in error: it is what the
+    // screen is for. The tiles and the gauges are optional extras — a refused
+    // count or a missing metrics-server keeps their last values (or "—") and
+    // says nothing. Last good health stays on screen under a stale banner.
+    const tick = useCallback(async (force: boolean) => {
+        if (inFlight.current) return;
+        inFlight.current = true;
         setRefreshing(true);
         try {
-            const [s, n, cnt] = await Promise.all([
-                GetMetricsSnapshot(clusterName),
-                GetNodes(clusterName),
+            const [h, cnt, s] = await Promise.allSettled([
+                GetClusterHealth(clusterName, force),
                 GetClusterCounts(clusterName),
+                GetMetricsSnapshot(clusterName),
             ]);
-            setSnap(s);
-            setNodes(n);
-            setCounts(cnt);
-            setError(null);
-        } catch (e) {
-            console.error('Failed to load the overview:', e);
-            setError(errText(e));
+            if (h.status === 'fulfilled') {
+                setHealth(h.value);
+                setError(null);
+            } else {
+                console.error('Failed to check the cluster:', h.reason);
+                setError(errText(h.reason));
+            }
+            if (cnt.status === 'fulfilled') setCounts(cnt.value);
+            if (s.status === 'fulfilled') setSnap(s.value);
         } finally {
+            inFlight.current = false;
             setRefreshing(false);
         }
     }, [clusterName]);
 
     useEffect(() => {
         if (!active) return; // pause polling for a backgrounded tab or a hidden window
-        tick();
-        const id = window.setInterval(tick, POLL_MS);
-        return () => window.clearInterval(id);
+        tick(false);
+        const poll = window.setInterval(() => tick(false), POLL_MS);
+        const age = window.setInterval(() => redraw((n) => n + 1), AGE_REDRAW_MS);
+        return () => {
+            window.clearInterval(poll);
+            window.clearInterval(age);
+        };
     }, [active, tick]);
 
     const openView = (view: ViewKey) =>
@@ -87,18 +104,23 @@ export default function OverviewDashboard({ clusterName, api }: { clusterName: s
     const c = snap?.cluster;
     const cpuPct = c ? pct(c.cpuMillis, c.cpuCapMillis) : 0;
     const memPct = c ? pct(c.memMi, c.memCapMi) : 0;
+    const tile = (key: keyof Counts) => (counts && counts[key] >= 0 ? counts[key] : '—');
 
     return (
         <div className="mon-root">
             <div className="mon-header">
                 <VscDashboard /> <span>{t('panels:overview.label')}</span>{clusterName && <span className="mon-cluster">{clusterName}</span>}
+                <div className="mon-header__actions">
+                    {health && <span className="ov-checked">{t('panels:overview.lastChecked', { age: humanAge(health.checkedAt) })}</span>}
+                    <RowAction icon={<VscRefresh />} label={t('panels:overview.refresh')} loading={refreshing} onClick={() => tick(true)} />
+                </div>
             </div>
 
-            {counts !== null && (
-                <ErrorBanner message={error} onRetry={tick} busy={refreshing} stale context={`Overview (${clusterName})`} />
+            {health !== null && (
+                <ErrorBanner message={error} onRetry={() => tick(true)} busy={refreshing} stale context={`Overview (${clusterName})`} />
             )}
-            {error && counts === null ? (
-                <ErrorBanner block message={error} onRetry={tick} busy={refreshing} cluster={clusterName} context={`Overview (${clusterName})`} />
+            {error && health === null ? (
+                <ErrorBanner block message={error} onRetry={() => tick(true)} busy={refreshing} cluster={clusterName} context={`Overview (${clusterName})`} />
             ) : (<>
 
             {/* One strip of readouts rather than five identical cards: the
@@ -107,51 +129,29 @@ export default function OverviewDashboard({ clusterName, api }: { clusterName: s
             <div className="ov-readouts">
                 {READOUTS.map((r) => (
                     <button key={r.key} type="button" className="ov-readout" onClick={() => openView(r.view)}>
-                        <span className="ov-readout__num">{counts ? counts[r.key] : '—'}</span>
+                        <span className="ov-readout__num">{tile(r.key)}</span>
                         <span className="ov-readout__label">{t(navItem(r.view).labelKey)}</span>
                     </button>
                 ))}
             </div>
 
-            <div className="mon-section-title">{t('panels:overview.clusterCapacity')}</div>
-            {snap && !snap.metricsAvailable ? (
-                <NoMetrics />
-            ) : (
-                <div className="ov-gauges">
-                    <Gauge label={t('panels:overview.clusterCpu')} value={cpuPct}
-                        detail={c ? `${fmtCpu(c.cpuMillis)} / ${fmtCpu(c.cpuCapMillis)}` : undefined}
-                        cells={c ? cpuCells(c.cpuCapMillis) : undefined} />
-                    <Gauge label={t('panels:overview.clusterMemory')} value={memPct}
-                        detail={c ? `${fmtMem(c.memMi)} / ${fmtMem(c.memCapMi)}` : undefined}
-                        cells={c ? memCells(c.memCapMi) : undefined} />
-                </div>
-            )}
+            {health && <ClusterChecklist clusterName={clusterName} checks={health.checks ?? []} />}
 
-            <div className="mon-section-title">{t('nav:item.nodes')}</div>
-            <div className="ov-nodes">
-                {(nodes ?? []).map((n) => {
-                    const ready = n.status === 'Ready';
-                    return (
-                        <div key={n.name} className="ov-node">
-                            <StatusLamp label={n.status} tone={ready ? 'ok' : 'err'} />
-                            <span className="ov-node__name" title={n.name}>{n.name}</span>
-                            <span className="ov-node__version">{n.kubelet_version}</span>
-                            {n.unschedulable && <StatusLamp label={t('panels:overview.cordoned')} tone="warn" />}
-                            {n.metrics_available ? (
-                                <div className="ov-node__gauges">
-                                    <Gauge compact label={t('resources:column.cpu')} value={pct(n.cpu_usage_millis, n.cpu_capacity_millis)}
-                                        cells={cpuCells(n.cpu_capacity_millis, 10)} />
-                                    <Gauge compact label={t('panels:monitoring.memory')} value={pct(n.mem_usage_mi, n.mem_capacity_mi)}
-                                        cells={memCells(n.mem_capacity_mi, 10)} />
-                                </div>
-                            ) : (
-                                <span className="ov-node__nometrics">{t('panels:overview.metricsUnavailable')}</span>
-                            )}
-                        </div>
-                    );
-                })}
-                {nodes && nodes.length === 0 && <div className="mon-empty">{t('panels:overview.noNodes')}</div>}
-            </div>
+            {snap && (<>
+                <div className="mon-section-title">{t('panels:overview.clusterCapacity')}</div>
+                {!snap.metricsAvailable ? (
+                    <NoMetrics />
+                ) : (
+                    <div className="ov-gauges">
+                        <Gauge label={t('panels:overview.clusterCpu')} value={cpuPct}
+                            detail={c ? `${fmtCpu(c.cpuMillis)} / ${fmtCpu(c.cpuCapMillis)}` : undefined}
+                            cells={c ? cpuCells(c.cpuCapMillis) : undefined} />
+                        <Gauge label={t('panels:overview.clusterMemory')} value={memPct}
+                            detail={c ? `${fmtMem(c.memMi)} / ${fmtMem(c.memCapMi)}` : undefined}
+                            cells={c ? memCells(c.memCapMi) : undefined} />
+                    </div>
+                )}
+            </>)}
             </>)}
         </div>
     );

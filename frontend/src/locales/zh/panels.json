@@ -991,8 +991,6 @@
     "clusterCpu": "集群 CPU",
     "clusterMemory": "集群内存",
     "cordoned": "已设为不可调度",
-    "metricsUnavailable": "指标不可用",
-    "noNodes": "没有 Node。",
     "verdict": {
       "clear": "一切正常",
       "attention_other": "{{count}} 项检查需要关注",
