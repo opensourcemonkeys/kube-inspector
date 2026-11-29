@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.2.0] - 2026-11-29
+
+The Overview now says whether anything in the cluster needs attention, and where. Secrets can be created from a form, and states across the app are marked with icons that read without their colour.
+
+### Added
+- **The Overview is a health checklist.** Below the counts, eight checks — Nodes, Workloads, Pods, Jobs, Volume claims, Warnings, Certificates and Security scan — each show their result, so a healthy cluster reads as a list of passed checks rather than an empty screen. A check that finds something opens into the objects concerned, worst first; each one opens its Describe, and the full list is one click away. A check you are not allowed to run says **No permission** on its own row while the rest keep working. The checks refresh every 30 seconds, and **Check now** runs them at once.
+- **What the checks look at.** Nodes that are not Ready, under pressure or cordoned. Workloads with fewer ready replicas than they want, and a rollout past its deadline as an error. Pods the Pods list warns about, rated the way the Resource Graph rates them. Jobs that failed in the last day, and CronJobs whose latest run failed, however long ago. Pending or lost volume claims. Warning events of the last hour, grouped by reason. TLS certificates that have expired, cannot be read, or expire within 30 days — for short-lived certificates that renew themselves, within a third of their lifetime. And the latest vulnerability scan, with accepted risks applied, as a warning once it is a week old.
+- **Create a Secret from a form.** **New Secret** on the Secrets list opens a form for Opaque, TLS, registry, basic-auth, ssh-auth and custom Secrets. Dropped files go where their content says — a certificate and its key to their fields, anything else to a key named after the file — and a `.env` file can be imported. Labels and annotations are part of the form. The Secret is checked with a dry run before it is created, and a name that is already taken is reported as such.
+
+### Changed
+- **States are marked with icons** instead of coloured dots: a tick for ok, a triangle for a warning, a crossed circle for an error, an `i` for information and an empty ring for idle. Each state has its own shape, so it reads without its colour. Notifications and error banners use the same icons, and a cluster's colour is shown on a server icon that carries an error badge while the connection is down. The Pods list's per-container dots are unchanged.
+- **Usage gauges show capacity.** The CPU and memory gauges on the Overview, Monitoring and Nodes are split into one cell per core or GiB step, so a 2-core node and a 64-core node no longer draw the same bar; empty cells past 60% and 80% are tinted faintly. Every other progress bar is a flat rail.
+- **The Overview no longer lists every node.** The Nodes check names the ones that need attention; the Nodes and Monitoring screens keep the full list. A count you are not allowed to read shows "—" instead of turning the whole screen into an error.
+- **Restarting after saving a ConfigMap or Secret** closes the dialog and reports each restart in the editor.
+
+### Internal
+- `App.GetClusterHealth(cluster, force)` builds the checklist in one call. Its lists are served from the API server's watch cache. The TLS check is cached for 10 minutes, and the security check until its scan or exceptions change or the next accepted risk expires; `force` (**Check now**) bypasses both. The classifiers reuse the Resource Graph's pod, node and event diagnosis, and Secret data never leaves the backend.
+- `GetClusterCounts` returns `-1` for a kind the user may not list.
+- `App.CreateSecret(cluster, draft, dryRun)` carries values as base64, as the Secret editor does.
+- `components/shared/Toast.tsx` wraps PrimeReact's Toast to add the tone icon, and `no-restricted-imports` keeps `primereact/toast` out of the rest of the app.
+
+---
+
 ## [v1.1.0] - 2026-11-09
 
 Move a namespace to another cluster, its volumes included. **Cluster Migration** is the second tool in the Toolbox tab and the first part of the app that works on two clusters at once. Like the rest of toolbox it is a beta. This release goes with toolbox `1.0.0-beta.2`.
