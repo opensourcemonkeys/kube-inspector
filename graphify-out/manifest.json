@@ -160,8 +160,8 @@
     "semantic_hash": ""
   },
   "frontend/src/components/monitoring/main.tsx": {
-    "mtime": 1792325947.371998,
-    "ast_hash": "5b873b5eea75042a85678600d16691d2",
+    "mtime": 1795953441.9776444,
+    "ast_hash": "dc06f8a1b01869260f8eb603cb1922e3",
     "semantic_hash": ""
   },
   "frontend/src/components/namespace/main.tsx": {
@@ -180,13 +180,13 @@
     "semantic_hash": ""
   },
   "frontend/src/components/node/main.tsx": {
-    "mtime": 1795952699.561902,
-    "ast_hash": "54b006164db8fd125a01b628a455fb3f",
+    "mtime": 1795953441.9769616,
+    "ast_hash": "da67b40988ea0ea59a8b690311f1da86",
     "semantic_hash": ""
   },
   "frontend/src/components/overview/main.tsx": {
-    "mtime": 1792325947.3722544,
-    "ast_hash": "009a6fb2aac35b42385ef0f06f880655",
+    "mtime": 1795953441.9773924,
+    "ast_hash": "5cb8d2f520ab7beebc411b152f376ac1",
     "semantic_hash": ""
   },
   "frontend/src/components/persistentvolume/main.tsx": {
@@ -375,8 +375,8 @@
     "semantic_hash": ""
   },
   "frontend/src/lib/usage.tsx": {
-    "mtime": 1792325947.3750865,
-    "ast_hash": "65f3f23aeea3d95861e7d00fcf59c8ba",
+    "mtime": 1795953391.2822773,
+    "ast_hash": "30279919030bcfdcc1ffc4a2d06003fb",
     "semantic_hash": ""
   },
   "frontend/src/lib/useDeferredMount.ts": {
@@ -1225,8 +1225,8 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795952699.5618255,
-    "ast_hash": "f526688586787709cf9e5387b05b6e94",
+    "mtime": 1795953957.5627558,
+    "ast_hash": "7b6b1eff220414c26137ef20dcb2016f",
     "semantic_hash": ""
   },
   "README.md": {
@@ -1950,8 +1950,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/en/panels.json": {
-    "mtime": 1795951064.0435271,
-    "ast_hash": "654f0445022ac1acc12159cb307d00d5",
+    "mtime": 1795953452.8325737,
+    "ast_hash": "bd6063909809cc7bfec418bf37f522fc",
     "semantic_hash": ""
   },
   "frontend/src/locales/en/resources.json": {
@@ -2005,8 +2005,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/de/panels.json": {
-    "mtime": 1795951064.0375,
-    "ast_hash": "23a74ae513ea19a0cb2933196bac091f",
+    "mtime": 1795953452.8338501,
+    "ast_hash": "313f2c93120faf1510d711b9514a20ab",
     "semantic_hash": ""
   },
   "frontend/src/locales/de/resources.json": {
@@ -2035,8 +2035,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/ja/panels.json": {
-    "mtime": 1795951064.0491102,
-    "ast_hash": "c0177f16e6827a02e6ad5be793c9d31c",
+    "mtime": 1795953452.8370914,
+    "ast_hash": "4984486b7df86cea8b84a79a4f88bf30",
     "semantic_hash": ""
   },
   "frontend/src/locales/ja/resources.json": {
@@ -2065,8 +2065,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/ru/panels.json": {
-    "mtime": 1795951064.0547931,
-    "ast_hash": "4371cacfdcfe7966664cc0bcb96ac2a4",
+    "mtime": 1795953452.8360407,
+    "ast_hash": "759697d826fbb9987d342bdf38e283cc",
     "semantic_hash": ""
   },
   "frontend/src/locales/ru/resources.json": {
@@ -2095,8 +2095,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/tr/panels.json": {
-    "mtime": 1795951064.060373,
-    "ast_hash": "49cf0235c80578505abbca5f57762a62",
+    "mtime": 1795953452.834377,
+    "ast_hash": "29b1bd1f093d51ad86a4bdf97fdf7b26",
     "semantic_hash": ""
   },
   "frontend/src/locales/tr/resources.json": {
@@ -2125,8 +2125,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/zh/panels.json": {
-    "mtime": 1795951064.0688846,
-    "ast_hash": "7218d98f51426c7ccd9523444d1888fe",
+    "mtime": 1795953452.8381805,
+    "ast_hash": "82d23201ccd091e8e58440d4a8ce9f1d",
     "semantic_hash": ""
   },
   "frontend/src/locales/zh/resources.json": {
@@ -4245,8 +4245,8 @@
     "semantic_hash": ""
   },
   "frontend/src/components/shared/Gauge.tsx": {
-    "mtime": 1792325947.3733873,
-    "ast_hash": "2fb2ae9601c6056eca727b7e97ed6987",
+    "mtime": 1795953403.4999106,
+    "ast_hash": "31bf16577c83e945c84a67ba45acd3c4",
     "semantic_hash": ""
   },
   "frontend/src/components/shared/GraphChrome.tsx": {
@@ -5622,6 +5622,16 @@
   "frontend/src/components/shared/Toast.tsx": {
     "mtime": 1795952014.2279396,
     "ast_hash": "8d908b78ac45b7b129dd7b6731c55916",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/shared/Gauge.test.tsx": {
+    "mtime": 1795953466.931084,
+    "ast_hash": "611e4cad2078ad0ffe39f27b75f4480c",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/usage.test.ts": {
+    "mtime": 1795953466.93039,
+    "ast_hash": "158a6b9f891c0d9137e8115841903203",
     "semantic_hash": ""
   }
 }

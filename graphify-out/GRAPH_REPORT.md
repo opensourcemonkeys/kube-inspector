@@ -1,16 +1,16 @@
 # Graph Report - kube-in-go  (2026-11-29)
 
 ## Corpus Check
-- 1074 files · ~1,127,802 words
+- 1076 files · ~1,128,813 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 9165 nodes · 17361 edges · 689 communities (464 shown, 225 thin omitted)
+- 9176 nodes · 17396 edges · 685 communities (461 shown, 224 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 1581 edges (avg confidence: 0.78)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5ffb0492`
+- Built from commit: `ce0d8106`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -642,11 +642,9 @@
 - github.com/kubeinspector/toolbox
 - controllerRef
 - destructive-foreground
-- $type
 - secondary-foreground
 - progressWriter
 - lg
-- 0
 - 12
 - 2
 - sm
@@ -658,7 +656,6 @@
 - Transition Types
 - none
 - Stack
-- Tool
 - .gaps
 - focusBorder
 - $type
@@ -667,7 +664,6 @@
 - muted
 - primary-foreground
 - ring
-- secondary-foreground
 - ToolboxPanel.test.tsx
 - Transition Types
 - primary-hover
@@ -677,7 +673,7 @@
 - secondary-foreground
 
 ## God Nodes (most connected - your core abstractions)
-1. `useT()` - 301 edges
+1. `useT()` - 303 edges
 2. `App` - 238 edges
 3. `NewK8sClientForCluster()` - 129 edges
 4. `useTabContext()` - 91 edges
@@ -695,10 +691,10 @@
   scripts/notices/notices.mjs → frontend/src/lib/terminalActions.test.ts
 - `Semantic Extraction Cache` --semantically_similar_to--> `frontend/dist/.gitkeep Embed Bootstrap Cycle`  [INFERRED] [semantically similar]
   .claude/skills/graphify/SKILL.md → CLAUDE.md
-- `flattenTokens()` --indirect_call--> `key()`  [INFERRED]
-  .claude/skills/design-system/scripts/generate-tokens.cjs → frontend/src/lib/terminalActions.test.ts
 - `main()` --calls--> `With()`  [INFERRED]
   cmd/tui/main.go → internal/logging/logging.go
+- `createWindow()` --indirect_call--> `ev()`  [INFERRED]
+  electron/main.cjs → frontend/src/stores/eventsStore.test.ts
 
 ## Import Cycles
 - None detected.
@@ -714,7 +710,7 @@
 - **Per-tab Cluster Pinning Flow** — claude_dockview_panel_system, claude_panel_id_scheme, claude_use_resource_list, claude_controller_layer, claude_business_layer, claude_repository_layer [EXTRACTED 1.00]
 - **graphify Build Pipeline Stages** — _claude_skills_graphify_skill_interpreter_detection, _claude_skills_graphify_skill_ast_extraction, _claude_skills_graphify_skill_semantic_extraction, _claude_skills_graphify_skill_extraction_cache, _claude_skills_graphify_skill_community_clustering, _claude_skills_graphify_skill_graph_health_check, _claude_skills_graphify_skill_god_nodes [EXTRACTED 1.00]
 
-## Communities (689 total, 225 thin omitted)
+## Communities (685 total, 224 thin omitted)
 
 ### Community 0 - "Wails Controller Bindings"
 Cohesion: 0.01
@@ -745,8 +741,8 @@ Cohesion: 0.13
 Nodes (25): TestListScanTargetsCollectsPullSecrets(), TestListScanTargetsServiceAccountForbidden(), cronJobOwners(), Context, Interface, Job, OwnerReference, Pod (+17 more)
 
 ### Community 7 - "Trivy Scanner Frontend"
-Cohesion: 0.09
-Nodes (60): misconfigOutcome, scanMeta(), newFixAcc(), blindSpots(), changeSet(), countScan(), deltaBasis(), eachFinding() (+52 more)
+Cohesion: 0.15
+Nodes (35): scanMeta(), blindSpots(), changeSet(), countScan(), deltaBasis(), eachFinding(), exceptionStates(), exposedCritical() (+27 more)
 
 ### Community 8 - "CI Pipeline & Changelog Docs"
 Cohesion: 0.07
@@ -770,15 +766,15 @@ Nodes (28): DeleteNetworkPolicy(), GetNetworkPolicies(), GetNetworkPolicyDetail(
 
 ### Community 13 - "E2E DataTable Helpers"
 Cohesion: 0.09
-Nodes (60): describePodWait(), Container, Context, EnvVar, Job, Pod, Secret, Service (+52 more)
+Nodes (63): deleteMoverJob(), describePodWait(), Container, Context, EnvVar, Job, Pod, Secret (+55 more)
 
 ### Community 14 - "Resource List Components"
 Cohesion: 0.18
 Nodes (16): changeList, handlerFunc, httpError, Store, ServeMux, badRequest(), Server, Change (+8 more)
 
 ### Community 15 - "Cluster Resource Graph"
-Cohesion: 0.18
-Nodes (26): FakeMetadataClient, TestForbiddenEventsIsAWarning(), TestForbiddenNodesIsAWarning(), fetchGraphInputs(), GetClusterGraph(), Context, Interface, T (+18 more)
+Cohesion: 0.25
+Nodes (21): FakeMetadataClient, TestForbiddenEventsIsAWarning(), TestForbiddenNodesIsAWarning(), GetClusterGraph(), clusterStorage(), edgeSet(), Clientset, Object (+13 more)
 
 ### Community 16 - "RBAC Security Graph"
 Cohesion: 0.15
@@ -786,7 +782,7 @@ Nodes (23): clusterRoleID(), expandRules(), GetSecurityGraph(), Clientset, Conte
 
 ### Community 17 - "E2E Panel Tests"
 Cohesion: 0.12
-Nodes (53): migrationFile, migrationHarness, migrationRun, acquireMigrationLock(), CancelMigration(), driveMigration(), ensureMigrationRun(), GetRunningMigration() (+45 more)
+Nodes (50): migrationFile, migrationHarness, migrationRun, acquireMigrationLock(), CancelMigration(), driveMigration(), ensureMigrationRun(), GetRunningMigration() (+42 more)
 
 ### Community 18 - "Frontend TypeScript Config"
 Cohesion: 0.07
@@ -797,12 +793,12 @@ Cohesion: 0.17
 Nodes (21): DeleteOptions, DeletePod(), DeletePodWithOptions(), GetPods(), getPodStatus(), GetPodYaml(), Clientset, ContainerStatus (+13 more)
 
 ### Community 20 - "Tab Context & ConfigMaps"
-Cohesion: 0.13
-Nodes (17): ClosePodExecSession(), CreatePodExecSession(), CancelFunc, Clientset, releaseExecSession(), startExecSession(), T, newTestExecSession() (+9 more)
+Cohesion: 0.18
+Nodes (14): ClosePodExecSession(), CreatePodExecSession(), CancelFunc, Clientset, releaseExecSession(), startExecSession(), T, newTestExecSession() (+6 more)
 
 ### Community 21 - "CRD List & Shared List View"
-Cohesion: 0.25
-Nodes (24): L(), decodeRecord(), decodeTop(), RawMessage, T, lineWithLogger(), readLines(), resetForTest() (+16 more)
+Cohesion: 0.29
+Nodes (23): L(), decodeRecord(), decodeTop(), RawMessage, T, lineWithLogger(), readLines(), resetForTest() (+15 more)
 
 ### Community 22 - "TUI Application Shell"
 Cohesion: 0.14
@@ -818,23 +814,23 @@ Nodes (19): electron, electron-builder, dependencies, ws, description, devDepend
 
 ### Community 25 - "Log Streaming Business Layer"
 Cohesion: 0.03
-Nodes (90): DeleteConfigMap(), GetConfigMapYaml(), UpdateConfigMapYaml(), DeleteCronJob(), GetCronJobYaml(), UpdateCronJobYaml(), DeleteDaemonSet(), GetDaemonSetYaml() (+82 more)
+Nodes (89): DeleteConfigMap(), GetConfigMapYaml(), UpdateConfigMapYaml(), DeleteCronJob(), GetCronJobYaml(), UpdateCronJobYaml(), DeleteDaemonSet(), GetDaemonSetYaml() (+81 more)
 
 ### Community 26 - "Node Services & Cordon/Drain"
-Cohesion: 0.16
-Nodes (27): AttachTerminalSession(), CloseTerminalSession(), CreateTerminalSession(), DetachTerminalSession(), Timer, releaseTerminalSession(), sessionKubeconfigPath(), SetTerminalSessionKubeconfig() (+19 more)
+Cohesion: 0.27
+Nodes (17): AttachTerminalSession(), CloseTerminalSession(), DetachTerminalSession(), Builder, Mutex, T, skipWithoutPty(), TestTerminalAttachCancelsDetachGrace() (+9 more)
 
 ### Community 27 - "E2E Navigation Tests"
-Cohesion: 0.07
-Nodes (44): ClusterMark(), CrdTree(), CrdTreeProps, groupLabel(), CrdListComponent(), CrdExplorer, CrdGroup, ScopeFilter (+36 more)
+Cohesion: 0.09
+Nodes (39): EMPTY_EVENTS, EventListComponent(), formatTime(), getTypeSeverity(), TagSeverity, codeKey(), CreateReviewDialog(), Phase (+31 more)
 
 ### Community 28 - "Frontend Dependencies"
 Cohesion: 0.16
 Nodes (18): etcShells(), finishShellList(), Reader, parseEtcShells(), resolveShell(), T, TestDiscoverShellsDefaultsToSHELL(), TestParseEtcShells() (+10 more)
 
 ### Community 29 - "Log Services Layer"
-Cohesion: 0.11
-Nodes (25): StartLogStream(), GetCronJobPods(), GetDaemonSetPods(), GetDeploymentPods(), GetJobPods(), GetPodContainers(), GetPodLogContainers(), GetPodLogsTail() (+17 more)
+Cohesion: 0.15
+Nodes (22): GetCronJobPods(), GetDaemonSetPods(), GetDeploymentPods(), GetJobPods(), GetPodContainers(), GetPodLogContainers(), GetPodLogsTail(), GetReplicaSetPods() (+14 more)
 
 ### Community 30 - "RoleBinding Stack"
 Cohesion: 0.14
@@ -845,8 +841,8 @@ Cohesion: 0.14
 Nodes (17): DeleteRole(), GetRoles(), GetRoleYaml(), UpdateRole(), UpdateRoleYaml(), DeleteRole(), GetRoles(), GetRoleYaml() (+9 more)
 
 ### Community 32 - "E2E YAML CRUD Helpers"
-Cohesion: 0.12
-Nodes (36): addLabel(), collectMigrationObjects(), dropAnnotations(), GroupVersionResource, Unstructured, hasVerbs(), isClaim(), isCronJob() (+28 more)
+Cohesion: 0.11
+Nodes (39): ApplyOptions, applyOptions(), addLabel(), collectMigrationObjects(), dropAnnotations(), Context, GroupVersionResource, Unstructured (+31 more)
 
 ### Community 33 - "Electron Main Process"
 Cohesion: 0.11
@@ -857,8 +853,8 @@ Cohesion: 0.06
 Nodes (32): ConfigMapListComponent, CrdListComponent, CronJobListComponent, DaemonSetListComponent, DataTableComponent, DeploymentListComponent, EndpointListComponent, EventListComponent (+24 more)
 
 ### Community 35 - "Multi-Instance Tab Transfer"
-Cohesion: 0.12
-Nodes (30): toFlow(), alpha(), axes(), COLLAPSIBLE_KINDS, DEPENDENCY_EDGE_KINDS, frameAround(), GraphHost, GraphLayout (+22 more)
+Cohesion: 0.10
+Nodes (30): toFlow(), alpha(), axes(), collapsedSet(), COLLAPSIBLE_KINDS, DEPENDENCY_EDGE_KINDS, frameAround(), GraphFrame (+22 more)
 
 ### Community 36 - "Community 36"
 Cohesion: 0.18
@@ -885,8 +881,8 @@ Cohesion: 0.19
 Nodes (14): Dockview Tabbed Panel Workspace, Resource Category Sidebar Navigation, Embedded Terminal Sessions, Multi-Panel Terminal Layout, Terminal Screenshot, CVE Severity Results Table, Container Image Scan, Vulnerability Scan Screenshot (+6 more)
 
 ### Community 42 - "Community 42"
-Cohesion: 0.09
-Nodes (32): ApplyYaml(), GetClusterGraph(), GetGraphUsage(), ClusterGraph, GraphUsage, GetCRDInstanceCounts(), GetCRDs(), CreateNodeShellSession() (+24 more)
+Cohesion: 0.12
+Nodes (22): GetClusterGraph(), GetGraphUsage(), ClusterGraph, GraphUsage, GetMetricsSnapshot(), CreateNodeShellSession(), clusterConfig(), ClusterConfigPath() (+14 more)
 
 ### Community 43 - "Community 43"
 Cohesion: 0.17
@@ -905,16 +901,16 @@ Cohesion: 0.23
 Nodes (12): children, fail(), fs, killTree(), main(), path, preflight(), ROOT (+4 more)
 
 ### Community 47 - "Community 47"
-Cohesion: 0.15
-Nodes (23): GroupSet, TruncateResult(), AttemptFilter, Bucket, ChangeFilter, Count, Stats, Totals (+15 more)
+Cohesion: 0.16
+Nodes (20): GroupSet, Bucket, Count, Stats, Totals, UserSummary, where, changeFilterWhere() (+12 more)
 
 ### Community 48 - "Community 48"
 Cohesion: 0.17
-Nodes (31): build(), deployment(), Deployment, Ingress, IngressServiceBackend, PartialObjectMetadata, Pod, ReplicaSet (+23 more)
+Nodes (32): build(), deployment(), Deployment, Ingress, IngressServiceBackend, PartialObjectMetadata, Pod, ReplicaSet (+24 more)
 
 ### Community 49 - "Community 49"
-Cohesion: 0.09
-Nodes (38): GraphHost, GraphWarning, appendUnique(), assembleGraph(), capLabel(), checkableKinds(), dependencyEdge(), ClusterGraph (+30 more)
+Cohesion: 0.16
+Nodes (22): appendUnique(), assembleGraph(), capLabel(), dependencyEdge(), ClusterGraph, GraphIssue, IngressSpec, LabelSelector (+14 more)
 
 ### Community 50 - "Community 50"
 Cohesion: 0.23
@@ -929,8 +925,8 @@ Cohesion: 0.07
 Nodes (46): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract(), _check_catalog_contract() (+38 more)
 
 ### Community 53 - "Community 53"
-Cohesion: 0.18
-Nodes (12): GetClusterCounts(), countAll(), GetClusterCounts(), Clientset, Context, T, TestCountAllFallsBackToFullListWhenRemainingIsAbsent(), TestCountAllPropagatesListError() (+4 more)
+Cohesion: 0.29
+Nodes (10): countAll(), GetClusterCounts(), Clientset, Context, T, TestCountAllFallsBackToFullListWhenRemainingIsAbsent(), TestCountAllPropagatesListError(), TestCountAllUnpaginatedResponseIsTheWholeCollection() (+2 more)
 
 ### Community 54 - "Community 54"
 Cohesion: 0.24
@@ -949,8 +945,8 @@ Cohesion: 0.07
 Nodes (44): _contains_phrase(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _file_signature(), _get_bm25(), _legacy_successor_guidance(), _load_csv() (+36 more)
 
 ### Community 58 - "Community 58"
-Cohesion: 0.27
-Nodes (8): DeleteStatefulSet(), GetStatefulSets(), GetStatefulSetYaml(), Clientset, StatefulSet, statefulSetToInfo(), UpdateStatefulSetYaml(), StatefulSetInfo
+Cohesion: 0.24
+Nodes (9): GetStatefulSets(), DeleteStatefulSet(), GetStatefulSets(), GetStatefulSetYaml(), Clientset, StatefulSet, statefulSetToInfo(), UpdateStatefulSetYaml() (+1 more)
 
 ### Community 59 - "Community 59"
 Cohesion: 0.17
@@ -966,7 +962,7 @@ Nodes (20): GetCronJobs(), cronJobToInfo(), DeleteCronJob(), GetCronJobs(), GetC
 
 ### Community 62 - "Community 62"
 Cohesion: 0.06
-Nodes (58): NAV_ITEMS, BdRow, BreakdownList(), defaultFilters(), DetailDrawer(), findUsage(), fmtTime(), lineOptions() (+50 more)
+Nodes (64): n(), NAV_ITEMS, BdRow, BreakdownList(), defaultFilters(), DetailDrawer(), findUsage(), fmtTime() (+56 more)
 
 ### Community 63 - "Community 63"
 Cohesion: 0.24
@@ -1006,7 +1002,7 @@ Nodes (13): Business Orchestration Layer, CRDs and Generic Object CRUD, Dockview
 
 ### Community 72 - "Community 72"
 Cohesion: 0.10
-Nodes (20): ResourceFilter, Watch, Resource, Discover(), DiscoveryInterface, GroupVersionResource, hasVerbs(), Recover() (+12 more)
+Nodes (19): ResourceFilter, Resource, Discover(), DiscoveryInterface, GroupVersionResource, hasVerbs(), Recover(), stack() (+11 more)
 
 ### Community 73 - "Community 73"
 Cohesion: 0.24
@@ -1017,8 +1013,8 @@ Cohesion: 0.18
 Nodes (3): FakeResizeObserver, resizeCallbacks, Row
 
 ### Community 75 - "Community 75"
-Cohesion: 0.19
-Nodes (21): attemptList, Duration, result, Actor, Attribution, AuditRecord, Change, Hint (+13 more)
+Cohesion: 0.22
+Nodes (20): attemptList, result, Actor, Attribution, AuditRecord, Change, Hint, HintSource (+12 more)
 
 ### Community 76 - "Community 76"
 Cohesion: 0.25
@@ -1045,12 +1041,12 @@ Cohesion: 0.12
 Nodes (22): CreateNamespace(), DeleteNamespace(), GetNamespaces(), GetNamespaceYaml(), Clientset, namespaceToInfo(), newQuotaEntry(), quantityToComparableNum() (+14 more)
 
 ### Community 82 - "Community 82"
-Cohesion: 0.11
-Nodes (30): allKeys(), defaultFilters, flattenLimits(), LimitItemsTable, LimitRangeListComponent(), LimitRow, ContainerSection(), cpuMem() (+22 more)
+Cohesion: 0.10
+Nodes (33): allKeys(), defaultFilters, flattenLimits(), LimitItemsTable, LimitRangeListComponent(), LimitRow, ContainerSection(), cpuMem() (+25 more)
 
 ### Community 83 - "Community 83"
-Cohesion: 0.14
-Nodes (20): Dialer, errText(), Clientset, Context, Mutex, Once, newPFSession(), newPortForwardDialer() (+12 more)
+Cohesion: 0.12
+Nodes (21): Dialer, errText(), Clientset, Context, Mutex, Once, newPFSession(), newPortForwardDialer() (+13 more)
 
 ### Community 84 - "Community 84"
 Cohesion: 0.21
@@ -1065,12 +1061,12 @@ Cohesion: 0.25
 Nodes (5): CreateCliModeSession(), Cmd, File, selfExe(), cliModeSession
 
 ### Community 87 - "Community 87"
-Cohesion: 0.11
-Nodes (23): modelFacts, Client, ListModels(), newClient(), contextLength(), estimateTokens(), facts(), FitHistory() (+15 more)
+Cohesion: 0.14
+Nodes (16): Client, ListModels(), newClient(), baseName(), Context, IsAvailable(), ModelCatalog(), PullModel() (+8 more)
 
 ### Community 88 - "Community 88"
 Cohesion: 0.10
-Nodes (41): check, GetActiveCluster(), ListClusters(), addZipLogFile(), addZipText(), buildChecks(), checkClusterAPI(), checkClusterMetrics() (+33 more)
+Nodes (35): check, GetActiveCluster(), ListClusters(), addZipText(), buildChecks(), checkClusterAPI(), checkClusterMetrics(), checkClusterRBAC() (+27 more)
 
 ### Community 89 - "Community 89"
 Cohesion: 0.19
@@ -1089,8 +1085,8 @@ Cohesion: 0.25
 Nodes (7): compilerOptions, allowSyntheticDefaultImports, composite, module, moduleResolution, include, vite.config.ts
 
 ### Community 93 - "Community 93"
-Cohesion: 0.12
-Nodes (21): InstanceRow, InstanceTable(), InstanceTableProps, nextId(), RoleEditorPanel(), RoleEditorPanelParams, rowsEqual(), rowsToRules() (+13 more)
+Cohesion: 0.13
+Nodes (23): age(), PortForwardsPanel(), statusSeverity(), TagSeverity, PF_TONE, PortForwardPill(), TitleBar(), TitleBarProps (+15 more)
 
 ### Community 94 - "Community 94"
 Cohesion: 0.11
@@ -1106,7 +1102,7 @@ Nodes (7): Cross-Repo / Monorepo Graph Merge, GitHub Repo Clone, BFS Traversal M
 
 ### Community 97 - "Community 97"
 Cohesion: 0.03
-Nodes (105): AboutModal(), DEP_LABELS, Props, LicensesDialog(), Props, ConfigMapListComponent(), ConfigMapRow, defaultFilters (+97 more)
+Nodes (138): AboutModal(), DEP_LABELS, Props, LicensesDialog(), Props, DeleteImpactTarget, State, ConfigMapListComponent() (+130 more)
 
 ### Community 98 - "Community 98"
 Cohesion: 0.07
@@ -1114,7 +1110,7 @@ Nodes (27): Can I change the language or theme?, Can I move a tab into its own w
 
 ### Community 99 - "Community 99"
 Cohesion: 0.08
-Nodes (39): changeText(), clockTime(), ClusterResourcePanel(), ClusterResourcePanelParams, EDGE_LEGEND, EDGE_STYLE, EdgeData, fileSafe() (+31 more)
+Nodes (41): changeText(), clockTime(), ClusterResourcePanel(), ClusterResourcePanelParams, EDGE_LEGEND, EDGE_STYLE, EdgeData, fileSafe() (+33 more)
 
 ### Community 100 - "Community 100"
 Cohesion: 0.33
@@ -1129,8 +1125,8 @@ Cohesion: 0.24
 Nodes (14): clusterReplacer(), isNameByte(), redactBase64(), redactorFor(), redactURL(), redactURLs(), replaceFold(), replaceHome() (+6 more)
 
 ### Community 104 - "Community 104"
-Cohesion: 0.20
-Nodes (19): T, podMetrics(), TestEventsBecomeIssuesOnTheirObject(), TestEventTimePrefersTheLatestField(), TestGraphUsageIncludesNodes(), TestGraphUsageSumsContainersPerPod(), TestGraphUsageWithoutMetricsServer(), TestHostsCarryReadinessAndConditions() (+11 more)
+Cohesion: 0.19
+Nodes (17): T, podMetrics(), TestEventTimePrefersTheLatestField(), TestGraphUsageIncludesNodes(), TestGraphUsageSumsContainersPerPod(), TestGraphUsageWithoutMetricsServer(), TestHostsCarryReadinessAndConditions(), TestLongEventMessagesAreCapped() (+9 more)
 
 ### Community 105 - "Community 105"
 Cohesion: 0.24
@@ -1145,16 +1141,16 @@ Cohesion: 0.40
 Nodes (5): Call Edge Direction and Language Rule, Hyperedges, Rationale as Node Attribute, semantically_similar_to Edges, Part A - AST Structural Extraction
 
 ### Community 108 - "Community 108"
-Cohesion: 0.15
-Nodes (32): announceSecretCreated(), SecretCreated, activeRows(), blank(), classifyPem(), draftFor(), fixedEntries(), formProblems (+24 more)
+Cohesion: 0.17
+Nodes (22): newFixAcc(), lessRef(), sortChanges(), sortRefs(), noAccept(), noAcceptMis(), topWorkloads(), TrivyChange (+14 more)
 
 ### Community 109 - "Community 109"
 Cohesion: 0.40
 Nodes (4): Also never translated (not glossary terms — *data*), CamelCase kinds stay; spaced prose does not, Glossary — terms that stay English in every locale, Translated
 
 ### Community 110 - "Community 110"
-Cohesion: 0.23
-Nodes (14): Attr, GetLogLevel(), SetLogLevel(), doInit(), Handler, init(), initialLevel(), Level() (+6 more)
+Cohesion: 0.27
+Nodes (12): Attr, doInit(), Handler, init(), initialLevel(), Level(), levelName(), loggerFor() (+4 more)
 
 ### Community 111 - "Community 111"
 Cohesion: 0.24
@@ -1165,8 +1161,8 @@ Cohesion: 0.05
 Nodes (37): 1. Color Palette, 2. Typography, 3. Logo Usage, 4. Voice & Tone, 5. Imagery Guidelines, 6. Design Components, Accessibility, AI Image Generation (+29 more)
 
 ### Community 113 - "Community 113"
-Cohesion: 0.14
-Nodes (20): BuildToolboxExport(), DryRunToolboxRollback(), GetToolboxAttempts(), GetToolboxChangeDetail(), GetToolboxChanges(), GetToolboxGaps(), GetToolboxHealth(), GetToolboxLiveObject() (+12 more)
+Cohesion: 0.12
+Nodes (17): toolboxReadyForAi(), DryRunToolboxRollback(), GetToolboxChangeDetail(), GetToolboxHealth(), GetToolboxLiveObject(), GetToolboxStatus(), GetToolboxUsers(), Context (+9 more)
 
 ### Community 114 - "Community 114"
 Cohesion: 0.19
@@ -1178,19 +1174,19 @@ Nodes (12): Box, focusBorder(), App, Primitive, Table, App, statusColumnIndex(),
 
 ### Community 116 - "Community 116"
 Cohesion: 0.04
-Nodes (91): AcceptRequest, AcceptRiskDialog(), CoverageView(), ExceptionScope(), DetailFinding, FindingDetailDialog(), misconfigToFinding(), secretRemediation() (+83 more)
+Nodes (94): useAskAi(), AcceptRequest, AcceptRiskDialog(), ExceptionScope(), DetailFinding, FindingDetailDialog(), misconfigToFinding(), secretRemediation() (+86 more)
 
 ### Community 117 - "Community 117"
 Cohesion: 0.33
 Nodes (5): complete(), fakeModel(), Item, providers, SCHEMA
 
 ### Community 118 - "Community 118"
-Cohesion: 0.14
-Nodes (39): migrationOps, Context, Time, applyFinalObjects(), BuildMigrationResult(), copiedDisks(), Context, LabelSelector (+31 more)
+Cohesion: 0.13
+Nodes (41): migrationOps, Context, Time, migrationCluster(), migrationClusters(), applyFinalObjects(), BuildMigrationResult(), copiedDisks() (+33 more)
 
 ### Community 120 - "Community 120"
-Cohesion: 0.05
-Nodes (55): ListSkeleton(), WIDTHS, Segmented(), Attribution(), ATTRIBUTIONS, isKnown(), Known, LEVEL (+47 more)
+Cohesion: 0.04
+Nodes (78): ConfigMapEditorPanelParams, NodeListComponent(), SecretEditorPanelParams, DataEditor(), isInMonaco(), hasKeyProblems(), Segmented(), BetaTag() (+70 more)
 
 ### Community 121 - "Community 121"
 Cohesion: 0.12
@@ -1233,12 +1229,12 @@ Cohesion: 0.33
 Nodes (8): bucketKey, StatsFilter, tally, Context, Store, Time, newTally(), top()
 
 ### Community 131 - "Community 131"
-Cohesion: 0.09
-Nodes (29): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+21 more)
+Cohesion: 0.08
+Nodes (30): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+22 more)
 
 ### Community 132 - "main.tsx"
-Cohesion: 0.12
-Nodes (34): formatBytes(), Props, Stage, UpdateModal(), UpdateProgress, FloatableTab(), getComponentType(), ghostStyle() (+26 more)
+Cohesion: 0.14
+Nodes (29): formatBytes(), Props, Stage, UpdateModal(), UpdateProgress, FloatableTab(), getComponentType(), ghostStyle() (+21 more)
 
 ### Community 133 - "ModelTags"
 Cohesion: 0.83
@@ -1249,8 +1245,8 @@ Cohesion: 0.14
 Nodes (30): allSeverities(), baseOptions(), defaultDBRepos(), defaultJavaDBRepos(), fetchAllResources(), Clientset, Context, Options (+22 more)
 
 ### Community 135 - "Context"
-Cohesion: 0.13
-Nodes (24): Context, RunSelfUpdate(), downloadAttempt(), DownloadFile(), FetchExpectedSha256(), Context, Reader, Time (+16 more)
+Cohesion: 0.17
+Nodes (20): downloadAttempt(), DownloadFile(), FetchExpectedSha256(), Context, Reader, Time, parseContentRangeTotal(), T (+12 more)
 
 ### Community 137 - "Incremental --update Flow"
 Cohesion: 0.19
@@ -1261,8 +1257,8 @@ Cohesion: 0.18
 Nodes (17): declaresPort(), eventTime(), GraphIssue, IngressServiceBackend, IngressSpec, Pod, Service, graphBuilder (+9 more)
 
 ### Community 139 - "main.tsx"
-Cohesion: 0.15
-Nodes (25): CLUSTER_SCOPED, DeleteImpactSummary(), DeleteImpactTarget, State, rankOf(), ResourceNode, CONTROLLERS, groupImpacts() (+17 more)
+Cohesion: 0.11
+Nodes (26): CLUSTER_SCOPED, DeleteImpactSummary(), rankOf(), ResourceNode, CONTROLLERS, groupImpacts(), Impact, IMPACT_LEVELS (+18 more)
 
 ### Community 140 - "messages.go"
 Cohesion: 0.10
@@ -1281,8 +1277,8 @@ Cohesion: 0.67
 Nodes (3): MkDocs Documentation Site, SEO / LLM Discoverability Files, In-app Update Check
 
 ### Community 144 - "Community 144"
-Cohesion: 0.07
-Nodes (42): ConfirmCard(), ConfirmReq, PreviewItem, YamlDiff, ClusterBar(), ClusterModal(), ParsedConfig, parseKubeconfig() (+34 more)
+Cohesion: 0.05
+Nodes (57): ConfirmCard(), ConfirmReq, PreviewItem, YamlDiff, ClusterBar(), ClusterMark(), ClusterModal(), ParsedConfig (+49 more)
 
 ### Community 145 - "Community 145"
 Cohesion: 0.67
@@ -1293,36 +1289,36 @@ Cohesion: 0.22
 Nodes (25): boolp(), finishJobs(), Clientset, FakeDynamicClient, T, Unstructured, int32p(), newCutoverFixture() (+17 more)
 
 ### Community 149 - "restartPatch"
-Cohesion: 0.11
-Nodes (30): Context, ResourceInterface, Unstructured, PreviewApply(), PreviewDelete(), previewPatch(), PreviewRestart(), PreviewScale() (+22 more)
+Cohesion: 0.15
+Nodes (23): Context, ResourceInterface, Unstructured, PreviewApply(), PreviewDelete(), previewPatch(), PreviewRestart(), PreviewScale() (+15 more)
 
 ### Community 150 - "runChecks"
-Cohesion: 0.11
-Nodes (41): clusterScanDeps, scanProgress, scanRecorder, Mutex, lockTrivyCache(), trivyCacheMutex(), trivyCacheSubdir(), TrivyScanImage() (+33 more)
+Cohesion: 0.10
+Nodes (42): clusterScanDeps, misconfigOutcome, scanProgress, scanRecorder, Mutex, lockTrivyCache(), trivyCacheMutex(), trivyCacheSubdir() (+34 more)
 
 ### Community 151 - "LogViewerPanel.tsx"
-Cohesion: 0.04
-Nodes (57): addressesOf(), createFrom(), defaultFilters, EndpointListComponent(), EndpointRow, portsOf(), createFrom(), defaultFilters (+49 more)
+Cohesion: 0.07
+Nodes (38): buildGraph(), flowNode(), kindOfNode(), NODE_TYPES, PolicyViewerPanel(), PolicyViewerPanelParams, PanelLoading(), Spinner() (+30 more)
 
 ### Community 153 - "runChecks"
 Cohesion: 0.06
 Nodes (34): $type, $value, $type, $value, $type, $value, $type, $value (+26 more)
 
 ### Community 161 - "Community 161"
-Cohesion: 0.12
-Nodes (17): ConfigMapEditorPanelParams, SecretEditorPanelParams, consumerResource(), Consumers, ConsumersSection(), RESTARTABLE, DataEditor(), isInMonaco() (+9 more)
+Cohesion: 0.09
+Nodes (22): GraphHost, GraphWarning, checkableKinds(), fetchGraphInputs(), Context, DaemonSet, Deployment, Ingress (+14 more)
 
 ### Community 162 - "Community 162"
 Cohesion: 0.09
 Nodes (17): dep, getGraph, graph, pod, pv, pvc, rs, svc (+9 more)
 
 ### Community 163 - "Community 163"
-Cohesion: 0.16
-Nodes (15): event, eventList, Handler, objectMeta, objectRef, status, userInfo, Request (+7 more)
+Cohesion: 0.13
+Nodes (19): event, eventList, Handler, objectMeta, objectRef, status, userInfo, Request (+11 more)
 
 ### Community 164 - "@fontsource/jetbrains-mono"
-Cohesion: 0.16
-Nodes (8): _filter_anti_patterns_for_mode(), Drop "avoid dark mode" advice once dark mode is the resolved answer., Execute searches across multiple domains., Extract results list from search result dict., Generate complete design system recommendation.          variance/motion/density, Bucket a 1-10 dial value into its tier config. Returns None if value is None., _resolve_dial(), TestAntiPatternGating
+Cohesion: 0.09
+Nodes (15): _filter_anti_patterns_for_mode(), _query_wants_dark(), True when a styles.csv row describes itself as dark-first., True when the query explicitly asks for a dark theme., Resolve the mode the rest of the output has to agree with., Drop "avoid dark mode" advice once dark mode is the resolved answer., Execute searches across multiple domains., Extract results list from search result dict. (+7 more)
 
 ### Community 165 - "AppInfo"
 Cohesion: 0.22
@@ -1345,12 +1341,12 @@ Cohesion: 0.20
 Nodes (10): Data you can delete, Diagnostics are manual and redacted, Local network surfaces, Privacy, Questions, Scanning private images, This website is not the app, What never leaves your machine (+2 more)
 
 ### Community 175 - "sweep"
-Cohesion: 0.28
-Nodes (21): fakeHints, harness, deploy(), Change, Context, T, Time, Unstructured (+13 more)
+Cohesion: 0.19
+Nodes (13): CreateTerminalSession(), Mutex, Timer, newTerminalHistory(), releaseTerminalSession(), sessionKubeconfigPath(), SetTerminalSessionKubeconfig(), terminalKubeconfigDir() (+5 more)
 
 ### Community 176 - "Zustand Per-tab Stores"
-Cohesion: 0.12
-Nodes (17): ImpactLevel, simulateImpact(), cm, dep, e(), graph(), ing, levels() (+9 more)
+Cohesion: 0.13
+Nodes (16): simulateImpact(), cm, dep, e(), graph(), ing, levels(), optCm (+8 more)
 
 ### Community 177 - "build_merge Replace-on-Re-extract"
 Cohesion: 0.25
@@ -1381,8 +1377,8 @@ Cohesion: 0.12
 Nodes (15): Install Cluster History, Installing, Managed clusters (EKS, GKE, AKS), The access Kube Inspector needs, Turning it off and removing it, Upgrading, What it records, Wiring the audit webhook (+7 more)
 
 ### Community 184 - "AppInfo"
-Cohesion: 0.16
-Nodes (22): managedEntry, Result, Build(), Change, marshal(), Compute(), ContentHash(), copyValue() (+14 more)
+Cohesion: 0.07
+Nodes (61): AdmissionReview, Correlator, fakeHints, harness, HintSource, item, managedEntry, Result (+53 more)
 
 ### Community 185 - "Community 185"
 Cohesion: 0.40
@@ -1393,28 +1389,28 @@ Cohesion: 0.06
 Nodes (32): 1. Mobile-First Design, 2. Consistent Breakpoint Usage, 3. Test at Breakpoint Boundaries, 4. Use Container for Content Width, 5. Progressive Enhancement, 6. Avoid Too Many Breakpoints, Best Practices, Breakpoint System (+24 more)
 
 ### Community 189 - "job.go"
-Cohesion: 0.13
-Nodes (26): Config, Enrich, LeaderElection, Recorder, Retention, Sources, TLS, Context (+18 more)
+Cohesion: 0.14
+Nodes (24): Config, Duration, Enrich, LeaderElection, Recorder, Retention, Sources, TLS (+16 more)
 
 ### Community 190 - "main.tsx"
-Cohesion: 0.17
-Nodes (29): AddTrivyException(), GetTrivyScanView(), ListTrivyExceptions(), ListTrivyScans(), LoadTrivyScan(), metaFiles(), pruneTrivyHistory(), readExceptions() (+21 more)
+Cohesion: 0.16
+Nodes (30): AddTrivyException(), GetTrivyScanView(), ListTrivyExceptions(), ListTrivyScans(), LoadTrivyScan(), metaFiles(), pruneTrivyHistory(), readExceptions() (+22 more)
 
 ### Community 192 - "endpoint.go"
-Cohesion: 0.21
-Nodes (15): withBoundary(), components, DockviewContainer(), rawComponents, takeAfterCrashAction(), dragHover(), dragLeave(), dropPanel() (+7 more)
+Cohesion: 0.25
+Nodes (12): components, DockviewContainer(), rawComponents, takeAfterCrashAction(), dragHover(), dragLeave(), dropPanel(), fire() (+4 more)
 
 ### Community 213 - "podExec.go"
-Cohesion: 0.19
+Cohesion: 0.16
 Nodes (28): decodeObject(), discoverToolbox(), DryRunToolboxRollback(), getToolboxChange(), GetToolboxChangeDetail(), GetToolboxHealth(), GetToolboxLiveObject(), GetToolboxStats() (+20 more)
 
 ### Community 214 - "limitRange.go"
-Cohesion: 0.18
-Nodes (36): BuildFixPlan(), compareSegment(), compareVersions(), isDigits(), lessVersion(), sortedSet(), splitFixedVersions(), trimZeros() (+28 more)
+Cohesion: 0.17
+Nodes (37): BuildFixPlan(), compareSegment(), compareVersions(), isDigits(), lessVersion(), sortedSet(), splitFixedVersions(), trimZeros() (+29 more)
 
 ### Community 215 - "ingressClass.go"
-Cohesion: 0.19
-Nodes (18): updateState, CheckClusterConnection(), clusterFile(), DeleteCluster(), GetClusterContent(), init(), kubeInsDir(), SaveCluster() (+10 more)
+Cohesion: 0.18
+Nodes (19): updateState, CheckClusterConnection(), clusterFile(), DeleteCluster(), GetClusterContent(), init(), kubeInsDir(), SaveCluster() (+11 more)
 
 ### Community 216 - "primereact"
 Cohesion: 0.20
@@ -1425,8 +1421,8 @@ Cohesion: 0.12
 Nodes (14): dblclick_row(), drag_tab_to_right(), network_policies(), _open_cluster_scan(), Open the Vulnerability Scan screen on a finished cluster scan.      The cluster, Double-click the first table row (or the first whose text contains `text`)., Type into an xterm. The text goes in as one IME commit: per-key events     are m, Drag a tab onto the right edge of the content area: dockview splits the group. (+6 more)
 
 ### Community 218 - "@fontsource/geist"
-Cohesion: 0.12
-Nodes (23): CliModeOverlay(), NodeShellPanelParams, PodExecPanelParams, ExecTerminal(), ExecTerminalProps, loadShells(), readStoredShell(), storeShell() (+15 more)
+Cohesion: 0.13
+Nodes (18): NodeShellPanelParams, PodExecPanelParams, ExecTerminal(), ExecTerminalProps, loadShells(), readStoredShell(), storeShell(), TerminalPanel() (+10 more)
 
 ### Community 219 - "replicaSet.go"
 Cohesion: 0.29
@@ -1441,24 +1437,24 @@ Cohesion: 0.40
 Nodes (3): GetAppInfo(), AppInfo, DependencyInfo
 
 ### Community 223 - "html-to-image"
-Cohesion: 0.12
-Nodes (24): $type, $value, $type, $value, $type, $value, 50, 500 (+16 more)
+Cohesion: 0.15
+Nodes (21): $type, $value, $type, $value, 500, 600, blue, green (+13 more)
 
 ### Community 225 - "react-router-dom"
 Cohesion: 0.11
 Nodes (19): CustomTypeOptions, i18next, changeLocale(), initI18n(), loadCatalog(), loaders, Namespace, NAMESPACES (+11 more)
 
 ### Community 226 - "monaco-yaml"
-Cohesion: 0.24
-Nodes (9): GetDeployments(), DeleteDeployment(), deploymentToInfo(), GetDeployments(), GetDeploymentYaml(), Clientset, Deployment, UpdateDeploymentYaml() (+1 more)
+Cohesion: 0.27
+Nodes (8): DeleteDeployment(), deploymentToInfo(), GetDeployments(), GetDeploymentYaml(), Clientset, Deployment, UpdateDeploymentYaml(), DeploymentInfo
 
 ### Community 227 - "ClusterConfigPath"
-Cohesion: 0.09
-Nodes (35): DiagnosticsPanel(), ExportTab(), humanBytes(), BACKEND_LEVELS, LEVELS, LogsTab(), ROLES, OverviewTab() (+27 more)
+Cohesion: 0.12
+Nodes (21): DiagnosticsPanel(), ExportTab(), humanBytes(), BACKEND_LEVELS, LEVELS, LogsTab(), ROLES, OverviewTab() (+13 more)
 
 ### Community 228 - "main.tsx"
-Cohesion: 0.17
-Nodes (9): shellChannel, shellReply, shellRequest, Conn, Server, Mutex, Request, ResponseWriter (+1 more)
+Cohesion: 0.11
+Nodes (11): SaveFileOptions, shellChannel, shellReply, shellRequest, Conn, Server, Mutex, Request (+3 more)
 
 ### Community 229 - "persistentVolumeClaim.go"
 Cohesion: 0.29
@@ -1493,24 +1489,24 @@ Cohesion: 0.16
 Nodes (18): assert_no_crash(), log(), main(), make_driver(), nav(), Exception, Set a controlled input/textarea the way typing would, in one go.     React track, Click a sidebar item, expanding collapsed groups until it is rendered. (+10 more)
 
 ### Community 239 - "primereact"
-Cohesion: 0.29
-Nodes (9): Correlator, HintSource, item, Change, Context, Mutex, Time, New() (+1 more)
+Cohesion: 0.27
+Nodes (10): modelFacts, contextLength(), estimateTokens(), facts(), FitHistory(), Context, numCtxFor(), TruncateResult() (+2 more)
 
 ### Community 240 - "namespace.go"
 Cohesion: 0.04
-Nodes (87): react, GroupFrame(), DeleteTarget, SCOPE_OPTIONS, buildGraph(), flowNode(), kindOfNode(), NODE_TYPES (+79 more)
+Nodes (75): react, GroupFrame(), CrdTree(), CrdTreeProps, groupLabel(), InstanceRow, InstanceTable(), InstanceTableProps (+67 more)
 
 ### Community 241 - "main.tsx"
 Cohesion: 0.06
 Nodes (30): Accessibility, Base System, Best Practices, Clean & Modern, Common Font Pairings, Contrast Requirements, CSS Implementation, Editorial (+22 more)
 
 ### Community 242 - "networkPolicy.go"
-Cohesion: 0.09
-Nodes (11): DesignSystemGenerator, Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., TestReasoningMatch, read_rows(), split_values(), style_identities(), TestGeneratedCatalogContract (+3 more)
+Cohesion: 0.06
+Nodes (21): DesignSystemGenerator, Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Find matching reasoning rule for a category., Apply reasoning rules to search results., Select best matching result based on priority keywords., apply_decision_rules(), _object_without_duplicates() (+13 more)
 
 ### Community 243 - "parse_decision_rules"
-Cohesion: 0.13
-Nodes (28): aiChange, aiDeployment, aiEvent, aiPod, aiUsage, chatMsg, chatToolMsg, toolboxReadiness (+20 more)
+Cohesion: 0.08
+Nodes (41): aiChange, aiDeployment, aiEvent, aiPod, aiUsage, chatMsg, chatToolMsg, toolboxReadiness (+33 more)
 
 ### Community 244 - "Tool"
 Cohesion: 0.29
@@ -1541,28 +1537,28 @@ Cohesion: 0.07
 Nodes (15): Test adding colors multiple times., Test adding custom breakpoints., Test TailwindConfigGenerator class., Test generating TypeScript configuration., Test generating JavaScript configuration., Test generating config with custom colors., Test generating config with plugins., Test validating valid configuration. (+7 more)
 
 ### Community 251 - "xtermTheme.ts"
-Cohesion: 0.13
-Nodes (27): ConfirmFunc, normalizedCall, ReplayedCall, streamGuard, textCall, Tool, ToolEvent, argsToAPI() (+19 more)
+Cohesion: 0.18
+Nodes (17): ConfirmFunc, normalizedCall, ReplayedCall, streamGuard, textCall, ToolEvent, argsToAPI(), Builder (+9 more)
 
 ### Community 252 - "MetricsSnapshot"
 Cohesion: 0.22
 Nodes (8): clip(), esc(), graphToSvg(), SvgBox, SvgEdge, SvgFrame, SvgPalette, palette
 
 ### Community 253 - "terminalHandoff.ts"
-Cohesion: 0.16
-Nodes (9): Find matching reasoning rule for a category., Apply reasoning rules to search results., Select best matching result based on priority keywords., apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), Return deterministic mutations and an audit trail; never execute data., Parse the canonical condition -> action-array representation. (+1 more)
+Cohesion: 0.31
+Nodes (8): Tool, ToolSpec(), buildAPITools(), ReadOnly(), toAPITool(), historyMessages(), RunAiChat(), Tools
 
 ### Community 254 - "generate_html"
-Cohesion: 0.23
-Nodes (13): MetadataFields(), MetaRows(), MetaRow, diffEntries(), fileKey(), nextEntryId(), rebaseDraft(), firstInListOrder() (+5 more)
+Cohesion: 0.29
+Nodes (5): Context, RunSelfUpdate(), resolveAsset(), UpdateInfo, UpdateProgress
 
 ### Community 255 - "@xterm/addon-search"
-Cohesion: 0.26
-Nodes (13): FS, T, TestCheckForUpdateAheadOfChannel(), TestCheckForUpdateEmptyChannelManifest(), TestCheckForUpdateOffline(), TestCheckForUpdateResolvesAsset(), TestCheckForUpdateWithoutAssets(), CheckForUpdate() (+5 more)
+Cohesion: 0.35
+Nodes (10): FS, T, TestCheckForUpdateAheadOfChannel(), TestCheckForUpdateEmptyChannelManifest(), TestCheckForUpdateOffline(), TestCheckForUpdateResolvesAsset(), TestCheckForUpdateWithoutAssets(), CheckForUpdate() (+2 more)
 
 ### Community 257 - ".handleRPC"
-Cohesion: 0.09
-Nodes (17): rpcResponse, SaveFileOptions, wsClient, buildResponse(), App, Conn, Context, Server (+9 more)
+Cohesion: 0.13
+Nodes (15): rpcResponse, wsClient, buildResponse(), App, Conn, Context, Server, Request (+7 more)
 
 ### Community 258 - "TestNewQuotaEntryRemaining"
 Cohesion: 0.07
@@ -1581,36 +1577,36 @@ Cohesion: 0.07
 Nodes (37): detect_domain(), get_cip_brief(), _load_csv(), Load CSV and return list of dicts, Core search function using BM25, Auto-detect the most relevant domain from query, Main search function with auto-domain detection, Search across all domains and combine results (+29 more)
 
 ### Community 262 - "headerCell"
-Cohesion: 0.21
-Nodes (7): _query_wants_dark(), True when a styles.csv row describes itself as dark-first., True when the query explicitly asks for a dark theme., Resolve the mode the rest of the output has to agree with., _resolve_color_mode(), _style_is_dark_primary(), TestModeResolution
+Cohesion: 0.54
+Nodes (7): T, seedLogDir(), TestExportDiagnosticsZipIsRedacted(), TestExportDiagnosticsZipKeepsTheEvidence(), TestRenderDiagnosticsTextHasNoClusterNames(), TestRunHealthChecksBoundedAndStable(), TestRunHealthChecksSurvivesAPanickingCheck()
 
 ### Community 263 - "LogContainerInfo"
 Cohesion: 0.14
 Nodes (24): get_context(), is_allowed_exception(), is_allowed_rgba(), is_inside_block(), load_css_variables(), main(), print_result(), print_summary() (+16 more)
 
 ### Community 264 - ".invoke"
-Cohesion: 0.13
-Nodes (30): KeyRows(), rowProblem(), base64ToBytes(), buildDockerConfig(), byteSize(), bytesToBase64(), Change, DataKind (+22 more)
+Cohesion: 0.05
+Nodes (104): flattenTokens(), fs, generateCSS(), generateTailwind(), main(), parseArgs(), path, resolveReference() (+96 more)
 
 ### Community 265 - "4"
-Cohesion: 0.17
-Nodes (22): boolStr(), buildRegistry(), clusterScopedDelete(), clusterScopedUpdate(), clusterScopedYAML(), dash(), App, i32() (+14 more)
+Cohesion: 0.16
+Nodes (23): boolStr(), buildRegistry(), clusterScopedDelete(), clusterScopedUpdate(), clusterScopedYAML(), dash(), App, humanSince() (+15 more)
 
 ### Community 266 - "GetPods"
 Cohesion: 0.10
 Nodes (9): _exact_stack_identifier(), Resolve a deprecated in-domain alias, or expose a cross-domain redirect., Main search function with auto-domain detection, Resolve a standalone API identifier even when its BM25 IDF is low., search(), _style_search_destination(), TestSearchDomains, read_rows() (+1 more)
 
 ### Community 267 - "shellChannel"
-Cohesion: 0.29
-Nodes (10): csvCell(), ExportToolboxHistory(), Context, RawMessage, joinCells(), toolboxCSV(), attemptParams(), changeParams() (+2 more)
+Cohesion: 0.14
+Nodes (20): BuildToolboxExport(), GetToolboxAttempts(), GetToolboxChanges(), csvCell(), ExportToolboxHistory(), Context, RawMessage, joinCells() (+12 more)
 
 ### Community 268 - "ingress.go"
 Cohesion: 0.07
 Nodes (28): Accessibility, Animation Triggers, Availability, Choosing Animation Style, Common Patterns, Composing Shared Elements with List Identity, Core Concepts, Critical Placement Rule (+20 more)
 
 ### Community 269 - "cronJob.go"
-Cohesion: 0.12
-Nodes (23): $type, $value, lg, $type, $value, $type, $value, $type (+15 more)
+Cohesion: 0.11
+Nodes (27): $type, $value, lg, sm, $type, $value, $type, $value (+19 more)
 
 ### Community 270 - "replicaSet.go"
 Cohesion: 0.08
@@ -1625,8 +1621,8 @@ Cohesion: 0.27
 Nodes (8): capEvents(), defaultEventFilters(), emptyTab(), EventsStore, EventsTabState, quotaSafeStorage, ev(), series()
 
 ### Community 274 - "shells_other.go"
-Cohesion: 0.22
-Nodes (12): ClickHouse, accountLoginShell(), createDatabase(), Conn, Context, Options, Store, Time (+4 more)
+Cohesion: 0.20
+Nodes (13): ClickHouse, addZipLogFile(), accountLoginShell(), createDatabase(), Conn, Context, Options, Store (+5 more)
 
 ### Community 275 - "Color Palette Management"
 Cohesion: 0.08
@@ -1657,8 +1653,8 @@ Cohesion: 0.08
 Nodes (23): Art Direction Styles (Reuse from Banner), Color & Contrast, Design Best Practices, HTML Design Rules, HTML Template Structure, Option A: Chrome Headless CLI (Recommended — zero dependencies), Option B: chrome-devtools skill, Option C: Playwright script (+15 more)
 
 ### Community 282 - "_select_palette_for_mode"
-Cohesion: 0.10
-Nodes (14): _contrast_ratio(), _derive_dark_palette(), _palette_is_dark(), WCAG relative luminance of a #RRGGBB string, or None if unparseable., True when a colors.csv row's Background is a dark surface., WCAG contrast ratio for two hex colors, or None if either is invalid., Keep product brand tokens while deriving accessible dark surfaces., Pick the highest-ranked palette matching the resolved mode.      Only the dark c (+6 more)
+Cohesion: 0.13
+Nodes (12): _contrast_ratio(), _derive_dark_palette(), _palette_is_dark(), WCAG relative luminance of a #RRGGBB string, or None if unparseable., True when a colors.csv row's Background is a dark surface., WCAG contrast ratio for two hex colors, or None if either is invalid., Keep product brand tokens while deriving accessible dark surfaces., Pick the highest-ranked palette matching the resolved mode.      Only the dark c (+4 more)
 
 ### Community 283 - "React View Transitions"
 Cohesion: 0.08
@@ -1673,7 +1669,7 @@ Cohesion: 0.09
 Nodes (22): @apply Directive, Best Practices, Color Customization, Complete Tailwind Config, Configuration Examples, Content Configuration, Custom Color Palette, Custom Font Sizes (+14 more)
 
 ### Community 286 - "BM25"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (11): BM25, BM25 ranking algorithm for text search, Lowercase, split, remove punctuation, filter short words, Build BM25 index from documents, Score all documents against query, BM25, BM25 ranking algorithm for text search, TestBm25CoreBehavior (+3 more)
 
 ### Community 287 - "useTerminalActions.tsx"
@@ -1717,8 +1713,8 @@ Cohesion: 0.11
 Nodes (18): 1. Wordmark (Logotype), 2. Lettermark (Monogram), 3. Pictorial Mark (Brand Mark), 4. Abstract Mark, 5. Mascot, 6. Emblem, 7. Combination Mark, Aesthetic Styles (+10 more)
 
 ### Community 297 - "gray"
-Cohesion: 0.09
-Nodes (23): $type, $value, $type, $value, $type, $value, $type, $value (+15 more)
+Cohesion: 0.11
+Nodes (19): $type, $value, $type, $value, $type, $value, $type, $value (+11 more)
 
 ### Community 298 - "color"
 Cohesion: 0.11
@@ -1845,8 +1841,8 @@ Cohesion: 0.13
 Nodes (14): 1. Eliminating Waterfalls (CRITICAL), 2. Bundle Size Optimization (CRITICAL), 3. Server-Side Performance (HIGH), 4. Client-Side Data Fetching (MEDIUM-HIGH), 5. Re-render Optimization (MEDIUM), 6. Rendering Performance (MEDIUM), 7. JavaScript Performance (LOW-MEDIUM), 8. Advanced Patterns (LOW) (+6 more)
 
 ### Community 330 - "crdServices.go"
-Cohesion: 0.18
-Nodes (13): GetCustomResources(), countInstances(), crdToInfo(), GetCRDInstanceCounts(), GetCRDs(), GetCustomResources(), Interface, RESTMapper (+5 more)
+Cohesion: 0.14
+Nodes (16): GetCRDInstanceCounts(), GetCRDs(), GetCustomResources(), countInstances(), crdToInfo(), DeleteObject(), GetCRDInstanceCounts(), GetCRDs() (+8 more)
 
 ### Community 331 - "Patterns and Guidelines"
 Cohesion: 0.14
@@ -1889,8 +1885,8 @@ Cohesion: 0.14
 Nodes (13): Card Styles, Component Variants, CSS Structures, Feature Grid (3 columns), Layout Decision Flow, Layout Patterns, Layout Selection by Use Case, Metric Styles (+5 more)
 
 ### Community 341 - "newCancelRegistry"
-Cohesion: 0.19
-Nodes (22): reportCountRow, reportData, BuildImageReportScan(), ExportTrivyReport(), Time, RenderTrivyImageReport(), RenderTrivyReport(), T (+14 more)
+Cohesion: 0.20
+Nodes (22): reportCountRow, reportData, BuildImageReportScan(), Time, RenderTrivyImageReport(), RenderTrivyReport(), T, renderFixture() (+14 more)
 
 ### Community 342 - "Tailwind Integration"
 Cohesion: 0.14
@@ -1993,16 +1989,16 @@ Cohesion: 0.18
 Nodes (10): Bold Dynamic, CIP Design Style Guide, Classic Traditional, Color Psychology, Corporate Minimal, Fresh Modern, Luxury Premium, Modern Tech (+2 more)
 
 ### Community 367 - "primitive"
-Cohesion: 0.20
-Nodes (10): fast, normal, slow, $type, $value, $type, $value, duration (+2 more)
+Cohesion: 0.18
+Nodes (11): fast, normal, slow, $type, $value, $type, $value, primitive (+3 more)
 
 ### Community 368 - "test_tailwind_config_gen.py"
 Cohesion: 0.20
 Nodes (7): Tests for tailwind_config_gen.py, Reduce a generated TS/JS config to a bare assignable object so it can be     han, Regression guard for the missing-comma bug between the ``theme`` block and     `, The property preceding ``plugins`` must end with a comma (pure-Python         ch, The emitted config parses as valid JS via ``node --check``., _strip_to_object(), TestGeneratedConfigIsValidJs
 
 ### Community 369 - "open_resource_graph"
-Cohesion: 0.24
-Nodes (7): collapsedSet(), GraphFrame, app(), edge(), inside(), node(), opts
+Cohesion: 0.33
+Nodes (3): StartLogStream(), LogContainerInfo, LogStreamOptions
 
 ### Community 370 - "Quick Reference"
 Cohesion: 0.18
@@ -2045,8 +2041,8 @@ Cohesion: 0.29
 Nodes (9): enhance_prompt(), generate_batch(), generate_logo(), load_env(), main(), Enhance the logo prompt with style and industry modifiers, Generate a logo using Gemini models with image generation      Args:         asp, Generate multiple logo variants with different styles (+1 more)
 
 ### Community 380 - "generate-tokens.cjs"
-Cohesion: 0.36
-Nodes (9): flattenTokens(), fs, generateCSS(), generateTailwind(), main(), parseArgs(), path, resolveReference() (+1 more)
+Cohesion: 0.60
+Nodes (5): $type, $value, 700, 700, 700
 
 ### Community 381 - "button"
 Cohesion: 0.20
@@ -2077,8 +2073,8 @@ Cohesion: 0.38
 Nodes (4): expandHome(), App, headerCell(), TableCell
 
 ### Community 388 - "fakeStore"
-Cohesion: 0.28
-Nodes (6): fakeStore, Change, Context, Mutex, Time, UUID
+Cohesion: 0.25
+Nodes (8): fakeStore, AttemptFilter, ChangeFilter, Change, Context, Mutex, Time, UUID
 
 ### Community 390 - "sync-brand-to-tokens.cjs"
 Cohesion: 0.33
@@ -2093,8 +2089,8 @@ Cohesion: 0.25
 Nodes (8): Afterwards, Cluster Migration, Security, The final switch, The steps, What moves, and what does not, What you need, When something already exists on the target
 
 ### Community 394 - "applyOne"
-Cohesion: 0.24
-Nodes (12): ApplyOptions, applyError(), applyOne(), applyOptions(), applyTarget(), ApplyYaml(), Context, Interface (+4 more)
+Cohesion: 0.36
+Nodes (9): applyError(), applyOne(), applyTarget(), ApplyYaml(), Context, Interface, ResourceInterface, RESTMapper (+1 more)
 
 ### Community 395 - "Implementation Workflow"
 Cohesion: 0.25
@@ -2184,10 +2180,6 @@ Nodes (5): Creating a New Rule, Getting Started, React Best Practices, Rule File
 Cohesion: 0.33
 Nodes (5): Installation, React View Transitions Skill, Resources, Skill Structure, What This Skill Covers
 
-### Community 417 - "ingressClass.go"
-Cohesion: 0.53
-Nodes (5): fetchRegistryToken(), Header, ModelTags(), regGet(), ListAiModelTags()
-
 ### Community 418 - ".handleRPC"
 Cohesion: 0.50
 Nodes (3): Server, Request, ResponseWriter
@@ -2269,8 +2261,8 @@ Cohesion: 0.29
 Nodes (7): DOMPurify (npm, vendored by Monaco), `github.com/ollama/ollama` (Go), Known advisories in dependencies, Reporting a vulnerability, Security Policy, Supported versions, What the application sends
 
 ### Community 440 - "padding-y"
-Cohesion: 0.18
-Nodes (14): DotEnvDialog(), KEY, parseDotEnv(), unescape(), BasicAuthFields(), PemField(), SshAuthFields(), TlsFields() (+6 more)
+Cohesion: 0.50
+Nodes (4): Clientset, Time, restartPatch(), RestartWorkload()
 
 ### Community 441 - "Tips for Better Results"
 Cohesion: 0.50
@@ -2325,16 +2317,20 @@ Cohesion: 0.40
 Nodes (4): format_output(), generate_design_brief(), Format results for Claude consumption (token-optimized), Generate a comprehensive logo design brief based on query
 
 ### Community 637 - ".GetSecurityGraph"
-Cohesion: 0.53
-Nodes (6): $type, $value, 600, 600, 600, 600
+Cohesion: 0.67
+Nodes (4): $type, $value, 50, 50
 
 ### Community 638 - ".TransferTab"
-Cohesion: 0.40
-Nodes (10): Reader, T, pump(), TestPumpLogStreamCutsOnLineBoundary(), TestPumpLogStreamFlushesPartialLineAtEOF(), TestPumpLogStreamNeverSplitsARune(), TestPumpLogStreamReportsReadError(), TestPumpLogStreamStopsSilentlyWhenCancelled() (+2 more)
+Cohesion: 0.35
+Nodes (11): Reader, T, pump(), TestPumpLogStreamCutsOnLineBoundary(), TestPumpLogStreamFlushesPartialLineAtEOF(), TestPumpLogStreamNeverSplitsARune(), TestPumpLogStreamReportsReadError(), TestPumpLogStreamStopsSilentlyWhenCancelled() (+3 more)
+
+### Community 639 - "radius"
+Cohesion: 0.15
+Nodes (11): CliModeOverlay(), execCopy(), readClipboard(), writeClipboard(), prefersReducedMotion(), w, displayColor(), useXtermTheme() (+3 more)
 
 ### Community 640 - ".GetGraphUsage"
-Cohesion: 0.31
-Nodes (5): GetMetricsSnapshot(), matchUsage(), ContainerUsage, MetricsSnapshot, ResourceUsage
+Cohesion: 0.36
+Nodes (5): GetPodContainerUsage(), matchUsage(), ContainerUsage, MetricsSnapshot, ResourceUsage
 
 ### Community 641 - "sm"
 Cohesion: 0.43
@@ -2365,12 +2361,8 @@ Cohesion: 0.31
 Nodes (7): TailLogs(), toLogEntry(), CurrentFile(), levelRank(), Tail(), Record, LogEntry
 
 ### Community 653 - "destructive-foreground"
-Cohesion: 0.47
-Nodes (9): AdmissionReview, Handler, T, newHandler(), review(), TestAlwaysAllowsAndRecordsUpdate(), TestRejectsGarbage(), TestSkipsDryRunExcludedAndConnect() (+1 more)
-
-### Community 654 - "$type"
-Cohesion: 0.60
-Nodes (5): sm, sm, sm, $type, $value
+Cohesion: 0.67
+Nodes (4): $type, $value, 800, 800
 
 ### Community 656 - "secondary-foreground"
 Cohesion: 0.67
@@ -2385,8 +2377,8 @@ Cohesion: 0.48
 Nodes (6): T, Unstructured, secretObj(), TestPreviewDeleteMissingObjectFails(), TestPreviewDeleteShowsLiveObject(), TestPreviewYamlRedactsSecretsAndCleans()
 
 ### Community 666 - "ModelTags"
-Cohesion: 0.11
-Nodes (21): ToolboxActor, ToolboxAttempt, ToolboxAttemptPage, ToolboxBucket, ToolboxChange, ToolboxChangeDetail, ToolboxChangePage, ToolboxCount (+13 more)
+Cohesion: 0.15
+Nodes (18): GetToolboxGaps(), GetToolboxStats(), isToolboxNotFound(), ListToolboxGaps(), ToolboxActor, ToolboxBucket, ToolboxCount, ToolboxCoverage (+10 more)
 
 ### Community 667 - "messages.go"
 Cohesion: 0.33
@@ -2395,10 +2387,6 @@ Nodes (5): InstanceInfo, SerializedPanel, InstanceListPayload, RegisterPayload, 
 ### Community 668 - "Transition Types"
 Cohesion: 0.50
 Nodes (4): `router.back()` and Browser Back Button, Shared Element Readiness, Transition Types, Types and Suspense
-
-### Community 672 - "Tool"
-Cohesion: 0.40
-Nodes (4): statusCode(), toolboxMessage(), Context, StreamToolboxChanges()
 
 ### Community 673 - ".gaps"
 Cohesion: 0.18
@@ -2427,10 +2415,6 @@ Nodes (3): lastNewline(), Recover(), Stack()
 ### Community 680 - "ring"
 Cohesion: 0.67
 Nodes (3): ring, $type, $value
-
-### Community 681 - "secondary-foreground"
-Cohesion: 0.33
-Nodes (7): CodeRenderer, InlineMarkdown(), InlineNode, isWebLink(), parseInline(), PATTERNS, renderInline()
 
 ### Community 682 - "ToolboxPanel.test.tsx"
 Cohesion: 0.33
@@ -2465,9 +2449,9 @@ Nodes (3): secondary-foreground, $type, $value
   frontend/src/assets/fonts/OFL.txt · relation: references
 
 ## Knowledge Gaps
-- **2446 isolated node(s):** `fs`, `path`, `fs`, `path`, `fs` (+2441 more)
+- **2448 isolated node(s):** `fs`, `path`, `fs`, `path`, `fs` (+2443 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **225 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **224 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -2478,11 +2462,11 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: semantically_similar_to) - confidence is low._
 - **What is the exact relationship between `theme-monolith.css Variable-Driven Theming` and `Nunito Font Family`?**
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
-- **Why does `With()` connect `CRD List & Shared List View` to `.handleRPC`, `App Bootstrap & IPC Hub`, `Context`, `SweepStaleUpdateTemps`, `Monitoring & Overview Dashboards`, `E2E Panel Tests`, `runChecks`, `Log Streaming Business Layer`, `muted`, `Community 38`, `Community 42`, `Community 185`, `Community 83`, `Community 85`, `ingressClass.go`, `Community 88`, `Community 89`, `ClusterCounts`, `Community 101`, `Community 110`, `Community 113`, `Community 114`, `Community 123`, `@xterm/addon-search`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
-- **Why does `App` connect `Wails Controller Bindings` to `.GetGraphUsage`, `Cluster & CRD Business Layer`, `Trivy Vulnerability Scanning`, `Monitoring & Overview Dashboards`, `Network Policy Stack`, `controllerRef`, `E2E Panel Tests`, `Pod & Metrics Services`, `runChecks`, `ModelTags`, `Log Services Layer`, `RoleBinding Stack`, `Role Stack`, `Community 40`, `Community 43`, `PortForwardInfo`, `Community 44`, `Community 45`, `@emotion/styled`, `Community 53`, `Community 54`, `Community 55`, `Community 56`, `Community 58`, `Community 61`, `main.tsx`, `Community 63`, `api_test.go`, `Community 65`, `Community 66`, `Community 73`, `crdServices.go`, `Community 77`, `Community 78`, `Community 79`, `Community 81`, `Community 85`, `newCancelRegistry`, `Community 87`, `Tool`, `Community 90`, `persistentVolume.go`, `monaco-yaml`, `ClusterCounts`, `@xterm/addon-fit`, `Community 105`, `xtermTheme.ts`, `Community 113`, `nodeShell.go`, `Community 123`?**
+- **Why does `With()` connect `CRD List & Shared List View` to `.handleRPC`, `App Bootstrap & IPC Hub`, `SweepStaleUpdateTemps`, `Monitoring & Overview Dashboards`, `shellChannel`, `E2E Panel Tests`, `runChecks`, `Log Streaming Business Layer`, `muted`, `Community 38`, `Community 42`, `Community 185`, `Community 83`, `Community 85`, `ingressClass.go`, `Community 88`, `Community 89`, `ClusterCounts`, `Community 101`, `Community 110`, `Community 113`, `Community 114`, `Community 123`, `generate_html`, `@xterm/addon-search`?**
   _High betweenness centrality (0.040) - this node is a cross-community bridge._
-- **Why does `Duration` connect `Community 75` to `Community 130`, `fakeStore`, `Resource List Components`, `E2E Panel Tests`, `TUI Application Shell`, `Node Services & Cordon/Drain`, `sweep`, `Community 60`, `job.go`, `main.tsx`, `Community 69`, `Community 72`, `Community 83`, `Community 88`, `main.tsx`, `Community 104`, `primereact`, `Tool`, `Community 118`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+- **Why does `App` connect `Wails Controller Bindings` to `.GetGraphUsage`, `Cluster & CRD Business Layer`, `Trivy Vulnerability Scanning`, `Monitoring & Overview Dashboards`, `shellChannel`, `Network Policy Stack`, `controllerRef`, `E2E Panel Tests`, `Pod & Metrics Services`, `ModelTags`, `RoleBinding Stack`, `Role Stack`, `ingressClass.go`, `Community 40`, `Community 43`, `PortForwardInfo`, `Community 44`, `Community 45`, `@emotion/styled`, `Community 54`, `Community 55`, `Community 56`, `Community 58`, `Community 61`, `main.tsx`, `Community 63`, `api_test.go`, `Community 65`, `Community 66`, `Community 73`, `crdServices.go`, `Community 77`, `Community 78`, `Community 79`, `Community 81`, `Community 85`, `newCancelRegistry`, `Community 87`, `Tool`, `Community 88`, `Community 90`, `persistentVolume.go`, `monaco-yaml`, `ClusterCounts`, `@xterm/addon-fit`, `Community 105`, `open_resource_graph`, `Community 113`, `nodeShell.go`, `Community 123`, `terminalHandoff.ts`, `generate_html`?**
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+- **Why does `Duration` connect `job.go` to `Community 130`, `main.tsx`, `fakeStore`, `Community 69`, `Community 104`, `Community 72`, `Community 75`, `Resource List Components`, `E2E Panel Tests`, `Community 83`, `Tool`, `Community 118`, `TUI Application Shell`, `AppInfo`, `Node Services & Cordon/Drain`, `Community 88`, `Community 60`, `main.tsx`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Are the 124 inferred relationships involving `NewK8sClientForCluster()` (e.g. with `GetClusterCounts()` and `DeleteConfigMap()`) actually correct?**
   _`NewK8sClientForCluster()` has 124 INFERRED edges - model-reasoned connections that need verification._
