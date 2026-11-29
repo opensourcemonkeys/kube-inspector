@@ -1058,7 +1058,92 @@
     "clusterMemory": "Память кластера",
     "cordoned": "Закрыт для планирования",
     "metricsUnavailable": "метрики недоступны",
-    "noNodes": "Nodes отсутствуют."
+    "noNodes": "Nodes отсутствуют.",
+    "verdict": {
+      "clear": "Всё в порядке",
+      "attention_one": "Требуют внимания проверок: {{count}}",
+      "attention_few": "Требуют внимания проверок: {{count}}",
+      "attention_many": "Требуют внимания проверок: {{count}}",
+      "attention_other": "Требуют внимания проверок: {{count}}",
+      "unknown_one": "Не удалось выполнить проверок: {{count}}",
+      "unknown_few": "Не удалось выполнить проверок: {{count}}",
+      "unknown_many": "Не удалось выполнить проверок: {{count}}",
+      "unknown_other": "Не удалось выполнить проверок: {{count}}"
+    },
+    "more": "+{{count}} ещё",
+    "openList": "Открыть список",
+    "lastChecked": "проверено {{age}} назад",
+    "refresh": "Проверить сейчас",
+    "state": {
+      "forbidden": "Нет прав",
+      "failed": "Проверка не удалась: {{error}}"
+    },
+    "check": {
+      "nodes": {
+        "label": "Nodes",
+        "summary": "{{healthy}}/{{total}} Ready"
+      },
+      "workloads": {
+        "label": "Нагрузки",
+        "summary": "Готово {{healthy}}/{{total}}"
+      },
+      "pods": {
+        "label": "Pods",
+        "summary": "Работают: {{healthy}}",
+        "problems": "С проблемами: {{problems}} · работают: {{healthy}}"
+      },
+      "jobs": {
+        "label": "Jobs",
+        "summary": "Сбоев нет",
+        "problems_one": "Сбоев: {{count}}",
+        "problems_few": "Сбоев: {{count}}",
+        "problems_many": "Сбоев: {{count}}",
+        "problems_other": "Сбоев: {{count}}"
+      },
+      "pvcs": {
+        "label": "Запросы томов",
+        "summary": "{{healthy}}/{{total}} Bound"
+      },
+      "events": {
+        "label": "Предупреждения",
+        "summary": "За последний час нет",
+        "problems_one": "Причин за последний час: {{count}}",
+        "problems_few": "Причин за последний час: {{count}}",
+        "problems_many": "Причин за последний час: {{count}}",
+        "problems_other": "Причин за последний час: {{count}}"
+      },
+      "tls": {
+        "label": "Сертификаты",
+        "none": "Нет TLS Secret",
+        "summary_one": "Сертификатов: {{count}}",
+        "summary_few": "Сертификатов: {{count}}",
+        "summary_many": "Сертификатов: {{count}}",
+        "summary_other": "Сертификатов: {{count}}",
+        "nearest": "{{summary}} · ближайший истекает через {{days}} дн."
+      },
+      "security": {
+        "label": "Сканирование безопасности",
+        "never": "Ещё не сканировалось",
+        "summary": "Критических: {{critical}} · высоких: {{high}} · {{age}} назад"
+      }
+    },
+    "problem": {
+      "workload": {
+        "unavailable": "{{kind}} · готово {{count}}/{{want}}",
+        "progressDeadline": "{{kind}} · rollout застрял, готово {{count}}/{{want}}"
+      },
+      "job": {
+        "failed": "{{kind}} · последний запуск завершился сбоем {{age}} назад"
+      },
+      "event": {
+        "warning": "{{kind}} · {{reason}} ×{{count}}"
+      },
+      "cert": {
+        "expired": "Истёк {{age}} назад",
+        "expiring": "Истекает через {{days}} дн.",
+        "unreadable": "Не удалось прочитать сертификат"
+      }
+    }
   },
   "portForwards": {
     "empty": "Активных пробросов портов нет.",

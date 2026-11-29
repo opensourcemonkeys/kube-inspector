@@ -1014,7 +1014,82 @@
     "clusterMemory": "Küme Belleği",
     "cordoned": "Cordon'lu",
     "metricsUnavailable": "metrik yok",
-    "noNodes": "Node yok."
+    "noNodes": "Node yok.",
+    "verdict": {
+      "clear": "Her şey yolunda",
+      "attention_one": "{{count}} kontrol dikkat istiyor",
+      "attention_other": "{{count}} kontrol dikkat istiyor",
+      "unknown_one": "{{count}} kontrol çalıştırılamadı",
+      "unknown_other": "{{count}} kontrol çalıştırılamadı"
+    },
+    "more": "+{{count}} daha",
+    "openList": "Listeyi aç",
+    "lastChecked": "{{age}} önce kontrol edildi",
+    "refresh": "Şimdi kontrol et",
+    "state": {
+      "forbidden": "Yetki yok",
+      "failed": "Kontrol başarısız: {{error}}"
+    },
+    "check": {
+      "nodes": {
+        "label": "Nodes",
+        "summary": "{{healthy}}/{{total}} Ready"
+      },
+      "workloads": {
+        "label": "İş yükleri",
+        "summary": "{{healthy}}/{{total}} hazır"
+      },
+      "pods": {
+        "label": "Pods",
+        "summary": "{{healthy}} çalışıyor",
+        "problems": "{{problems}} sorunlu · {{healthy}} çalışıyor"
+      },
+      "jobs": {
+        "label": "Jobs",
+        "summary": "Başarısız yok",
+        "problems_one": "{{count}} başarısız",
+        "problems_other": "{{count}} başarısız"
+      },
+      "pvcs": {
+        "label": "Volume talepleri",
+        "summary": "{{healthy}}/{{total}} Bound"
+      },
+      "events": {
+        "label": "Uyarılar",
+        "summary": "Son bir saatte yok",
+        "problems_one": "Son bir saatte {{count}} farklı uyarı",
+        "problems_other": "Son bir saatte {{count}} farklı uyarı"
+      },
+      "tls": {
+        "label": "Sertifikalar",
+        "none": "TLS Secret yok",
+        "summary_one": "{{count}} sertifika",
+        "summary_other": "{{count}} sertifika",
+        "nearest": "{{summary}} · en yakını {{days}} gün içinde doluyor"
+      },
+      "security": {
+        "label": "Güvenlik taraması",
+        "never": "Henüz taranmadı",
+        "summary": "{{critical}} kritik · {{high}} yüksek · {{age}} önce tarandı"
+      }
+    },
+    "problem": {
+      "workload": {
+        "unavailable": "{{kind}} · {{count}}/{{want}} hazır",
+        "progressDeadline": "{{kind}} · rollout takıldı, {{count}}/{{want}} hazır"
+      },
+      "job": {
+        "failed": "{{kind}} · son çalışma {{age}} önce başarısız oldu"
+      },
+      "event": {
+        "warning": "{{kind}} · {{reason}} ×{{count}}"
+      },
+      "cert": {
+        "expired": "Süresi {{age}} önce doldu",
+        "expiring": "Süresi {{days}} gün içinde doluyor",
+        "unreadable": "Sertifika okunamadı"
+      }
+    }
   },
   "portForwards": {
     "empty": "Etkin port yönlendirmesi yok.",

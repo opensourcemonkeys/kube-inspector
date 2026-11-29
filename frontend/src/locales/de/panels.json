@@ -1014,7 +1014,82 @@
     "clusterMemory": "Cluster-Speicher",
     "cordoned": "Cordoned",
     "metricsUnavailable": "Metriken nicht verfügbar",
-    "noNodes": "Keine Nodes."
+    "noNodes": "Keine Nodes.",
+    "verdict": {
+      "clear": "Alles in Ordnung",
+      "attention_one": "{{count}} Prüfung braucht Aufmerksamkeit",
+      "attention_other": "{{count}} Prüfungen brauchen Aufmerksamkeit",
+      "unknown_one": "{{count}} Prüfung konnte nicht laufen",
+      "unknown_other": "{{count}} Prüfungen konnten nicht laufen"
+    },
+    "more": "+{{count}} weitere",
+    "openList": "Liste öffnen",
+    "lastChecked": "vor {{age}} geprüft",
+    "refresh": "Jetzt prüfen",
+    "state": {
+      "forbidden": "Keine Berechtigung",
+      "failed": "Prüfung fehlgeschlagen: {{error}}"
+    },
+    "check": {
+      "nodes": {
+        "label": "Nodes",
+        "summary": "{{healthy}}/{{total}} Ready"
+      },
+      "workloads": {
+        "label": "Workloads",
+        "summary": "{{healthy}}/{{total}} bereit"
+      },
+      "pods": {
+        "label": "Pods",
+        "summary": "{{healthy}} laufen",
+        "problems": "{{problems}} mit Problemen · {{healthy}} laufen"
+      },
+      "jobs": {
+        "label": "Jobs",
+        "summary": "Keine Fehlschläge",
+        "problems_one": "{{count}} fehlgeschlagen",
+        "problems_other": "{{count}} fehlgeschlagen"
+      },
+      "pvcs": {
+        "label": "Volume-Ansprüche",
+        "summary": "{{healthy}}/{{total}} Bound"
+      },
+      "events": {
+        "label": "Warnungen",
+        "summary": "Keine in der letzten Stunde",
+        "problems_one": "{{count}} Grund in der letzten Stunde",
+        "problems_other": "{{count}} Gründe in der letzten Stunde"
+      },
+      "tls": {
+        "label": "Zertifikate",
+        "none": "Keine TLS-Secrets",
+        "summary_one": "{{count}} Zertifikat",
+        "summary_other": "{{count}} Zertifikate",
+        "nearest": "{{summary}} · das nächste läuft in {{days}} Tagen ab"
+      },
+      "security": {
+        "label": "Sicherheitsscan",
+        "never": "Noch nicht gescannt",
+        "summary": "{{critical}} kritisch · {{high}} hoch · vor {{age}} gescannt"
+      }
+    },
+    "problem": {
+      "workload": {
+        "unavailable": "{{kind}} · {{count}}/{{want}} bereit",
+        "progressDeadline": "{{kind}} · Rollout hängt, {{count}}/{{want}} bereit"
+      },
+      "job": {
+        "failed": "{{kind}} · letzter Lauf vor {{age}} fehlgeschlagen"
+      },
+      "event": {
+        "warning": "{{kind}} · {{reason}} ×{{count}}"
+      },
+      "cert": {
+        "expired": "Vor {{age}} abgelaufen",
+        "expiring": "Läuft in {{days}} Tagen ab",
+        "unreadable": "Zertifikat nicht lesbar"
+      }
+    }
   },
   "portForwards": {
     "empty": "Keine aktiven Port-Weiterleitungen.",

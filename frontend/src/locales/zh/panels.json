@@ -992,7 +992,77 @@
     "clusterMemory": "集群内存",
     "cordoned": "已设为不可调度",
     "metricsUnavailable": "指标不可用",
-    "noNodes": "没有 Node。"
+    "noNodes": "没有 Node。",
+    "verdict": {
+      "clear": "一切正常",
+      "attention_other": "{{count}} 项检查需要关注",
+      "unknown_other": "{{count}} 项检查无法运行"
+    },
+    "more": "另外 {{count}} 项",
+    "openList": "打开列表",
+    "lastChecked": "{{age}} 前检查",
+    "refresh": "立即检查",
+    "state": {
+      "forbidden": "无权限",
+      "failed": "检查失败：{{error}}"
+    },
+    "check": {
+      "nodes": {
+        "label": "Nodes",
+        "summary": "{{healthy}}/{{total}} Ready"
+      },
+      "workloads": {
+        "label": "工作负载",
+        "summary": "{{healthy}}/{{total}} 就绪"
+      },
+      "pods": {
+        "label": "Pods",
+        "summary": "{{healthy}} 个运行中",
+        "problems": "{{problems}} 个有问题 · {{healthy}} 个运行中"
+      },
+      "jobs": {
+        "label": "Jobs",
+        "summary": "无失败",
+        "problems_other": "{{count}} 个失败"
+      },
+      "pvcs": {
+        "label": "卷申领",
+        "summary": "{{healthy}}/{{total}} Bound"
+      },
+      "events": {
+        "label": "警告",
+        "summary": "最近一小时内无",
+        "problems_other": "最近一小时内 {{count}} 种原因"
+      },
+      "tls": {
+        "label": "证书",
+        "none": "没有 TLS Secret",
+        "summary_other": "{{count}} 个证书",
+        "nearest": "{{summary}} · 最近的将在 {{days}} 天后过期"
+      },
+      "security": {
+        "label": "安全扫描",
+        "never": "尚未扫描",
+        "summary": "{{critical}} 严重 · {{high}} 高危 · {{age}} 前扫描"
+      }
+    },
+    "problem": {
+      "workload": {
+        "unavailable": "{{kind}} · {{count}}/{{want}} 就绪",
+        "progressDeadline": "{{kind}} · 发布停滞，{{count}}/{{want}} 就绪"
+      },
+      "job": {
+        "failed": "{{kind}} · 上次运行于 {{age}} 前失败"
+      },
+      "event": {
+        "warning": "{{kind}} · {{reason}} ×{{count}}"
+      },
+      "cert": {
+        "expired": "已于 {{age}} 前过期",
+        "expiring": "{{days}} 天后过期",
+        "unreadable": "无法读取证书"
+      }
+    }
   },
   "portForwards": {
     "empty": "没有活动的端口转发。",

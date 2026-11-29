@@ -992,7 +992,77 @@
     "clusterMemory": "クラスターメモリ",
     "cordoned": "スケジュール不可",
     "metricsUnavailable": "メトリクスなし",
-    "noNodes": "Node がありません。"
+    "noNodes": "Node がありません。",
+    "verdict": {
+      "clear": "問題なし",
+      "attention_other": "{{count}} 件のチェックで確認が必要",
+      "unknown_other": "{{count}} 件のチェックを実行できませんでした"
+    },
+    "more": "他 {{count}} 件",
+    "openList": "一覧を開く",
+    "lastChecked": "{{age}} 前にチェック",
+    "refresh": "今すぐチェック",
+    "state": {
+      "forbidden": "権限なし",
+      "failed": "チェック失敗: {{error}}"
+    },
+    "check": {
+      "nodes": {
+        "label": "Nodes",
+        "summary": "{{healthy}}/{{total}} Ready"
+      },
+      "workloads": {
+        "label": "ワークロード",
+        "summary": "{{healthy}}/{{total}} 準備完了"
+      },
+      "pods": {
+        "label": "Pods",
+        "summary": "稼働中 {{healthy}}",
+        "problems": "問題あり {{problems}} · 稼働中 {{healthy}}"
+      },
+      "jobs": {
+        "label": "Jobs",
+        "summary": "失敗なし",
+        "problems_other": "{{count}} 件失敗"
+      },
+      "pvcs": {
+        "label": "ボリューム要求",
+        "summary": "{{healthy}}/{{total}} Bound"
+      },
+      "events": {
+        "label": "警告",
+        "summary": "過去 1 時間はなし",
+        "problems_other": "過去 1 時間に {{count}} 種類"
+      },
+      "tls": {
+        "label": "証明書",
+        "none": "TLS Secret なし",
+        "summary_other": "{{count}} 件の証明書",
+        "nearest": "{{summary}} · 最短で {{days}} 日後に期限切れ"
+      },
+      "security": {
+        "label": "セキュリティスキャン",
+        "never": "未スキャン",
+        "summary": "重大 {{critical}} · 高 {{high}} · {{age}} 前にスキャン"
+      }
+    },
+    "problem": {
+      "workload": {
+        "unavailable": "{{kind}} · {{count}}/{{want}} 準備完了",
+        "progressDeadline": "{{kind}} · ロールアウト停滞、{{count}}/{{want}} 準備完了"
+      },
+      "job": {
+        "failed": "{{kind}} · 最後の実行が {{age}} 前に失敗"
+      },
+      "event": {
+        "warning": "{{kind}} · {{reason}} ×{{count}}"
+      },
+      "cert": {
+        "expired": "{{age}} 前に期限切れ",
+        "expiring": "{{days}} 日後に期限切れ",
+        "unreadable": "証明書を読み取れません"
+      }
+    }
   },
   "portForwards": {
     "empty": "実行中のポートフォワードはありません。",

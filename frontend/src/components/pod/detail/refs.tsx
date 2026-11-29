@@ -1,26 +1,8 @@
 import { VscInfo } from 'react-icons/vsc';
 import { models } from '../../../../wailsjs/go/models';
-import { useTabContext, type YamlPanelDef } from '../../../contexts/TabContext';
+import { useTabContext } from '../../../contexts/TabContext';
+import { KIND_TARGETS } from '../../../lib/kindTargets';
 import { useT } from '../../../i18n/useT';
-
-// Kinds a pod can point at, mapped to the YAML panel kind and the plural that
-// is both the sidebar view key (titling the YAML tab) and the resource the
-// Describe panel resolves through the REST mapper. A kind missing here (an
-// owner that is a custom resource, say) is shown as plain text.
-const KIND_TARGETS: Record<string, { yaml: YamlPanelDef['resourceKind']; view: string }> = {
-    ConfigMap:             { yaml: 'configmap',             view: 'configmaps' },
-    Secret:                { yaml: 'secret',                view: 'secrets' },
-    PersistentVolumeClaim: { yaml: 'persistentvolumeclaim', view: 'persistentvolumeclaims' },
-    ServiceAccount:        { yaml: 'serviceaccount',        view: 'serviceaccounts' },
-    Node:                  { yaml: 'node',                  view: 'nodes' },
-    Service:               { yaml: 'service',               view: 'services' },
-    ReplicaSet:            { yaml: 'replicaset',            view: 'replicasets' },
-    Deployment:            { yaml: 'deployment',            view: 'deployments' },
-    StatefulSet:           { yaml: 'statefulset',           view: 'statefulsets' },
-    DaemonSet:             { yaml: 'daemonset',             view: 'daemonsets' },
-    Job:                   { yaml: 'job',                   view: 'jobs' },
-    CronJob:               { yaml: 'cronjob',               view: 'cronjobs' },
-};
 
 export interface Nav {
     clusterName: string;

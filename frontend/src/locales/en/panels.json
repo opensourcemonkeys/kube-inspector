@@ -1014,7 +1014,82 @@
     "clusterMemory": "Cluster Memory",
     "cordoned": "Cordoned",
     "metricsUnavailable": "metrics unavailable",
-    "noNodes": "No nodes."
+    "noNodes": "No nodes.",
+    "verdict": {
+      "clear": "All clear",
+      "attention_one": "{{count}} check needs attention",
+      "attention_other": "{{count}} checks need attention",
+      "unknown_one": "{{count}} check could not run",
+      "unknown_other": "{{count}} checks could not run"
+    },
+    "more": "+{{count}} more",
+    "state": {
+      "forbidden": "No permission",
+      "failed": "Check failed: {{error}}"
+    },
+    "check": {
+      "nodes": {
+        "label": "Nodes",
+        "summary": "{{healthy}}/{{total}} Ready"
+      },
+      "workloads": {
+        "label": "Workloads",
+        "summary": "{{healthy}}/{{total}} ready"
+      },
+      "pods": {
+        "label": "Pods",
+        "summary": "{{healthy}} running",
+        "problems": "{{problems}} with problems · {{healthy}} running"
+      },
+      "jobs": {
+        "label": "Jobs",
+        "summary": "No failures",
+        "problems_one": "{{count}} failed",
+        "problems_other": "{{count}} failed"
+      },
+      "pvcs": {
+        "label": "Volume claims",
+        "summary": "{{healthy}}/{{total}} Bound"
+      },
+      "events": {
+        "label": "Warnings",
+        "summary": "None in the last hour",
+        "problems_one": "{{count}} reason in the last hour",
+        "problems_other": "{{count}} reasons in the last hour"
+      },
+      "tls": {
+        "label": "Certificates",
+        "none": "No TLS secrets",
+        "summary_one": "{{count}} certificate",
+        "summary_other": "{{count}} certificates",
+        "nearest": "{{summary}} · nearest expires in {{days}} days"
+      },
+      "security": {
+        "label": "Security scan",
+        "never": "Not scanned yet",
+        "summary": "{{critical}} critical · {{high}} high · scanned {{age}} ago"
+      }
+    },
+    "problem": {
+      "workload": {
+        "unavailable": "{{kind}} · {{count}}/{{want}} ready",
+        "progressDeadline": "{{kind}} · rollout stuck, {{count}}/{{want}} ready"
+      },
+      "job": {
+        "failed": "{{kind}} · last run failed {{age}} ago"
+      },
+      "event": {
+        "warning": "{{kind}} · {{reason}} ×{{count}}"
+      },
+      "cert": {
+        "expired": "Expired {{age}} ago",
+        "expiring": "Expires in {{days}} days",
+        "unreadable": "Certificate could not be read"
+      }
+    },
+    "openList": "Open list",
+    "lastChecked": "checked {{age}} ago",
+    "refresh": "Check now"
   },
   "portForwards": {
     "empty": "No active port forwards.",
