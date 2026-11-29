@@ -255,3 +255,122 @@ func classifyJobs(jobs []batchv1.Job, now time.Time) models.ClusterCheck {
 	})
 	return finishCheck("jobs", total, total-len(problems), problems)
 }
+
+// eventHealthWindow: how far back a Warning event still counts as "now" on the
+// Overview. Wider than the Resource Graph's per-object window, because this is
+// the one place a person scans the whole cluster's recent trouble.
+const eventHealthWindow = time.Hour
+
+// classifyEvents: recent Warning events grouped by reason, most frequent
+// first. Each group names the object of its latest event, the way the Events
+// list would lead with it. Events are noisy, so they never raise a check
+// above a warning.
+func classifyEvents(events []corev1.Event, now time.Time) models.ClusterCheck {
+	type group struct {
+		count int
+		last  time.Time
+		ev    *corev1.Event
+	}
+	groups := map[string]*group{}
+	var order []string
+	for i := range events {
+		ev := &events[i]
+		if ev.Type != corev1.EventTypeWarning {
+			continue
+		}
+		last := eventTime(ev)
+		if last.IsZero() || now.Sub(last) > eventHealthWindow {
+			continue
+		}
+		count := int(ev.Count)
+		if ev.Series != nil && int(ev.Series.Count) > count {
+			count = int(ev.Series.Count)
+		}
+		if count < 1 {
+			count = 1
+		}
+		g := groups[ev.Reason]
+		if g == nil {
+			g = &group{}
+			groups[ev.Reason] = g
+			order = append(order, ev.Reason)
+		}
+		g.count += count
+		if g.ev == nil || !last.Before(g.last) {
+			g.last, g.ev = last, ev
+		}
+	}
+	sort.SliceStable(order, func(i, j int) bool { return groups[order[i]].count > groups[order[j]].count })
+	problems := make([]models.ClusterProblem, 0, len(order))
+	for _, reason := range order {
+		g := groups[reason]
+		msg := g.ev.Message
+		if r := []rune(msg); len(r) > maxEventMessage {
+			msg = string(r[:maxEventMessage]) + "…"
+		}
+		obj := g.ev.InvolvedObject
+		problems = append(problems, models.ClusterProblem{
+			Severity: models.CheckWarn, Code: "event.warning", Kind: obj.Kind, Namespace: obj.Namespace, Name: obj.Name,
+			Reason: reason, Message: msg, Count: g.count, At: g.last.UTC().Format(time.RFC3339),
+		})
+	}
+	return finishCheck("events", len(order), 0, problems)
+}
+
+// certExpiryWarn: how soon an expiring certificate becomes a warning — enough
+// lead time to renew one by hand.
+const certExpiryWarn = 30 * 24 * time.Hour
+
+// classifyCerts: kubernetes.io/tls Secrets whose leaf certificate has expired,
+// expires within certExpiryWarn, or cannot be read. Only names and dates leave
+// this function; the Secret's data never does.
+func classifyCerts(secrets []corev1.Secret, now time.Time) models.ClusterCheck {
+	type dated struct {
+		p        models.ClusterProblem
+		notAfter time.Time
+	}
+	var expiring, unreadable []models.ClusterProblem
+	var byDate []dated
+	total, healthy := 0, 0
+	var nearest *int
+	for _, s := range secrets {
+		if s.Type != corev1.SecretTypeTLS {
+			continue
+		}
+		total++
+		base := models.ClusterProblem{Kind: "Secret", Namespace: s.Namespace, Name: s.Name}
+		cert, err := firstCertificate(s.Data[corev1.TLSCertKey])
+		if err != nil {
+			base.Severity, base.Code = models.CheckWarn, "cert.unreadable"
+			unreadable = append(unreadable, base)
+			continue
+		}
+		left := cert.NotAfter.Sub(now)
+		if left >= 0 {
+			if days := int(left / (24 * time.Hour)); nearest == nil || days < *nearest {
+				nearest = &days
+			}
+		}
+		if left > certExpiryWarn {
+			healthy++
+			continue
+		}
+		base.At = cert.NotAfter.UTC().Format(time.RFC3339)
+		base.Message = cert.Subject.CommonName
+		if len(cert.DNSNames) > 0 {
+			base.Message = cert.DNSNames[0]
+		}
+		base.Severity, base.Code = models.CheckWarn, "cert.expiring"
+		if left < 0 {
+			base.Severity, base.Code = models.CheckErr, "cert.expired"
+		}
+		byDate = append(byDate, dated{base, cert.NotAfter})
+	}
+	sort.SliceStable(byDate, func(i, j int) bool { return byDate[i].notAfter.Before(byDate[j].notAfter) })
+	for _, d := range byDate {
+		expiring = append(expiring, d.p)
+	}
+	c := finishCheck("tls", total, healthy, append(expiring, unreadable...))
+	c.NearestDays = nearest
+	return c
+}

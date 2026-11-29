@@ -1,6 +1,13 @@
 package services_k8sclient
 
 import (
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/pem"
+	"math/big"
 	"testing"
 	"time"
 
@@ -290,5 +297,131 @@ func TestClassifyJobsStandaloneWindow(t *testing.T) {
 	}
 	if p := c.Problems[0]; p.Kind != "Job" || p.Name != "migrate" || p.Code != "job.failed" {
 		t.Fatalf("problem = %+v", p)
+	}
+}
+
+func testEvent(reason string, count int32, lastAgo time.Duration) corev1.Event {
+	return corev1.Event{
+		ObjectMeta:     metav1.ObjectMeta{Name: reason, Namespace: "web"},
+		Type:           corev1.EventTypeWarning,
+		Reason:         reason,
+		Message:        reason + " happened",
+		Count:          count,
+		LastTimestamp:  metav1.NewTime(healthNow.Add(-lastAgo)),
+		InvolvedObject: corev1.ObjectReference{Kind: "Pod", Namespace: "web", Name: "api-1"},
+	}
+}
+
+func TestClassifyEventsGroupsByReason(t *testing.T) {
+	series := testEvent("FailedScheduling", 1, 0)
+	series.LastTimestamp = metav1.Time{}
+	series.Series = &corev1.EventSeries{Count: 4, LastObservedTime: metav1.NewMicroTime(healthNow.Add(-time.Minute))}
+	series.InvolvedObject = corev1.ObjectReference{Kind: "Pod", Namespace: "web", Name: "api-9"}
+
+	onlyEventTime := testEvent("BackOff", 0, 0)
+	onlyEventTime.LastTimestamp = metav1.Time{}
+	onlyEventTime.EventTime = metav1.NewMicroTime(healthNow.Add(-10 * time.Minute))
+
+	normal := testEvent("Pulled", 1, time.Minute)
+	normal.Type = corev1.EventTypeNormal
+
+	c := classifyEvents([]corev1.Event{
+		testEvent("FailedScheduling", 2, 30*time.Minute),
+		testEvent("FailedScheduling", 5, 20*time.Minute),
+		series,
+		onlyEventTime,
+		normal,
+		testEvent("Unhealthy", 3, 2*time.Hour),
+	}, healthNow)
+
+	if c.ID != "events" || c.Total != 2 || c.Healthy != 0 || c.State != models.CheckWarn {
+		t.Fatalf("check = %+v", c)
+	}
+	first := c.Problems[0]
+	if first.Reason != "FailedScheduling" || first.Count != 11 || first.Code != "event.warning" || first.Severity != models.CheckWarn {
+		t.Fatalf("problems[0] = %+v", first)
+	}
+	if first.Name != "api-9" || first.Kind != "Pod" || first.At != healthNow.Add(-time.Minute).Format(time.RFC3339) {
+		t.Fatalf("the latest event names the object: %+v", first)
+	}
+	if second := c.Problems[1]; second.Reason != "BackOff" || second.Count != 1 {
+		t.Fatalf("problems[1] = %+v (an event with only eventTime counts once)", second)
+	}
+}
+
+func TestClassifyEventsNoneIsOK(t *testing.T) {
+	if c := classifyEvents(nil, healthNow); c.State != models.CheckOK || c.Total != 0 {
+		t.Fatalf("no events = %+v", c)
+	}
+}
+
+func testCertPEM(t *testing.T, notAfter time.Time) []byte {
+	t.Helper()
+	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tmpl := &x509.Certificate{
+		SerialNumber: big.NewInt(1),
+		Subject:      pkix.Name{CommonName: "app.example.com"},
+		DNSNames:     []string{"app.example.com"},
+		NotBefore:    notAfter.Add(-365 * 24 * time.Hour),
+		NotAfter:     notAfter,
+	}
+	der, err := x509.CreateCertificate(rand.Reader, tmpl, tmpl, &key.PublicKey, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der})
+}
+
+func tlsSecret(name string, crt []byte) corev1.Secret {
+	s := corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "ingress"}, Type: corev1.SecretTypeTLS, Data: map[string][]byte{}}
+	if crt != nil {
+		s.Data["tls.crt"] = crt
+	}
+	return s
+}
+
+func TestClassifyCerts(t *testing.T) {
+	day := 24 * time.Hour
+	opaque := tlsSecret("opaque", testCertPEM(t, healthNow.Add(-day)))
+	opaque.Type = corev1.SecretTypeOpaque
+
+	c := classifyCerts([]corev1.Secret{
+		tlsSecret("later", testCertPEM(t, healthNow.Add(200*day))),
+		tlsSecret("soon", testCertPEM(t, healthNow.Add(9*day+time.Hour))),
+		tlsSecret("gone", testCertPEM(t, healthNow.Add(-2*day))),
+		opaque,
+	}, healthNow)
+
+	if c.ID != "tls" || c.Total != 3 || c.Healthy != 1 || c.State != models.CheckErr {
+		t.Fatalf("check = %+v", c)
+	}
+	if p := c.Problems[0]; p.Code != "cert.expired" || p.Severity != models.CheckErr || p.Name != "gone" || p.Kind != "Secret" || p.Namespace != "ingress" {
+		t.Fatalf("problems[0] = %+v", p)
+	}
+	soon := c.Problems[1]
+	if soon.Code != "cert.expiring" || soon.Severity != models.CheckWarn || soon.Message != "app.example.com" ||
+		soon.At != healthNow.Add(9*day+time.Hour).Format(time.RFC3339) {
+		t.Fatalf("problems[1] = %+v", soon)
+	}
+	if c.NearestDays == nil || *c.NearestDays != 9 {
+		t.Fatalf("nearestDays = %v, want 9", c.NearestDays)
+	}
+}
+
+func TestClassifyCertsUnreadable(t *testing.T) {
+	c := classifyCerts([]corev1.Secret{
+		tlsSecret("no-crt", nil),
+		tlsSecret("garbage", []byte("garbage")),
+	}, healthNow)
+	if c.Total != 2 || len(c.Problems) != 2 || c.State != models.CheckWarn || c.NearestDays != nil {
+		t.Fatalf("check = %+v", c)
+	}
+	for _, p := range c.Problems {
+		if p.Code != "cert.unreadable" || p.Severity != models.CheckWarn {
+			t.Fatalf("problem = %+v", p)
+		}
 	}
 }

@@ -338,6 +338,22 @@ func podDataUsages(pod *corev1.Pod, kind, name string) []dataUsage {
 	return out
 }
 
+// firstCertificate parses the first CERTIFICATE block of a PEM bundle — the
+// leaf, in a kubernetes.io/tls tls.crt. Shared by the Secret editor's TLS
+// inspector and the Overview's expiry check.
+func firstCertificate(certPEM []byte) (*x509.Certificate, error) {
+	for rest := certPEM; ; {
+		var block *pem.Block
+		block, rest = pem.Decode(rest)
+		if block == nil {
+			return nil, errors.New("no PEM certificate found")
+		}
+		if block.Type == "CERTIFICATE" {
+			return x509.ParseCertificate(block.Bytes)
+		}
+	}
+}
+
 // InspectTlsPair reads a kubernetes.io/tls certificate (the first CERTIFICATE
 // block of tls.crt) and checks that the key belongs to it. Both arguments are
 // base64, as the editor holds them.
@@ -348,23 +364,9 @@ func InspectTlsPair(certB64, keyB64 string) models.TlsInfo {
 		info.Error = "certificate is not base64"
 		return info
 	}
-	var cert *x509.Certificate
-	for rest := certPEM; ; {
-		var block *pem.Block
-		block, rest = pem.Decode(rest)
-		if block == nil {
-			break
-		}
-		if block.Type == "CERTIFICATE" {
-			if cert, err = x509.ParseCertificate(block.Bytes); err != nil {
-				info.Error = err.Error()
-				return info
-			}
-			break
-		}
-	}
-	if cert == nil {
-		info.Error = "no PEM certificate found"
+	cert, err := firstCertificate(certPEM)
+	if err != nil {
+		info.Error = err.Error()
 		return info
 	}
 	info.Subject = cert.Subject.String()
