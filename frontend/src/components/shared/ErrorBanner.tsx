@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { VscRefresh, VscCopy, VscClose, VscCheck } from 'react-icons/vsc';
+import { VscRefresh, VscCopy, VscClose, VscCheck, VscError } from 'react-icons/vsc';
 import { copyDiagnostics } from '../../lib/diagnosticsReport';
 import { useT } from '../../i18n/useT';
 
@@ -79,7 +79,7 @@ export default function ErrorBanner({ message, onRetry, busy, stale, context, bl
         return (
             <div className="err-block" role="alert">
                 <div className="err-block__head">
-                    <span className="err-block__lamp" aria-hidden="true" />
+                    <VscError className="err-block__lamp" aria-hidden="true" />
                     <span className="err-block__title">
                         {cluster ? t('errors:block.title', { cluster }) : t('errors:boundary.panelTitle')}
                     </span>
@@ -97,7 +97,7 @@ export default function ErrorBanner({ message, onRetry, busy, stale, context, bl
 
     return (
         <div className="err-banner" role="alert">
-            <span className="err-banner__lamp" aria-hidden="true" />
+            <VscError className="err-banner__lamp" aria-hidden="true" />
             <div className="err-banner__body">
                 {stale && <span className="err-banner__tag">{t('errors:banner.stale')}</span>}
                 <span className="err-banner__msg" title={message}>{message}</span>

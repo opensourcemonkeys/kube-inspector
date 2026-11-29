@@ -6,7 +6,7 @@ import { Dialog } from 'primereact/dialog';
 import { InputText } from 'primereact/inputtext';
 import { MultiSelect } from 'primereact/multiselect';
 import { Splitter, SplitterPanel } from 'primereact/splitter';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import { VscClose, VscRefresh, VscSearch, VscTrash } from 'react-icons/vsc';
 import { DeleteObject } from '../../../wailsjs/go/controller_app/App';
 import { useTabContext } from '../../contexts/TabContext';

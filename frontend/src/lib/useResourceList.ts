@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { DockviewPanelApi } from 'dockview';
 import { DataTableFilterMeta } from 'primereact/datatable';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../components/shared/Toast';
 import { usePanelActive } from './usePanelActive';
 import { usePayloadSignature } from './usePayloadSignature';
 import { errText } from './errText';

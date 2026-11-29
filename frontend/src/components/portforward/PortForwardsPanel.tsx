@@ -4,7 +4,7 @@ import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 import StatusLamp from '../shared/StatusLamp';
 import RowAction from '../shared/RowAction';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import { VscGlobe, VscCopy, VscDebugRestart, VscClose, VscLock, VscArrowSwap } from 'react-icons/vsc';
 import { BrowserOpenURL } from '../../../wailsjs/runtime/runtime';
 import { StopPortForward, StartPortForward } from '../../../wailsjs/go/controller_app/App';

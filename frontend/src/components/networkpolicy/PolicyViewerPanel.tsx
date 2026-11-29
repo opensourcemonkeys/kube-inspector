@@ -26,7 +26,7 @@ import { themeColor, useThemeVersion, type ThemeVar } from '../../lib/themeColor
 import GraphChrome from '../shared/GraphChrome';
 import Spinner from '../shared/Spinner';
 import { Button } from 'primereact/button';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import type * as monaco from 'monaco-editor';
 import { GetNetworkPolicyDetail, GetNetworkPolicyYaml, ParseNetworkPolicyYaml, UpdateNetworkPolicyYaml } from '../../../wailsjs/go/controller_app/App';
 import { models } from '../../../wailsjs/go/models';

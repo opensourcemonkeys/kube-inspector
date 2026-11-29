@@ -7,7 +7,7 @@ import '../../lib/monacoBootstrap';
 import { Button } from 'primereact/button';
 import { Dropdown } from 'primereact/dropdown';
 import { VscCloudUpload, VscTrash, VscOutput, VscClose } from 'react-icons/vsc';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import type * as monaco from 'monaco-editor';
 import { ApplyYaml } from '../../../wailsjs/go/controller_app/App';
 import { MONACO_BASE_OPTIONS, MONACO_THEME, defineMonacoTheme, useMonacoTheme } from '../../lib/monacoTheme';

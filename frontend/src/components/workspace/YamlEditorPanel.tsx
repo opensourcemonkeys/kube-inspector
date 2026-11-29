@@ -10,7 +10,7 @@ import { VscNote, VscDiscard, VscCheck } from 'react-icons/vsc';
 import * as monacoEditor from 'monaco-editor';
 import { MONACO_BASE_OPTIONS, MONACO_THEME, defineMonacoTheme, useMonacoTheme } from '../../lib/monacoTheme';
 import { Button } from 'primereact/button';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import { ensureK8sYamlIntellisense, k8sYamlSuggestOptions } from '../../lib/k8sYamlIntellisense';
 import PanelLoading from '../shared/PanelLoading';
 import HistoryButton from '../toolbox/history/HistoryButton';

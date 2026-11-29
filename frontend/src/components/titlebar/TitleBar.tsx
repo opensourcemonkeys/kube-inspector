@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { VscChromeMinimize, VscChromeMaximize, VscChromeRestore, VscChromeClose, VscCloudUpload, VscCloudDownload, VscTerminal, VscQuestion, VscInfo, VscHubot, VscLayoutSidebarLeft, VscCheck, VscSymbolColor, VscScreenFull, VscPulse, VscArrowSwap, VscGlobe } from 'react-icons/vsc';
+import { VscChromeMinimize, VscChromeMaximize, VscChromeRestore, VscChromeClose, VscCloudUpload, VscCloudDownload, VscTerminal, VscQuestion, VscInfo, VscHubot, VscLayoutSidebarLeft, VscCheck, VscSymbolColor, VscScreenFull, VscPulse, VscArrowSwap, VscGlobe, VscArrowCircleUp } from 'react-icons/vsc';
 import { Menubar } from 'primereact/menubar';
 import { MenuItem } from 'primereact/menuitem';
 import {
@@ -257,7 +257,7 @@ function TitleBar({ onToggleSidebar, sidebarOpen = true, onToggleCli }: TitleBar
                         title={t('nav:window.updateTooltip', { version: update.latestVersion })}
                         onClick={() => setUpdateOpen(true)}
                     >
-                        <span className="tb-update__mark" aria-hidden="true" />
+                        <VscArrowCircleUp className="tb-update__mark" aria-hidden="true" />
                         {t('nav:window.updateAvailable')}
                     </button>
                 )}

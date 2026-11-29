@@ -6,7 +6,7 @@ import { VscPass, VscCircleSlash, VscOutput, VscNote, VscClose, VscTerminal } fr
 import StatusLamp from '../shared/StatusLamp';
 import CountCell from '../shared/CountCell';
 import NoMetrics from '../shared/NoMetrics';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import { GetNodes, CordonNode, UncordonNode, DrainNode } from '../../../wailsjs/go/controller_app/App';

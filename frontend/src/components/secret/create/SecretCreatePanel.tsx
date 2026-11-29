@@ -3,7 +3,7 @@ import type { IDockviewPanelProps } from 'dockview';
 import { Button } from 'primereact/button';
 import { Dropdown } from 'primereact/dropdown';
 import { InputText } from 'primereact/inputtext';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../../shared/Toast';
 import { VscCheck, VscCloudUpload, VscLock } from 'react-icons/vsc';
 import { GetNamespaces } from '../../../../wailsjs/go/controller_app/App';
 import type { models } from '../../../../wailsjs/go/models';

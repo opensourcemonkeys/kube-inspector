@@ -818,25 +818,20 @@ html :is(button, a[href], summary, input, textarea, select, [role="button"], [ta
 .p-tag.p-tag-secondary{ background: color-mix(in srgb, var(--ink-2) 10%, transparent); color: var(--ink-2);  border-color: color-mix(in srgb, var(--ink-2) 20%, transparent); }
 
 /* ── Status lamp (components/shared/StatusLamp.tsx) ──────────
-   Shape carries the state, text names it, color only reinforces:
-   ● ok   ▲ warn   ■ err   ◆ info   ○ idle. A lit lamp glows faintly; an idle
-   one is only a ring. */
-.lamp { --lamp: var(--ink-3); display: inline-flex; align-items: center; gap: 7px; max-width: 100%; font-size: 12.5px; line-height: 1.3; color: var(--ink); white-space: nowrap; vertical-align: middle; }
+   Icon shape carries the state, text names it, color only reinforces:
+   ✓ ok   ⚠ warn   ⊗ err   ⓘ info   ○ idle (TONE_ICON). The icon is sized in em,
+   so it follows whatever font-size the lamp's context sets. */
+.lamp { --lamp: var(--ink-3); display: inline-flex; align-items: center; gap: 6px; max-width: 100%; font-size: 12.5px; line-height: 1.3; color: var(--ink); white-space: nowrap; vertical-align: middle; }
 .lamp__label { overflow: hidden; text-overflow: ellipsis; }
 /* In a table cell the lamp is a flex box of its own: as inline-flex its baseline
    came from the text-less mark and the label sat a pixel below its neighbours. */
 .p-datatable td > .lamp { display: flex; }
-.lamp__mark { flex: none; width: 8px; height: 8px; background: var(--lamp); box-shadow: 0 0 6px color-mix(in srgb, var(--lamp) 45%, transparent); }
+.lamp__mark { flex: none; width: 1.15em; height: 1.15em; color: var(--lamp); }
 .lamp--ok   { --lamp: var(--ok); }
-.lamp--ok   .lamp__mark { border-radius: 50%; }
 .lamp--warn { --lamp: var(--warn); color: var(--warn); }
-.lamp--warn .lamp__mark { width: 9px; clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: none; }
 .lamp--err  { --lamp: var(--err); color: var(--err); }
-.lamp--err  .lamp__mark { width: 7px; height: 7px; border-radius: 1px; }
 .lamp--info { --lamp: var(--info); }
-.lamp--info .lamp__mark { width: 6px; height: 6px; margin: 0 1px; transform: rotate(45deg); }
 .lamp--idle { color: var(--ink-2); }
-.lamp--idle .lamp__mark { background: transparent; border: 1.5px solid var(--ink-3); border-radius: 50%; box-shadow: none; box-sizing: border-box; }
 
 /* ── Message ─────────────────────────────────────────────────
    lara draws a 6px colored slab down the left and a tinted ground. Here the
@@ -956,27 +951,21 @@ html :is(button, a[href], summary, input, textarea, select, [role="button"], [ta
 @keyframes surface-in { from { opacity: 0; transform: scale(.98); } }
 
 /* ── Toast ───────────────────────────────────────────────────*/
-/* A toast carries the same lamp as a status cell instead of a colored edge
-   strip and an icon: one vocabulary for "state" across the app. */
+/* A toast carries the same icon as a status lamp instead of a colored edge
+   strip: one vocabulary for "state" across the app. The icon is put on each
+   message by components/shared/Toast.tsx (TONE_ICON); --lamp colours it. */
 .p-toast .p-toast-message {
   --lamp: var(--info);
   background: var(--bezel-high); border: 1px solid var(--line-strong); border-radius: var(--radius-pop);
   box-shadow: var(--shadow-2); font-family: var(--font-family);
 }
-.p-toast .p-toast-message .p-toast-message-content { padding: 10px 12px 10px 14px; gap: 10px; align-items: flex-start; }
-.p-toast .p-toast-message .p-toast-message-content::before {
-  content: ''; flex: none; width: 8px; height: 8px; margin-top: 5px;
-  background: var(--lamp); border-radius: 50%; box-shadow: 0 0 6px color-mix(in srgb, var(--lamp) 50%, transparent);
-}
-.p-toast .p-toast-message .p-toast-message-icon { display: none; }
+.p-toast .p-toast-message .p-toast-message-content { padding: 10px 12px 10px 12px; gap: 10px; align-items: flex-start; }
+.p-toast .p-toast-message .p-toast-message-content .p-toast-message-icon { flex: none; width: 16px; height: 16px; margin-top: 1px; color: var(--lamp); }
 .p-toast .p-toast-message .p-toast-summary { font-size: 13px; font-weight: 600; color: var(--ink); }
 .p-toast .p-toast-message .p-toast-detail  { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
 .p-toast .p-toast-message.p-toast-message-success { --lamp: var(--ok); }
-.p-toast .p-toast-message.p-toast-message-info    .p-toast-message-content::before { border-radius: 0; width: 6px; height: 6px; margin: 6px 1px 0; transform: rotate(45deg); }
 .p-toast .p-toast-message.p-toast-message-warn    { --lamp: var(--warn); }
-.p-toast .p-toast-message.p-toast-message-warn    .p-toast-message-content::before { border-radius: 0; width: 9px; clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: none; }
 .p-toast .p-toast-message.p-toast-message-error   { --lamp: var(--err); }
-.p-toast .p-toast-message.p-toast-message-error   .p-toast-message-content::before { border-radius: 1px; width: 7px; height: 7px; }
 .p-toast .p-toast-message .p-toast-icon-close { width: 24px; height: 24px; border-radius: var(--radius-ctl); color: var(--ink-3); }
 .p-toast .p-toast-message .p-toast-icon-close:hover { background: var(--screen-2); color: var(--ink); }
 
@@ -1046,8 +1035,8 @@ html.electron-shell .tb-sidebar-toggle { -webkit-app-region: no-drag; }
 }
 .tb-update:hover, .tb-pf:hover { background: var(--bezel-high); }
 .tb-update .lamp, .tb-pf .lamp { font-size: 12px; font-weight: 500; }
-/* An update on offer is an opportunity, not a state: the accent, as a lit dot. */
-.tb-update__mark { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent); }
+/* An update on offer is an opportunity, not a state: an up-arrow in the accent. */
+.tb-update__mark { flex: none; width: 14px; height: 14px; color: var(--accent); }
 
 /* Collapsed tail of the macOS swap-helper log inside the update dialog. */
 .update-modal__log { width: 100%; margin-top: 10px; text-align: left; }
@@ -1360,16 +1349,21 @@ html.electron-shell .tb-sidebar-toggle { -webkit-app-region: no-drag; }
 
 .cluster-header__actions { display: flex; align-items: center; gap: 6px; }
 
-/* Cluster dropdown option: colour bullet + name (colours are edited in the
-   Add/Edit Cluster modal) */
+/* A cluster's identity colour (cluster/ClusterMark.tsx): the server icon in
+   --dot, set inline per cluster. While the connection is down the icon dims
+   and an error badge sits on its corner. Colours are edited in the Add/Edit
+   Cluster modal. */
+.cluster-mark { position: relative; flex-shrink: 0; display: inline-flex; color: var(--dot, var(--ink-3)); }
+.cluster-mark__icon { width: 14px; height: 14px; }
+.cluster-mark--down .cluster-mark__icon { opacity: .45; }
+.cluster-mark__down {
+  position: absolute; right: -4px; bottom: -3px; width: 10px; height: 10px; padding: 1px;
+  color: var(--err); background: var(--screen); border-radius: 50%;
+}
+/* Cluster dropdown option and the selected cluster inside the field: mark + name. */
 .cluster-option { display: flex; align-items: center; gap: 8px; }
-.cluster-option__bullet { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--dot); }
-/* The selected cluster, inside the field: its colour dot, dimmed and ringed in
-   red while the connection is down. --dot is set inline per cluster. */
 .cluster-value { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--ink); font-size: 13px; }
 .cluster-value--empty { color: var(--ink-3); }
-.cluster-value__dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--dot); box-shadow: 0 0 6px color-mix(in srgb, var(--dot) 60%, transparent); }
-.cluster-value--down .cluster-value__dot { opacity: .45; box-shadow: 0 0 0 2px var(--err); }
 .cluster-value__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cluster-option__name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -2566,7 +2560,6 @@ button.ai-chip { padding: 2px 8px; cursor: pointer; }
 .ai-confirm__args { font-family: var(--font-family-mono); font-size: 11.5px; color: var(--ink-2); background: var(--well); border: 1px solid var(--line); border-radius: var(--radius-ctl); padding: 8px 10px; margin: 0; max-height: 160px; overflow: auto; }
 .ai-confirm__btns { display: flex; gap: 8px; justify-content: flex-end; }
 .ai-confirm__cluster { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink); }
-.ai-confirm__dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--dot, var(--ink-3)); }
 .ai-confirm__note { font-size: 12px; color: var(--ink-2); }
 .ai-confirm__item { display: flex; flex-direction: column; gap: 4px; }
 .ai-confirm__obj { display: flex; align-items: center; gap: 8px; font-size: 12px; }
@@ -2649,7 +2642,8 @@ button.ai-chip { padding: 2px 8px; cursor: pointer; }
   background: var(--bezel-raised);
   border-bottom: 1px solid color-mix(in srgb, var(--err) 40%, var(--line));
 }
-.err-banner__lamp, .err-block__lamp { flex-shrink: 0; width: 7px; height: 7px; border-radius: 1px; background: var(--err); box-shadow: 0 0 6px color-mix(in srgb, var(--err) 50%, transparent); }
+.err-banner__lamp, .err-block__lamp { flex-shrink: 0; width: 14px; height: 14px; color: var(--err); }
+.err-block__lamp { width: 16px; height: 16px; }
 /* The block: nothing loaded, so it takes the table's place and shows the
    error whole, in mono, scrollable when long. */
 .err-block { align-self: center; width: min(44rem, calc(100% - 32px)); margin: 32px 16px; display: flex; flex-direction: column; gap: 10px; }
@@ -2841,7 +2835,6 @@ button.ai-chip { padding: 2px 8px; cursor: pointer; }
 .mig-form { padding: 8px 16px; max-width: 520px; }
 .mig-route { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 12px 16px 0; color: var(--ink); }
 .mig-cluster { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-family-mono); font-size: 12.5px; color: var(--ink); }
-.mig-cluster__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--ink-3)); }
 .mig-section { margin: 10px 16px 0; }
 .mig-section__title { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
 .mig-section__note { margin: 0 0 6px; color: var(--ink-2); line-height: 1.5; font-size: 12.5px; max-width: 72ch; }

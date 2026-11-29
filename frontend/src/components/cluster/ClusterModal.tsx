@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { InputText } from 'primereact/inputtext';
 import { Button } from 'primereact/button';
 import { ColorPicker } from 'primereact/colorpicker';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import { parse as parseYaml } from 'yaml';
 
 import {

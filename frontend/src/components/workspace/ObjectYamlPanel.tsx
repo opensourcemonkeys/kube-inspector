@@ -8,7 +8,7 @@ import { VscNote, VscDiscard, VscCheck } from 'react-icons/vsc';
 import type * as monacoEditor from 'monaco-editor';
 import { MONACO_BASE_OPTIONS, MONACO_THEME, defineMonacoTheme, useMonacoTheme } from '../../lib/monacoTheme';
 import { Button } from 'primereact/button';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import { GetObjectYaml, UpdateObjectYaml } from '../../../wailsjs/go/controller_app/App';
 import { useT } from '../../i18n/useT';
 import PanelLoading from '../shared/PanelLoading';

@@ -3,7 +3,7 @@ import type { Terminal } from '@xterm/xterm';
 import type { FitAddon } from '@xterm/addon-fit';
 import { SearchAddon } from '@xterm/addon-search';
 import { ContextMenu } from 'primereact/contextmenu';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import type { MenuItem, MenuItemOptions } from 'primereact/menuitem';
 import {
     VscClearAll,

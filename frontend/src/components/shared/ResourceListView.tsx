@@ -5,7 +5,7 @@ import { DataTable, DataTableExpandedRows, DataTableFilterMeta, DataTableProps, 
 import { Column } from 'primereact/column';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
-import { Toast } from 'primereact/toast';
+import { Toast } from './Toast';
 import { Menu } from 'primereact/menu';
 import type { MenuItem } from 'primereact/menuitem';
 import { VscInfo, VscArrowSwap, VscKebabVertical, VscHistory, VscHubot } from 'react-icons/vsc';

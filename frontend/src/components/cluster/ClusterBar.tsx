@@ -10,6 +10,7 @@ import { useTabContext } from '../../contexts/TabContext';
 import { defaultColorId, hexForId } from '../../lib/clusterColors';
 import { useClusterColorStore } from '../../stores/clusterColorStore';
 import ClusterModal from './ClusterModal';
+import ClusterMark from './ClusterMark';
 import StatusLamp from '../shared/StatusLamp';
 import { useT } from '../../i18n/useT';
 
@@ -57,15 +58,15 @@ export default function ClusterBar() {
 
     const isOk = !connectionError;
 
-    // The dot carries the cluster's colour identity. Connection health is not
-    // lost: on error the dot dims and gains a red ring, and the status key
-    // in the actions row appears alongside it. The colour is the only inline
-    // value — it is per cluster, so it rides a custom property.
+    // The mark carries the cluster's colour identity. Connection health is not
+    // lost: on error the mark dims and gains an error badge, and the status
+    // key in the actions row appears alongside it. The colour is the only
+    // inline value — it is per cluster, so it rides a custom property.
     const clusterValueTemplate = (value: string) => {
         if (!value) return <span className="cluster-value cluster-value--empty">{t('panels:cluster.select')}</span>;
         return (
-            <span className={`cluster-value${isOk ? '' : ' cluster-value--down'}`} style={{ ['--dot' as string]: colorOf(value) }}>
-                <span className="cluster-value__dot" />
+            <span className="cluster-value">
+                <ClusterMark color={colorOf(value)} down={!isOk} />
                 <span className="cluster-value__name">{value}</span>
             </span>
         );
@@ -76,7 +77,7 @@ export default function ClusterBar() {
         const color = colorOf(value);
         return (
             <div className="cluster-option">
-                <span className="cluster-option__bullet" style={{ ['--dot' as string]: color }} />
+                <ClusterMark color={color} />
                 <span className="cluster-option__name">{value}</span>
             </div>
         );

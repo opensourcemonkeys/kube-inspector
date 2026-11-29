@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DockviewPanelApi } from 'dockview';
 import { Button } from 'primereact/button';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../Toast';
 import { VscAdd, VscCheck, VscCloudUpload, VscDiscard, VscLock, VscSettings } from 'react-icons/vsc';
 import { GetDataConsumers } from '../../../../wailsjs/go/controller_app/App';
 import { useT } from '../../../i18n/useT';

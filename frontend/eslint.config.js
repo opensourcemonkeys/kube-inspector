@@ -41,6 +41,15 @@ export default tseslint.config(
                 'warn',
                 { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
             ],
+            // PrimeReact 10 only takes a toast's icon per message, so
+            // components/shared/Toast.tsx adds the app's state icon on the way
+            // in. A Toast imported straight from PrimeReact would show none.
+            'no-restricted-imports': ['error', {
+                paths: [{
+                    name: 'primereact/toast',
+                    message: "Import Toast from components/shared/Toast, which adds the state icon to every message.",
+                }],
+            }],
         },
     },
 

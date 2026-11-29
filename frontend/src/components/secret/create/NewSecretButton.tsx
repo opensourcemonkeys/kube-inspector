@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Button } from 'primereact/button';
-import type { Toast } from 'primereact/toast';
+import type { Toast } from '../../shared/Toast';
 import { VscAdd } from 'react-icons/vsc';
 import { useTabContext } from '../../../contexts/TabContext';
 import { useT } from '../../../i18n/useT';

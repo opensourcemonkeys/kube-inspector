@@ -1,7 +1,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import type { IDockviewPanelProps } from 'dockview';
 import { Button } from 'primereact/button';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../../shared/Toast';
 import { VscHistory, VscRefresh, VscDiscard } from 'react-icons/vsc';
 import { GetToolboxChangeDetail, GetToolboxChanges, GetToolboxLiveObject } from '../../../../wailsjs/go/controller_app/App';
 import { models } from '../../../../wailsjs/go/models';

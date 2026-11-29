@@ -19,8 +19,8 @@ export function bySeverity<T extends { severity: string }>(rows: T[] | null | un
     return [...(rows ?? [])].sort((a, b) => (SEVERITY_ORDER[b.severity] || 0) - (SEVERITY_ORDER[a.severity] || 0));
 }
 
-// A severity is a state of the finding, so a lamp: ■ critical/high, ▲ medium,
-// ◆ low, ○ unknown — the shape says it before the colour does.
+// A severity is a state of the finding, so a lamp: ⊗ critical/high, ⚠ medium,
+// ⓘ low, ○ unknown — the icon says it before the colour does.
 export function SeverityTag({ sev, markOnly }: { sev: string; markOnly?: boolean }) {
     return <StatusLamp label={sev} severity={severitySeverity(sev)} markOnly={markOnly} />;
 }

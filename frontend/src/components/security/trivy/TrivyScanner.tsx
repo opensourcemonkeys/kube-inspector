@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { VscShield } from 'react-icons/vsc';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../../shared/Toast';
 import { Message } from 'primereact/message';
 import { TabView, TabPanel } from 'primereact/tabview';
 import { useT } from '../../../i18n/useT';

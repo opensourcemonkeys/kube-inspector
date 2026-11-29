@@ -10,7 +10,7 @@ import { Column, ColumnEditorOptions, ColumnEvent } from 'primereact/column';
 import { DataTable } from 'primereact/datatable';
 import { InputText } from 'primereact/inputtext';
 import { Dropdown } from 'primereact/dropdown';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import { GetRoleBindings, UpdateRoleBinding } from '../../../wailsjs/go/controller_app/App';
 import { models } from '../../../wailsjs/go/models';
 import { useT } from '../../i18n/useT';

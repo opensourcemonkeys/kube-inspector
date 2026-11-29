@@ -9,7 +9,7 @@ import { VscClose, VscAdd, VscDiscard, VscCheck, VscSettings } from 'react-icons
 import { Column, ColumnEditorOptions, ColumnEvent } from 'primereact/column';
 import { DataTable } from 'primereact/datatable';
 import { InputText } from 'primereact/inputtext';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import { GetRoles, UpdateRole } from '../../../wailsjs/go/controller_app/App';
 import { models } from '../../../wailsjs/go/models';
 import { useT } from '../../i18n/useT';

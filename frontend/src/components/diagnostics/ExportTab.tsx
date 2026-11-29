@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Button } from 'primereact/button';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import { models } from '../../../wailsjs/go/models';
 import {
     ExportDiagnostics,

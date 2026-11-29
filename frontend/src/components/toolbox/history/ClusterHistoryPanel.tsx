@@ -6,7 +6,7 @@ import { InputText } from 'primereact/inputtext';
 import { Dropdown } from 'primereact/dropdown';
 import { Calendar } from 'primereact/calendar';
 import { Button } from 'primereact/button';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../../shared/Toast';
 import { VscDesktopDownload, VscFilter, VscHistory, VscRefresh } from 'react-icons/vsc';
 import { Menu } from 'primereact/menu';
 import { ExportToolboxHistory, GetToolboxAttempts, GetToolboxChanges, GetToolboxUsers } from '../../../../wailsjs/go/controller_app/App';

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Button } from 'primereact/button';
 import { VscCheck } from 'react-icons/vsc';
+import ClusterMark from '../cluster/ClusterMark';
 import { useClusterColor } from '../../stores/clusterColorStore';
 import { useT } from '../../i18n/useT';
 import Spinner from '../shared/Spinner';
@@ -40,8 +41,8 @@ export default function ConfirmCard({ req, onAnswer }: { req: ConfirmReq; onAnsw
         <div className="ai-confirm" role="alertdialog" aria-label={t('panels:ai.approveAction')}>
             <div className="ai-confirm__title">
                 <span>{t('panels:ai.approveAction')} <b>{req.name}</b></span>
-                <span className="ai-confirm__cluster" style={color ? { ['--dot' as string]: color } : undefined}>
-                    <span className="ai-confirm__dot" aria-hidden />
+                <span className="ai-confirm__cluster">
+                    <ClusterMark color={color} />
                     {t('panels:ai.confirmOn', { cluster: req.cluster })}
                 </span>
             </div>

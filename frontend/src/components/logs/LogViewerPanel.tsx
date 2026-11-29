@@ -7,7 +7,7 @@ import { IDockviewPanelProps } from 'dockview';
 import { LazyLog } from '@melloware/react-logviewer';
 import { Dropdown } from 'primereact/dropdown';
 import { Button } from 'primereact/button';
-import { Toast } from 'primereact/toast';
+import { Toast } from '../shared/Toast';
 import { EventsOn } from '../../../wailsjs/runtime/runtime';
 import { useT } from '../../i18n/useT';
 import {

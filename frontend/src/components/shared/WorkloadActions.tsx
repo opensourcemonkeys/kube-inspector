@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Toast } from 'primereact/toast';
+import { Toast } from './Toast';
 import type { MenuItem } from 'primereact/menuitem';
 import { VscArrowBoth, VscDebugRestart, VscDebugPause, VscDebugStart, VscRunAll } from 'react-icons/vsc';
 import { RestartWorkload, SetCronJobSuspend, TriggerCronJob } from '../../../wailsjs/go/controller_app/App';
