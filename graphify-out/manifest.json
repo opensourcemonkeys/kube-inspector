@@ -185,8 +185,8 @@
     "semantic_hash": ""
   },
   "frontend/src/components/overview/main.tsx": {
-    "mtime": 1795953441.9773924,
-    "ast_hash": "5cb8d2f520ab7beebc411b152f376ac1",
+    "mtime": 1795969670.931111,
+    "ast_hash": "3abfff344cfc5a1ca8f7623b270a5611",
     "semantic_hash": ""
   },
   "frontend/src/components/persistentvolume/main.tsx": {
@@ -715,8 +715,8 @@
     "semantic_hash": "10ef7b66452ca6c79904cb99d2b183d6"
   },
   "internal/controller/functionBuilder.go": {
-    "mtime": 1795947823.0952864,
-    "ast_hash": "9b52ce261e7ae736d4b2672423f8f9cd",
+    "mtime": 1795955903.6345165,
+    "ast_hash": "968cb9f295f9f049121c8bb1e68a6134",
     "semantic_hash": ""
   },
   "internal/controller/rpcserver.go": {
@@ -1225,8 +1225,8 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795953957.5627558,
-    "ast_hash": "7b6b1eff220414c26137ef20dcb2016f",
+    "mtime": 1795970756.0928314,
+    "ast_hash": "43daaaf1581f879a491367e10caa5205",
     "semantic_hash": ""
   },
   "README.md": {
@@ -1950,8 +1950,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/en/panels.json": {
-    "mtime": 1795953452.8325737,
-    "ast_hash": "bd6063909809cc7bfec418bf37f522fc",
+    "mtime": 1795969679.8712761,
+    "ast_hash": "413ad187a555ea8b6fd927df3db0f1b9",
     "semantic_hash": ""
   },
   "frontend/src/locales/en/resources.json": {
@@ -2005,8 +2005,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/de/panels.json": {
-    "mtime": 1795953452.8338501,
-    "ast_hash": "313f2c93120faf1510d711b9514a20ab",
+    "mtime": 1795969679.8742762,
+    "ast_hash": "ee2412e93a0008f8764060d5116caca3",
     "semantic_hash": ""
   },
   "frontend/src/locales/de/resources.json": {
@@ -2035,8 +2035,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/ja/panels.json": {
-    "mtime": 1795953452.8370914,
-    "ast_hash": "4984486b7df86cea8b84a79a4f88bf30",
+    "mtime": 1795969679.8789432,
+    "ast_hash": "cfaa328ba12f1bd0c7c5ddd8a0fb7179",
     "semantic_hash": ""
   },
   "frontend/src/locales/ja/resources.json": {
@@ -2065,8 +2065,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/ru/panels.json": {
-    "mtime": 1795953452.8360407,
-    "ast_hash": "759697d826fbb9987d342bdf38e283cc",
+    "mtime": 1795969679.8763037,
+    "ast_hash": "c17993e4873c51f6643a8a3fa97f7891",
     "semantic_hash": ""
   },
   "frontend/src/locales/ru/resources.json": {
@@ -2095,8 +2095,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/tr/panels.json": {
-    "mtime": 1795953452.834377,
-    "ast_hash": "29b1bd1f093d51ad86a4bdf97fdf7b26",
+    "mtime": 1795969679.87326,
+    "ast_hash": "ae8b54211d549768f7338ed6479f5bec",
     "semantic_hash": ""
   },
   "frontend/src/locales/tr/resources.json": {
@@ -2125,8 +2125,8 @@
     "semantic_hash": ""
   },
   "frontend/src/locales/zh/panels.json": {
-    "mtime": 1795953452.8381805,
-    "ast_hash": "82d23201ccd091e8e58440d4a8ce9f1d",
+    "mtime": 1795969679.877276,
+    "ast_hash": "7e93ee199dba454d2c5f7070fe58df52",
     "semantic_hash": ""
   },
   "frontend/src/locales/zh/resources.json": {
@@ -2180,18 +2180,18 @@
     "semantic_hash": ""
   },
   "internal/models/clusterCountsInfo.go": {
-    "mtime": 1787500656.2740233,
-    "ast_hash": "422eecc11d393afd6ca30e97ccd71d93",
+    "mtime": 1795955837.6591728,
+    "ast_hash": "b37b6f4254482b4ae075eec4c0cd02e7",
     "semantic_hash": ""
   },
   "internal/services/clusterCountsServices.go": {
-    "mtime": 1787500686.0817676,
-    "ast_hash": "96b0f36fdec771564195aa0176d4351d",
+    "mtime": 1795955832.7541118,
+    "ast_hash": "ac606ed07412a8a7e888be908cc84d21",
     "semantic_hash": ""
   },
   "internal/services/clusterCountsServices_test.go": {
-    "mtime": 1787500770.3793511,
-    "ast_hash": "3fcb1c2e917a2a5ebc31d2fe4006913c",
+    "mtime": 1795955822.610562,
+    "ast_hash": "27785e2205f9baef2c28cc5efbc6876e",
     "semantic_hash": ""
   },
   "internal/business/updateState.go": {
@@ -2515,8 +2515,8 @@
     "semantic_hash": ""
   },
   "frontend/src/components/pod/detail/refs.tsx": {
-    "mtime": 1791143490.9675868,
-    "ast_hash": "73d63199388b64557299514f586757f6",
+    "mtime": 1795955968.1368692,
+    "ast_hash": "0cb9118e14d1a5485cf7aecc7f004595",
     "semantic_hash": ""
   },
   "frontend/src/components/pod/podStatus.ts": {
@@ -5275,8 +5275,8 @@
     "semantic_hash": ""
   },
   "internal/services/dataObjectServices.go": {
-    "mtime": 1793600512.5113084,
-    "ast_hash": "678c10578f1d225423d43dcf75c6b14b",
+    "mtime": 1795955575.9772737,
+    "ast_hash": "0bea5670b1840e5d8edcbfb21cdb7007",
     "semantic_hash": ""
   },
   "internal/services/dataObjectServices_test.go": {
@@ -5632,6 +5632,71 @@
   "frontend/src/lib/usage.test.ts": {
     "mtime": 1795953466.93039,
     "ast_hash": "158a6b9f891c0d9137e8115841903203",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/overview/ClusterChecklist.test.tsx": {
+    "mtime": 1795970733.4371684,
+    "ast_hash": "c17418767ba88b3d74d368a6f5894f40",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/overview/ClusterChecklist.tsx": {
+    "mtime": 1795970743.1924665,
+    "ast_hash": "7fab8dec7f6debb348927306f290ad42",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/overview/healthModel.test.ts": {
+    "mtime": 1795955989.3111537,
+    "ast_hash": "4ff3ab7f4295ee124ee28283e6107332",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/overview/healthModel.ts": {
+    "mtime": 1795956028.1315796,
+    "ast_hash": "afec13262b880f172380e1c85eb9b9fa",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/overview/main.test.tsx": {
+    "mtime": 1795969641.5407143,
+    "ast_hash": "9580dd455a9fcd7360c67671aa731ed3",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/kindTargets.ts": {
+    "mtime": 1795955968.1244385,
+    "ast_hash": "3209a16feec1a02914c5eb9060b7eb55",
+    "semantic_hash": ""
+  },
+  "internal/business/clusterHealth.go": {
+    "mtime": 1795970701.7133017,
+    "ast_hash": "fce84ce11c7538b66e00c9b231ae4677",
+    "semantic_hash": ""
+  },
+  "internal/business/clusterHealth_test.go": {
+    "mtime": 1795970668.68393,
+    "ast_hash": "b936cf4fe92337f5115613ad6497d4c6",
+    "semantic_hash": ""
+  },
+  "internal/models/clusterHealthInfo.go": {
+    "mtime": 1795955405.259079,
+    "ast_hash": "a58d1cab1ee206b7ac5e1471d3b4ec3b",
+    "semantic_hash": ""
+  },
+  "internal/services/clusterHealthRunner.go": {
+    "mtime": 1795955667.5374813,
+    "ast_hash": "a676cb8a95cce660ae5cdb32fa0d9abb",
+    "semantic_hash": ""
+  },
+  "internal/services/clusterHealthRunner_test.go": {
+    "mtime": 1795955647.4499643,
+    "ast_hash": "3c80e4bdf402223c96934f01a524898b",
+    "semantic_hash": ""
+  },
+  "internal/services/clusterHealthServices.go": {
+    "mtime": 1795970715.5443444,
+    "ast_hash": "0a2212282d247d2ec880dc9e819b71c1",
+    "semantic_hash": ""
+  },
+  "internal/services/clusterHealthServices_test.go": {
+    "mtime": 1795970701.7229855,
+    "ast_hash": "e4530bdecd73d831521998df40cbffdb",
     "semantic_hash": ""
   }
 }
