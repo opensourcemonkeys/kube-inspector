@@ -2308,7 +2308,7 @@ body.dv-dragging, body.dv-dragging * { user-select: none !important; -webkit-use
 .ov-check__chev { display: inline-flex; color: var(--ink-3); }
 .ov-problems { padding: 0 4px 6px 30px; }
 .ov-problem { display: flex; align-items: center; gap: 10px; min-height: 30px; font-size: 12.5px; color: var(--ink); }
-.ov-problem__name { min-width: 10rem; max-width: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ov-problem__name { flex: 0 0 24rem; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ov-problem__text { flex: 1; min-width: 0; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ov-problem__more {
   padding: 2px 0; background: transparent; border: 0; font: inherit; font-size: 12.5px; color: var(--info); cursor: pointer;
